@@ -671,7 +671,7 @@ function ciz() {
   }
   const disari = disaridaMi(t);
   if (!disari && gun !== 'r') { const L = katlar(t).map((c) => yemek(m[c.k])).filter((y) => y && !bayrak(y, 'yok') && y.sure); const u = L.sort((a, b) => b.sure - a.sure)[0]; if (u && L.length > 1) h += `<div class="sure-not">${ic('saat')}<span>En uzun süren <b>${esc(u.ad)}</b>, yaklaşık ${u.sure >= 60 ? (u.sure % 60 ? Math.floor(u.sure / 60) + '\u00a0sa ' + (u.sure % 60) + '\u00a0dk' : u.sure / 60 + ' saat') : u.sure + ' dk'}. Ondan başla.</span></div>`; }
-  if (gunNo === 0 && !modMu() && !yuklu() && !D.kurGizle && (D.acilis || 0) >= 2) h = `<div class="uyari" style="display:flex;gap:8px;align-items:center">📲 <span style="flex:1">Ana ekrana ekle, uygulama gibi açılsın.</span><button class="kucuk-btn" style="width:auto;padding:0 12px;font-weight:600" id="kurBtn">Ekle</button><button class="kucuk-btn" id="kurKapat" aria-label="Kapat">✕</button></div>` + h;
+  if (gunNo === 0 && !modMu() && !yuklu() && !D.kurGizle && (D.acilis || 0) >= (iosMu() ? 0 : 2)) h = `<div class="uyari" style="display:flex;gap:8px;align-items:center">📲 <span style="flex:1">Ana ekrana ekle, uygulama gibi açılsın.</span><button class="kucuk-btn" style="width:auto;padding:0 12px;font-weight:600" id="kurBtn">Ekle</button><button class="kucuk-btn" id="kurKapat" aria-label="Kapat">✕</button></div>` + h;
   h += '<div class="dugmeler">';
   if (disari) { $('#ana').innerHTML = h + '</div>'; return; }
   if (gunNo === 0) {
@@ -1135,13 +1135,19 @@ function ara() {
 // ---------- ana ekrana ekle ----------
 let kurIstek = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurIstek = e; });
+const iosMu = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const yuklu = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 async function kurYonlendir() {
   if (yuklu()) { bildir('Uygulama zaten ana ekranında 👍'); return; }
   if (kurIstek) { kurIstek.prompt(); const c = await kurIstek.userChoice; kurIstek = null; if (c.outcome === 'accepted') { D.kurGizle = 1; kaydet(); sayac('ana-ekran'); ciz(); } return; }
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const ua = navigator.userAgent, ios = iosMu();
+  const uygulamaIci = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Telegram|GSA\//i.test(ua) || (ios && !/Safari\//.test(ua));
+  const iosAdim = uygulamaIci
+    ? `<p>Şu an başka bir uygulamanın içindeki tarayıcıdasın; buradan ana ekrana eklenemiyor.</p><ol><li>Aşağıdaki düğmeyle adresi kopyala.</li><li><b>Safari</b>'yi aç, adres çubuğuna yapıştır.</li><li>Sonra bu ekrana tekrar gel ve <b>Ana ekrana ekle</b>'ye dokun.</li></ol><div class="dugmeler"><button class="buyuk wa" id="adresKopya">Adresi kopyala</button></div>`
+    : `<ol><li>Adres çubuğunun yanındaki <b>•••</b> (üç nokta) düğmesine dokun.</li><li><b>Paylaş</b>'a dokun <span class="soluk">(kare ve yukarı ok)</span>.</li><li>Listeyi biraz aşağı kaydır, <b>Ana Ekrana Ekle</b>'yi seç.</li><li>Sağ üstte <b>Ekle</b>'ye dokun.</li></ol><p class="soluk" style="font-size:14px">Eski iPhone'larda (iOS 18 ve öncesi) üç nokta yok: alttaki <b>Paylaş</b> düğmesine doğrudan dokun.</p>`;
+  if (ios) sayac('ana-ekran-ios');
   pencere(`<h2>📲 Ana ekrana ekle</h2>${ios
-    ? '<ol><li>Bu sayfayı <b>Safari</b> ile aç.</li><li>Alttaki <b>Paylaş</b> düğmesine dokun (kare ve yukarı ok).</li><li><b>Ana Ekrana Ekle</b>\'yi seç, sonra <b>Ekle</b>.</li></ol>'
+    ? iosAdim
     : '<ol><li>Sağ üstteki <b>⋮</b> (üç nokta) menüsüne dokun.</li><li><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>\'yi seç.</li><li><b>Ekle / Yükle</b>\'ye dokun.</li></ol>'}
     <p class="soluk" style="font-size:14px">Sonra uygulamayı ana ekrandaki 🍲 simgesinden açarsın; internet olmasa da açılır.</p>
     <div class="dugmeler"><button class="buyuk ikincil" data-kapat>Tamam</button></div>`);
@@ -1328,6 +1334,7 @@ document.addEventListener('click', (e) => {
   if (b.dataset.gelen != null) { const g = window.__gelen; if (g) { const gn = +b.dataset.gelen; const tt = gunEkle(bugun(), gn); const a = gunAnahtari(tt); D.menuler[a] = { ...g.m, pisti: false }; kaydet(); gun = gn; } document.querySelectorAll('.perde').forEach((x) => x.remove()); ciz(); bildir('Menü eklendi.'); return; }
   if (b.closest('#aileSec')) document.querySelectorAll('.perde').forEach((x) => x.remove());
   if (b.id === 'aileBtn') { aileSec(); return; }
+  if (b.id === 'adresKopya') { const u = location.origin + location.pathname; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => bildir('Adres kopyalandı. Safari\'de yapıştır.'), () => prompt('Adresi kopyala:', u)); return; }
   if (b.dataset.bgeri != null) { geriAl(); return; }
   if (b.dataset.bonerme != null) { const y = window.__sonDegis?.eski; if (y) { if (!D.yasakli.includes(y.id)) D.yasakli.push(y.id); kaydet(); bildir(`${y.ad} artık önerilmeyecek.`); } window.__sonDegis = null; return; }
   if (b.id === 'oylaBtn') { oylamaBaslat(gunEkle(bugun(), typeof gun === 'number' ? gun : 0)); return; }
