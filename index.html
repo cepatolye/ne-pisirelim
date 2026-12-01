@@ -321,7 +321,7 @@ function corbaSec(t, ana, haric = []) {
   return agirlikliSec(liste, (y) => temelAgirlik(y) * (bayrak(y, 'cacik') ? (gun === 'r' ? 0.2 : 1.5) : 1) * (gun === 'r' && /mercimek|ezogelin|yayla|tarhana/i.test(y.ad) ? 2.5 : 1));
 }
 
-function yanSec(t, ana, haric = []) {
+function yanSec(t, ana, haric = [], corba = null) {
   const hepsi = aday('yan', t, haric);
   const yok = hepsi.find((y) => bayrak(y, 'yok')) || tumYemekler().find((y) => bayrak(y, 'yok'));
   if (!ana) return null;
@@ -330,6 +330,8 @@ function yanSec(t, ana, haric = []) {
   if (bayrak(ana, 'patates')) liste = liste.filter((y) => y.tur !== 'Patates');
   // ana malzemesi aynı olan yan yemek gelmesin (etli nohut + nohutlu pilav gibi)
   for (const m of ['nohut', 'mercimek', 'şehriye']) if (ana.ad.toLocaleLowerCase('tr').includes(m)) liste = liste.filter((y) => !y.ad.toLocaleLowerCase('tr').includes(m));
+  // çorba zaten pirinçliyse (sütlü pirinç, yayla, düğün çorbası...) yanına pirinç pilavı gelmesin
+  if (corba && /pirinç|yayla|düğün|lapa/i.test(corba.ad)) { const l = liste.filter((y) => !/pirinç|pilav|risotto/i.test(y.ad) || /bulgur|firik|kinoa|karabuğday/i.test(y.ad)); if (l.length) liste = l; }
   const son2 = sonGunlerde(t, 2, 'yan');
   const l2 = liste.filter((y) => !son2.has(y.id)); if (l2.length) liste = l2;
   return agirlikliSec(liste, (y) => {
@@ -385,7 +387,7 @@ function tatliSec(t, ana, haric = []) {
 function menuKur(t) {
   const ana = anaSec(t);
   const corba = corbaSec(t, ana);
-  const yan = yanSec(t, ana);
+  const yan = yanSec(t, ana, [], corba);
   const salata = salataSec(t, ana, corba);
   const tatli = tatliSec(t, ana);
   const m = { ana: ana?.id, corba: corba?.id, yan: yan?.id, salata: salata?.id, tatli: tatli?.id, pisti: false };
@@ -420,15 +422,15 @@ function degistir(t, kat) {
     m.ana = yeni?.id;
     // ana değişince ona bağlı kalemler uyumsuz kalmasın
     const y = yemek(m.yan);
-    if (!y || bayrak(yeni, 'pilavyok') || yeni?.tur === 'Hamur' || yeni?.tur === 'Balık' || bayrak(y, 'yok') || (bayrak(yeni, 'patates') && y.tur === 'Patates')) m.yan = yanSec(t, yeni)?.id;
+    if (!y || bayrak(yeni, 'pilavyok') || yeni?.tur === 'Hamur' || yeni?.tur === 'Balık' || bayrak(y, 'yok') || (bayrak(yeni, 'patates') && y.tur === 'Patates')) m.yan = yanSec(t, yeni, [], yemek(m.corba))?.id;
     const c = yemek(m.corba);
     if (yeni?.tur === 'Bakliyat' && c && (c.tur === 'Bakliyat' || bayrak(c, 'nohut'))) m.corba = corbaSec(t, yeni)?.id;
     if (!misafirMi(t) && yeni?.ag === 'Ağır' && yemek(m.tatli)?.tur === 'Şerbetli') m.tatli = tatliSec(t, yeni)?.id;
     if (m.ara === yeni?.id) m.ara = araSec(t, yeni)?.id;
   } else if (kat === 'ara') m.ara = araSec(t, ana, haric)?.id;
   else if (R_EK.includes(kat) || (MOD_EK[gun] || []).some((c) => c.k === kat)) m[kat] = basitSec(t, kat, haric)?.id;
-  else if (kat === 'corba') m.corba = corbaSec(t, ana, haric)?.id;
-  else if (kat === 'yan') m.yan = yanSec(t, ana, haric)?.id;
+  else if (kat === 'corba') { m.corba = corbaSec(t, ana, haric)?.id; const c = yemek(m.corba), y = yemek(m.yan); if (c && y && !bayrak(y, 'yok') && /pirinç|yayla|düğün|lapa/i.test(c.ad) && /pirinç|pilav/i.test(y.ad) && !/bulgur|firik|kinoa|karabuğday/i.test(y.ad)) m.yan = yanSec(t, ana, [], c)?.id; }
+  else if (kat === 'yan') m.yan = yanSec(t, ana, haric, corba)?.id;
   else if (kat === 'salata') m.salata = salataSec(t, ana, corba, haric)?.id;
   else if (kat === 'tatli') m.tatli = tatliSec(t, ana, haric)?.id;
   kaydet(); ciz();
