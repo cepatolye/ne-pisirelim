@@ -87,6 +87,17 @@ main{padding:8px 14px calc(110px + env(safe-area-inset-bottom));max-width:560px;
 .oy{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .oy button{border:1px solid var(--cizgi);background:#fff;border-radius:12px;padding:8px 16px;font-size:20px}
 .oy button.secili{border-color:var(--vurgu);background:#FFF4EA}
+.rehber{position:fixed;inset:0;background:rgba(20,12,6,.62);z-index:40;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 14px 0}
+.rehber .rkart{background:var(--zemin,#FBF7F1);border-radius:20px;padding:18px 18px 14px;width:100%;max-width:520px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.rehber h2{margin:0 0 4px;font-size:20px}.rehber .radim{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--cizgi);font-size:16px}
+.rehber .radim:first-of-type{border-top:0}.rehber .rno{width:26px;height:26px;border-radius:50%;background:var(--vurgu);color:#fff;font-weight:700;display:grid;place-items:center;flex:none;font-size:14px}
+.rehber .rsim{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--cizgi);display:grid;place-items:center;flex:none;color:#0A7AFF;font-weight:800;font-size:20px;letter-spacing:1px}
+.rehber .rsim .ic{width:24px;height:24px;color:#0A7AFF}
+body.rehber-acik .altnav{display:none}
+.rok{position:fixed;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font-weight:700;font-size:15px;background:#E8590C;border-radius:16px;padding:8px 12px 4px;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:zipla 1s ease-in-out infinite}
+.rok .ic{width:40px;height:40px;stroke-width:2.8}
+@keyframes zipla{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.rehber .rdug{display:flex;gap:10px;margin-top:10px}.rehber .rdug button{flex:1}
 .perde{position:fixed;inset:0;background:rgba(30,20,10,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .pencere{background:var(--zemin);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 .pencere h2{margin:0 0 10px;font-size:19px}
@@ -146,6 +157,8 @@ label.alan{display:block;margin-top:10px;font-size:14px;color:var(--soluk)}
 <symbol id="i-liste" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1"/><path d="m9 14 2 2 4-4"/></symbol>
 <symbol id="i-ara" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
 <symbol id="i-indir" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-asagi" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-artikare" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
 <symbol id="i-geri" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
 </svg>
 <header class="ust">
@@ -976,7 +989,7 @@ function kurulum() {
   pencere(`<h2>Hoş geldin 👋</h2><p class="soluk" style="margin:0 0 6px">Menüleri evine göre ayarlayalım. Sonra ⚙️ Ayarlar'dan değiştirebilirsin.</p>${kurulumHtml()}
     <div class="dugmeler"><button class="buyuk birincil" id="kTamam">Başla</button></div>`, (p, kapat) => {
     kurulumBagla(p);
-    $('#kTamam', p).onclick = () => { kurulumKaydet(p); kapat(); ciz(); };
+    $('#kTamam', p).onclick = () => { kurulumKaydet(p); kapat(); ciz(); setTimeout(iosRehberOto, 700); };
   });
 }
 
@@ -1133,6 +1146,35 @@ function ara() {
 }
 
 // ---------- ana ekrana ekle ----------
+
+// ---------- iPhone: ana ekrana ekleme rehberi (Apple otomatik yükleme izni vermiyor) ----------
+const uygulamaIciMi = () => /FBAN|FBAV|Instagram|WhatsApp|Line\/|Telegram|GSA\//i.test(navigator.userAgent) || (iosMu() && !/Safari\//.test(navigator.userAgent));
+function iosRehber(oto) {
+  if (document.querySelector('.rehber')) return;
+  sayac(oto ? 'ios-rehber/oto' : 'ios-rehber/el');
+  const chrome = /CriOS/.test(navigator.userAgent);
+  const d = document.createElement('div'); d.className = 'rehber';
+  d.innerHTML = `<div class="rkart"><h2>📲 Uygulama gibi kullan</h2>
+    <p class="soluk" style="margin:0 0 6px;font-size:15px">Üç dokunuşla ana ekranına 🍲 simgesi gelir; internet olmasa da açılır.</p>
+    <div class="radim"><span class="rno">1</span><span class="rsim">${chrome ? ic('paylas') : '•••'}</span><span>${chrome ? 'Sağ üstteki <b>Paylaş</b> simgesine dokun' : 'Aşağıda okun gösterdiği <b>üç noktaya</b> dokun'}</span></div>
+    ${chrome ? '' : `<div class="radim"><span class="rno">2</span><span class="rsim">${ic('paylas')}</span><span><b>Paylaş</b>'a dokun</span></div>`}
+    <div class="radim"><span class="rno">${chrome ? 2 : 3}</span><span class="rsim">${ic('artikare')}</span><span>Aşağı kaydır, <b>Ana Ekrana Ekle</b>'yi seç, sonra <b>Ekle</b></span></div>
+    <p class="soluk" style="font-size:13px;margin:6px 0 0">Adres çubuğun üstteyse üç nokta / Paylaş sağ üstte olur. Eski iPhone'larda alttaki Paylaş düğmesine doğrudan dokun.</p>
+    <div class="rdug"><button class="buyuk ikincil" id="rSonra">Sonra</button><button class="buyuk wa" id="rTamam">Anladım</button></div></div>
+    ${chrome ? '' : `<div class="rok"><span>Üç nokta burada</span>${ic('asagi')}</div>`}`;
+  document.body.appendChild(d); document.body.classList.add('rehber-acik');
+  const kapat = (sonra) => { d.remove(); document.body.classList.remove('rehber-acik'); D.iosRehber = { say: (D.iosRehber?.say || 0) + 1, t: Date.now(), sonra: !!sonra }; kaydet(); };
+  d.querySelector('#rSonra').onclick = () => kapat(true);
+  d.querySelector('#rTamam').onclick = () => kapat(false);
+  d.addEventListener('click', (e) => { if (e.target === d) kapat(true); });
+}
+function iosRehberOto() {
+  if (!iosMu() || yuklu() || uygulamaIciMi() || D.kurGizle || !D.kurulum) return;
+  if (document.querySelector('.perde, .rehber')) return;
+  const r = D.iosRehber;
+  // ilk açılışta bir kez; "Sonra" denirse 3 gün sonra bir kez daha; sonra susar (şerit ve Keşfet'teki satır durur)
+  if (!r || (r.say < 2 && r.sonra && Date.now() - r.t > 3 * 864e5)) iosRehber(true);
+}
 let kurIstek = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurIstek = e; });
 const iosMu = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1140,8 +1182,8 @@ const yuklu = () => window.matchMedia('(display-mode: standalone)').matches || n
 async function kurYonlendir() {
   if (yuklu()) { bildir('Uygulama zaten ana ekranında 👍'); return; }
   if (kurIstek) { kurIstek.prompt(); const c = await kurIstek.userChoice; kurIstek = null; if (c.outcome === 'accepted') { D.kurGizle = 1; kaydet(); sayac('ana-ekran'); ciz(); } return; }
-  const ua = navigator.userAgent, ios = iosMu();
-  const uygulamaIci = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Telegram|GSA\//i.test(ua) || (ios && !/Safari\//.test(ua));
+  const ios = iosMu(), uygulamaIci = uygulamaIciMi();
+  if (ios && !uygulamaIci) { iosRehber(false); return; }
   const iosAdim = uygulamaIci
     ? `<p>Şu an başka bir uygulamanın içindeki tarayıcıdasın; buradan ana ekrana eklenemiyor.</p><ol><li>Aşağıdaki düğmeyle adresi kopyala.</li><li><b>Safari</b>'yi aç, adres çubuğuna yapıştır.</li><li>Sonra bu ekrana tekrar gel ve <b>Ana ekrana ekle</b>'ye dokun.</li></ol><div class="dugmeler"><button class="buyuk wa" id="adresKopya">Adresi kopyala</button></div>`
     : `<ol><li>Adres çubuğunun yanındaki <b>•••</b> (üç nokta) düğmesine dokun.</li><li><b>Paylaş</b>'a dokun <span class="soluk">(kare ve yukarı ok)</span>.</li><li>Listeyi biraz aşağı kaydır, <b>Ana Ekrana Ekle</b>'yi seç.</li><li>Sağ üstte <b>Ekle</b>'ye dokun.</li></ol><p class="soluk" style="font-size:14px">Eski iPhone'larda (iOS 18 ve öncesi) üç nokta yok: alttaki <b>Paylaş</b> düğmesine doğrudan dokun.</p>`;
@@ -1519,6 +1561,7 @@ if (!D.kurulum && !D.kisitli && !window.__test) kurulum();
 gelenMenu();
 ilkAcilisSay(); kullanimGunu();
 D.acilis = (D.acilis || 0) + 1; kaydet();
+setTimeout(iosRehberOto, 1500);
 if (D.acilis > 1 && !D.navBilgi) { D.navBilgi = 1; kaydet(); setTimeout(() => bildir('Yeni düzen: alışveriş listesi artık "Liste" sekmesinde; Dolap, Gün ve diğer menüler "Keşfet"te.', null, 7000), 900); } else if (!D.navBilgi) { D.navBilgi = 1; kaydet(); }
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js'); } catch (e) {}
 </script>
