@@ -399,8 +399,10 @@ function tatliSec(t, ana, haric = []) {
   const yapilan = hafta.filter((y) => !bayrak(y, 'meyve')).length;
   const serbetli = hafta.filter((y) => y.tur === 'Şerbetli').length;
   const agir = ana && ana.ag === 'Ağır';
-  let meyveOlasilik = agir ? 0.75 : 0.55;
-  if (yapilan >= 3) meyveOlasilik = 0.9;
+  // hafta içi çoğunlukla meyve; tatlı daha çok hafta sonuna (Cuma akşamı dahil)
+  const haftaSonu = [0, 5, 6].includes(t.getDay());
+  let meyveOlasilik = haftaSonu ? (agir ? 0.45 : 0.3) : (agir ? 0.9 : 0.82);
+  if (yapilan >= 2) meyveOlasilik = Math.max(meyveOlasilik, haftaSonu ? 0.6 : 0.95);
   if (ozelGun) meyveOlasilik = 0;
   if (meyve && Math.random() < meyveOlasilik) return meyve;
   let liste = hepsi.filter((y) => !bayrak(y, 'meyve'));
@@ -739,11 +741,12 @@ function malzemeler(y) {
   }
   return out;
 }
-const REYONLAR = [['manav', '🥬 Manav'], ['kasap', '🥩 Kasap / balıkçı'], ['sut', '🧀 Süt, peynir, yumurta'], ['bakkal', '🛒 Market / bakkal']];
+const REYONLAR = [['manav', '🥬 Manav'], ['kasap', '🥩 Kasap / balıkçı'], ['sut', '🧀 Süt, peynir, yumurta'], ['bakkal', '🛒 Market / bakkal'], ['baharat', '🧂 Baharat (evde yoksa)']];
 function reyon(ad) {
-  if (/kıyma|dana|tavuk|\bet\b|bonfile|antrikot|incik|kuzu|ciğer|sucuk|pastırma|sosis|hamsi|levrek|çipura|sardalya|palamut|mezgit|alabalık|lüfer|uskumru|somon|kefal|balık|midye|ahtapot|kaz\b|kemik/.test(ad)) return 'kasap';
+  if (/soya kıyma/.test(ad)) return 'bakkal';
+  if (/kıyma|dana|tavuk|hindi(?!stan)|karides|kelle|paça|işkembe|\bet\b|bonfile|antrikot|incik|kuzu|ciğer|sucuk|pastırma|sosis|hamsi|levrek|çipura|sardalya|palamut|mezgit|alabalık|lüfer|uskumru|somon|kefal|balık|midye|ahtapot|kaz\b|kemik/.test(ad)) return 'kasap';
   if (/süt\b|yoğurt|peynir|kaşar|lor\b|tereyağ|krema|kaymak|yumurta|labne|mozzarella|parmesan|hellim|ayran|kefir|mascarpone/.test(ad)) return 'sut';
-  if (/soğan|sarımsak|domates(?! salçası| püresi)|biber(?! salçası)|patates|patlıcan|havuç|ıspanak|lahana|maydanoz|dereotu|nane(?!$)|taze nane|roka|marul|salatalık|limon|elma|ayva|muz|mantar|bezelye|fasulye(?! \(?kuru)|taze fasulye|bamya|kabak|pırasa|portakal|\bnar\b|kişniş|fesleğen|zencefil|turp|semizotu|pancar|mısır|avokado|mango|armut|kayısı(?! \(kuru)|kiraz|vişne|çilek|ot\b|otlar|yeşillik|pazı|kestane|ebegümeci|şevketi|enginar|karnabahar|brokoli|kereviz|börülce/.test(ad) && !/kuru |konserve|salçası|unu|sirkesi|ekşisi/.test(ad)) return 'manav';
+  if (/soğan|sarımsak|domates(?! salçası| püresi)|biber(?! salçası)|patates|patlıcan|havuç|ıspanak|lahana|maydanoz|dereotu|nane(?!$)|taze nane|roka|marul|salatalık|limon|elma|ayva|muz|mantar|bezelye|fasulye(?! \(?kuru)|taze fasulye|bamya|kabak|pırasa|portakal|\bnar\b|kişniş|fesleğen|zencefil|turp|semizotu|pancar|mısır|avokado|mango|armut|kayısı(?! \(kuru)|kiraz|vişne|çilek|ot\b|otlar|yeşillik|pazı|kestane|ebegümeci|şevketi|enginar|karnabahar|brokoli|kereviz|börülce|kivi|balkabağı|bakla|üzüm|hurma(?! \()|incir|soğan/.test(ad) && !/^kuru (?!soğan)|konserve|salçası|unu|sirkesi|ekşisi|nişasta|turşu|tozu|kuru üzüm|kuş üzümü|kuru incir|kuru kayısı|haşlanmış/.test(ad)) return 'manav';
   return 'bakkal';
 }
 function toplamMiktar(ner) {
@@ -767,6 +770,85 @@ function toplamMiktar(ner) {
   }
   return parca.join(' + ');
 }
+// ---------- alışveriş listesi: market dili ----------
+const M_ESLE = {
+  'soğan': 'kuru soğan', 'kırmızı soğan': 'mor soğan', 'taze soğan': 'yeşil soğan', 'arpacık': 'arpacık soğan',
+  'yarım yağlı süt': 'süt', 'sıvı krema': 'krema', 'süt kreması': 'krema', 'süzme az yağlı yoğurt': 'süzme yoğurt', 'sarımsaklı yoğurt': 'yoğurt',
+  'kaşar': 'kaşar peyniri', 'az yağlı kaşar': 'kaşar peyniri', 'eski kaşar': 'kaşar peyniri', 'lor': 'lor peyniri', 'hellim peyniri': 'hellim', 'labne peyniri': 'labne',
+  'kıyma': 'dana kıyma', 'yağsız dana kıyma': 'dana kıyma', 'yağlı dana kıyma': 'dana kıyma', 'az yağlı dana kıyma': 'dana kıyma',
+  'kuşbaşı dana eti': 'dana kuşbaşı', 'kemikli dana kuşbaşı': 'dana kuşbaşı', 'kuşbaşı dana': 'dana kuşbaşı', 'kemiksiz tavuk but': 'tavuk but',
+  'kırmızı kapya biber': 'kapya biber', 'kırmızı biber': 'kapya biber', 'biber': 'kapya biber', 'yeşil sivri biber': 'sivri biber', 'yeşil biber': 'sivri biber',
+  'acı sivri biber': 'acı biber', 'acı kırmızı biber': 'acı biber', 'bebek patates': 'patates', 'tatlı patates': 'tatlı patates',
+  'bostan patlıcan': 'patlıcan', 'kemer patlıcan': 'patlıcan', 'sakız kabağı': 'kabak', 'ekşi yeşil elma': 'elma', 'göbek marul': 'marul',
+  'ceviz': 'ceviz içi', 'fındık': 'fındık içi', 'toz antep fıstığı': 'antep fıstığı', 'mantar': 'kültür mantarı', 'fesleğen': 'taze fesleğen',
+  'baldo pirinç': 'pirinç', 'ince bulgur': 'köftelik bulgur', 'ince köftelik bulgur': 'köftelik bulgur', 'firik bulguru': 'firik',
+  'mısır nişastası': 'nişasta', 'buğday nişastası': 'nişasta', 'bayat ekmek': 'ekmek', 'bayat ekmek içi': 'ekmek', 'ekmek içi': 'ekmek',
+  'nar taneleri': 'nar', 'nar tanesi': 'nar', 'garnitür bezelye': 'bezelye', 'enginar çanağı': 'enginar', 'hazır baklavalık yufka': 'baklavalık yufka', 'hazır yufka': 'yufka',
+  'ev eriştesi': 'erişte', 'doğranmış domates': 'domates konservesi', 'konserve mısır': 'mısır konservesi', 'yeşillik': 'maydanoz',
+  'salatalık turşusu': 'kornişon turşu', 'instant maya': 'kuru maya', 'tavuk göğüs': 'tavuk göğsü', 'buğday unu': 'un', 'ayçiçek yağı': 'sıvı yağ',
+};
+const M_ON = /^(rendelenmiş|eritilmiş|soğuk|ılık|sıcak|kaynar|oda sıcaklığında|ince kıyılmış|ince doğranmış|ince rendelenmiş|iri kırılmış|iri çekilmiş|kaba çekilmiş|dövülmüş|çekilmiş|orta boy|büyük demet|büyük|küçük|iri|olgun|çok olgun|uzun|sert|temizlenmiş|ayıklanmış|kabuksuz|derisiz|çekirdeksiz|bütün|kemiksiz|kemikli(?= tavuk)|derili|kavrulmuş|çiğ|iç|közlenmiş|tuzsuz|taze rendelenmiş|kıyılmış|doğranmış(?= (soğan|sarımsak|maydanoz))|yıkanmış)\s+/;
+const M_HARIC = /buz|yağlı kağıt|şiş çubuğu|kürdan|streç|folyo|^su$|suyu$|\bsu\b/;
+const M_BAHARAT = /toz biber|toz kırmızı|kırmızı toz|isli|tozu$|tohumu$|yedi baharat|garam masala|köri|safran|mahlep|kuru fesleğen|kuru kekik|biberiye|iri tuz|kaya tuzu|tarçın|karabiber|beyaz biber|zahter|vanilin|kakule|kimyon|pul biber|isot|çörek otu|kişniş tozu|zencefil tozu|toz zencefil|muskat|dereotu kurusu|kuru nane|sumak|yenibahar|karanfil|defne/;
+const buyukHarf = (x) => x.charAt(0).toLocaleUpperCase('tr') + x.slice(1);
+function marketAd(ad) {
+  let a = ad.replace(/^(\S+)(?:nın|nin|nun|nün|ın|in|un|ün)\s+(?:ince\s+)?(?:rendelenmiş\s+)?(?:kabuğu|kabuk|kabuk rendesi|suyu)(?:\s+ve\s+.*)?$/, '$1');
+  if (/suyu$|(^|\s)su$|suyu (veya|ya da)/.test(a)) return null;
+  a = a.replace(/^(taze|kuru) (?:veya|ya da) (?:taze|kuru) /, '$1 ').split(/\s+(?:veya|ya da)\s+/)[0].split(/\s+ve\s+(?=\d)/)[0].trim();
+  if (/maydanoz/.test(ad) && /kişniş|fesleğen/.test(a)) a = 'maydanoz';
+  a = a.replace(/^(\S+)(?:nın|nin|nun|nün|ın|in|un|ün)\s+(?:ince\s+)?(?:rendelenmiş\s+)?(?:kabuğu|kabuk|kabuk rendesi|suyu)(?:\s+ve\s+.*)?$/, '$1');
+  let eski; do { eski = a; a = a.replace(M_ON, ''); } while (a !== eski);
+  if (/^haşlanmış\s+/.test(a)) { const k = a.replace(/^haşlanmış\s+/, ''); a = /nohut|fasulye|barbunya|mercimek|börülce/.test(k) ? k.replace(/^kuru /, '') + ' (haşlanmış/konserve)' : k; }
+  a = M_ESLE[a] || a;
+  if (M_HARIC.test(a)) return null;
+  return a;
+}
+const M_ADET_G = { 'patates': 170, 'kuru soğan': 130, 'mor soğan': 120, 'domates': 150, 'havuç': 90, 'patlıcan': 250, 'kabak': 200, 'kapya biber': 120, 'salatalık': 150, 'elma': 180, 'armut': 180, 'ayva': 300, 'portakal': 200, 'kereviz': 400, 'pırasa': 250, 'karnabahar': 900, 'brokoli': 450, 'beyaz lahana': 1500, 'lahana': 1500, 'tatlı patates': 250, 'pancar': 200, 'kırmızı pancar': 200 };
+const M_YOGUN = [[/pirinç|bulgur|firik|kuskus|şehriye|dövme|buğday|karabuğday/, .85], [/mercimek|nohut|fasulye|barbunya|börülce|bakla/, .8], [/un$|nişasta|galeta/, .55], [/şeker|irmik|tahin/, .8], [/yulaf/, .4],
+  [/ceviz|fındık|badem|fıstık|üzüm|kayısı|hurma|incir/, .55], [/süzme|labne/, 1.1], [/yoğurt/, 1.05], [/kaşar|parmesan|mozzarella/, .45], [/peynir|lor/, .6], [/tereyağı|margarin/, .95],
+  [/bezelye|mısır|nar/, .65], [/bal$|pekmez|reçel/, 1.4], [/kakao/, .45], [/haşlanmış/, .7], [/zeytin/, .6], [/ıspanak|lahana|roka|marul/, .15]];
+const M_SIVI = /süt\b|krema|ayran|kefir|yağı$|zeytinyağı|sıvı yağ|sos|sirke|ekşisi|limon suyu|şurup|şanti/;
+const M_HACIM = { 'su bardağı': 200, 'çay bardağı': 100, 'yemek kaşığı': 15, 'tatlı kaşığı': 5, 'çay kaşığı': 2.5, 'kahve fincanı': 70, 'fincan': 70, 'kase': 250, 'ml': 1, 'litre': 1000, 'lt': 1000 };
+const kgYaz = (g) => { const k = Math.ceil(g / 500) / 2; return (k % 1 ? String(k).replace('.', ',') : k) + ' kg'; };
+function paketYaz(g) { if (g <= 100) return '100 g'; if (g <= 250) return '250 g'; if (g <= 500) return '500 g'; if (g <= 750) return '750 g'; return kgYaz(g); }
+function marketMiktar(ad, ner) {
+  let g = 0, ml = 0, kasik = 0; const sayi = {};
+  for (const { miktar } of ner) {
+    const m = (miktar || '').match(/^(\d+[¼½¾]|\d+(?:[.,]\d+)?|\d+\/\d+|yarım|½|¼|¾)(?:\s*-\s*(\d+(?:[.,]\d+)?))?\s*(.*)$/i);
+    if (!m) continue;
+    let n = m[2] ? (sayiOku(m[1].toLocaleLowerCase('tr')) + sayiOku(m[2])) / 2 : sayiOku(m[1].toLocaleLowerCase('tr'));
+    if (!isFinite(n)) continue;
+    const b = (m[3] || '').trim().toLocaleLowerCase('tr');
+    if (/^(kg)$/.test(b)) g += n * 1000; else if (/^(g|gr|gram)$/.test(b)) g += n;
+    else if (M_HACIM[b] != null) { ml += n * M_HACIM[b]; if (/kaşığı/.test(b)) kasik += n * M_HACIM[b]; }
+    else { const u = b === '' || b === 'adet' || b === 'tane' ? 'adet' : b; sayi[u] = (sayi[u] || 0) + n; }
+  }
+  const parca = [];
+  // hacmi kiloya ya da litreye çevir
+  if (ml) {
+    const sivi = M_SIVI.test(ad) && !/tereyağı|margarin/.test(ad), yog = M_YOGUN.find(([r]) => r.test(ad))?.[1];
+    if (sivi) {
+      if (ml <= 75 && !g) { /* birkaç kaşık: miktar yazma */ }
+      else if (/krema|şanti/.test(ad)) parca.push(Math.ceil(ml / 200) + ' kutu');
+      else if (/süt\b|ayran|kefir/.test(ad)) parca.push(ml <= 500 ? '½ litre' : kgYaz(ml).replace(' kg', ' litre'));
+      else parca.push(ml <= 250 ? 'küçük şişe' : ml <= 500 ? '½ litre' : kgYaz(ml).replace(' kg', ' litre'));
+    } else if (yog) g += ml * yog;
+    else if (ml - kasik > 0) g += ml * 0.7;
+  }
+  // adet ağırlığı bilinen manav ürünleri kiloyla
+  const ag = M_ADET_G[ad];
+  if (ag && sayi.adet) { if (!g && sayi.adet * ag < 400) return Math.ceil(sayi.adet - 0.01) + ' adet'; g += sayi.adet * ag; delete sayi.adet; }
+  if (g) { if (!(ml && kasik === ml && g < 60 && !ag)) parca.unshift(ag && g >= 400 ? kgYaz(g) : paketYaz(g)); }
+  for (const [u, n] of Object.entries(sayi)) {
+    if (u === 'diş') parca.push(Math.ceil(n / 10) + ' baş');
+    else if (u === 'dal' || u === 'yaprak' || u === 'avuç') parca.push(Math.max(1, Math.ceil(n / (u === 'dal' ? 8 : u === 'yaprak' ? 20 : 3))) + ' demet');
+    else if (/tutam|top|parça|damla|birkaç|avuç içi/.test(u)) { if (u === 'parça') parca.push(Math.ceil(n) + ' parça'); }
+    else parca.push(Math.ceil(n - 0.01) + ' ' + u);
+  }
+  // aynı birim iki kez yazılmasın (ör. "1 demet + 1 demet")
+  const top = {}; for (const p of parca) { const x = p.match(/^(\d+) (demet|adet|paket|kutu|baş)$/); if (x) top[x[2]] = (top[x[2]] || 0) + +x[1]; }
+  return [...parca.filter((p) => !/^(\d+) (demet|adet|paket|kutu|baş)$/.test(p)), ...Object.entries(top).map(([u, n]) => n + ' ' + u)].join(' + ');
+}
 const ozet = (ner) => { const mk = ner.map((x) => x.miktar).filter(Boolean); const ad = [...new Set(ner.map((x) => x.y))];
   return (mk.length ? mk.slice(0, 4).join(' + ') + (mk.length > 4 ? ' …' : '') + ' · ' : '') + (ad.length === 1 ? ad[0] : ad.length + ' yemekte'); };
 function haftaMenuleri() {
@@ -783,9 +865,20 @@ function alisverisListesi(L) {
       top.get(ad).push({ miktar, y: y.ad });
     }
   }
-  const al = [], evde = [];
-  for (const [ad, ner] of [...top.entries()].sort((a, b) => a[0].localeCompare(b[0], 'tr'))) (EVDE_VAR.test(ad) ? evde : al).push({ ad, ner, reyon: reyon(ad), toplam: toplamMiktar(ner) });
-  return { al, evde };
+  const birles = new Map(), evde = new Set();
+  for (const [ad, ner] of top) {
+    const a = marketAd(ad);
+    if (!a) continue;
+    if ((a === ad && EVDE_VAR.test(ad)) || EVDE_VAR.test(a) || /^(sıvı yağ|tuz|şeker|toz şeker|un|salça|domates salçası|biber salçası)$/.test(a)) { evde.add(a); continue; }
+    if (!birles.has(a)) birles.set(a, []);
+    birles.get(a).push(...ner);
+  }
+  const al = [];
+  for (const [ad, ner] of [...birles.entries()].sort((a, b) => a[0].localeCompare(b[0], 'tr'))) {
+    const bh = M_BAHARAT.test(ad);
+    al.push({ ad, ner, reyon: bh ? 'baharat' : reyon(ad), toplam: bh ? '' : marketMiktar(ad, ner) });
+  }
+  return { al, evde: [...evde].sort((a, b) => a.localeCompare(b, 'tr')).map((ad) => ({ ad })) };
 }
 function cizHafta() {
   const L = haftaMenuleri();
@@ -805,9 +898,9 @@ function cizHafta() {
   h += `<div class="bolum-baslik">🛒 Alışveriş listesi (${al.length} kalem, ${D.kisi || 4} kişilik)</div>`;
   for (const [rk, rad] of REYONLAR) {
     const L2 = al.filter((x) => x.reyon === rk); if (!L2.length) continue;
-    h += `<div class="alt" style="margin:12px 4px 6px;font-weight:700">${rad}</div><div class="kart">${L2.map(({ ad, ner, toplam }) => `<label class="alis${isaret.has(ad) ? ' tamam' : ''}"><input type="checkbox" data-alis="${esc(ad)}" ${isaret.has(ad) ? 'checked' : ''}><div><span class="ad2">${esc(ad)}</span>${toplam ? ` <b style="font-weight:600;color:var(--vurgu)">${esc(toplam)}</b>` : ''}<small>${esc([...new Set(ner.map((x) => x.y))].join(' · '))}</small></div></label>`).join('')}</div>`;
+    h += `<div class="alt" style="margin:12px 4px 6px;font-weight:700">${rad}</div><div class="kart">${L2.map(({ ad, ner, toplam }) => `<label class="alis${isaret.has(ad) ? ' tamam' : ''}"><input type="checkbox" data-alis="${esc(ad)}" ${isaret.has(ad) ? 'checked' : ''}><div><span class="ad2">${esc(buyukHarf(ad))}</span>${toplam ? ` <b style="font-weight:600;color:var(--vurgu)">${esc(toplam)}</b>` : ''}<small>${esc([...new Set(ner.map((x) => x.y))].join(' · '))}</small></div></label>`).join('')}</div>`;
   }
-  if (evde.length) h += `<p class="soluk" style="font-size:13px;margin:8px 4px 0">Evde genelde olanlar (listeye koymadım): ${esc(evde.map((x) => x.ad).join(', '))}</p>`;
+  if (evde.length) h += `<p class="soluk" style="font-size:13px;margin:10px 4px 0">Her evde olduğunu varsaydıklarım: ${esc(evde.map((x) => x.ad).join(', '))}.</p>`;
   h += '<div class="dugmeler"><button class="buyuk wa" id="listeWa">Listeyi WhatsApp\'a gönder</button><button class="buyuk ikincil" id="listeSifirla">İşaretleri temizle</button></div>';
   $('#ana').innerHTML = h;
 }
@@ -1208,7 +1301,7 @@ document.addEventListener('click', (e) => {
   }
   else if (b.id === 'listeWa') {
     const { al } = alisverisListesi(haftaMenuleri()); const isaret = new Set(D.alisIsaret || []);
-    const metin = '🛒 Bu haftanın alışveriş listesi\n' + REYONLAR.map(([rk, rad]) => { const L2 = al.filter((x) => x.reyon === rk && !isaret.has(x.ad)); return L2.length ? '\n*' + rad + '*\n' + L2.map((x) => '▫️ ' + x.ad + (x.toplam ? ' — ' + x.toplam : '')).join('\n') : ''; }).join('\n');
+    const metin = '🛒 Bu haftanın alışveriş listesi\n' + REYONLAR.map(([rk, rad]) => { const L2 = al.filter((x) => x.reyon === rk && !isaret.has(x.ad)); return L2.length ? '\n*' + rad + '*\n' + L2.map((x) => '▫️ ' + buyukHarf(x.ad) + (x.toplam ? ' — ' + x.toplam : '')).join('\n') : ''; }).join('\n');
     window.open('https://wa.me/?text=' + encodeURIComponent(metin + '\n\n🍲 Ne Pişirelim? ile hazırlandı: https://cepatolye.github.io/ne-pisirelim/'), '_blank');
   }
   else if (b.id === 'listeSifirla') { D.alisIsaret = []; kaydet(); ciz(); }
