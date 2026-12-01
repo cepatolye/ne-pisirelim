@@ -15,16 +15,18 @@
 html,body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
-.ust{padding:calc(14px + env(safe-area-inset-top)) 18px 6px;display:flex;align-items:flex-end;justify-content:space-between}
-.ust h1{margin:0;font-size:22px;color:var(--vurgu);letter-spacing:-.01em}
+.ust{padding:calc(14px + env(safe-area-inset-top)) 18px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}.ust>div:first-child{min-width:0;flex:1}.ust>div:last-child{flex:none;display:flex;gap:6px}
+.ust .tarih{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.ust h1{margin:0;font-size:21px;color:var(--vurgu);letter-spacing:-.01em}
 .ust .tarih{color:var(--soluk);font-size:14px}
-.ayar-btn{border:0;background:none;font-size:22px;padding:6px}
-.paylas-btn{border:0;background:#1E8C50;color:#fff;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;margin-right:6px;vertical-align:middle}
+.ayar-btn,.paylas-btn{border:1px solid var(--cizgi);background:#fff;color:var(--soluk);border-radius:12px;width:42px;height:42px;padding:0;display:grid;place-items:center}
 .sekmeler{display:flex;gap:8px;padding:8px 18px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sekmeler::-webkit-scrollbar{display:none}
 .sekme{flex:none;border:1.5px solid var(--cizgi);background:var(--kart);border-radius:12px;padding:9px 14px;font-weight:600;color:var(--soluk);white-space:nowrap}
 .govde[data-tarif]{cursor:pointer}
-.govde[data-tarif] .ad::after{content:" 📖";font-size:13px;opacity:.55}
+.satir[data-tarif]{cursor:pointer}.satir[data-tarif]:active{background:#F7F0E7}
+.ok{color:#C9B9A9;flex:none;width:18px;height:18px}
 .bolum-baslik{margin:16px 4px 8px;font-weight:700;color:var(--vurgu)}
 .tarif ul{margin:4px 0 0;padding-left:20px}
 .tarif ol{margin:4px 0 0;padding-left:22px}
@@ -53,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 main{padding:8px 14px calc(110px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 .altnav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--cizgi);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
 .altnav button{flex:1;border:0;background:none;font-size:12.5px;font-weight:600;color:var(--soluk);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;min-height:52px}
-.altnav button span{font-size:22px;line-height:1.1}
+.altnav button span{line-height:0}.altnav .ic{width:24px;height:24px}
 .altnav button.secili{color:var(--vurgu)}
 .izgara{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .izgara button{border:1.5px solid var(--cizgi);background:#fff;border-radius:14px;padding:14px 10px;font-size:15.5px;font-weight:600;text-align:left;min-height:64px}
@@ -64,18 +66,22 @@ main{padding:8px 14px calc(110px + env(safe-area-inset-bottom));max-width:560px;
 .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;overflow:hidden}
 .satir{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;border-top:1px solid var(--cizgi)}
 .satir:first-child{border-top:0}
-.ikon{font-size:22px;width:28px;text-align:center;flex:none}
+.ikon{font-size:21px;width:40px;height:40px;border-radius:50%;background:#F5EADD;display:grid;place-items:center;flex:none}
 .govde{flex:1;min-width:0}
 .etiket{font-size:12.5px;color:var(--soluk);text-transform:uppercase;letter-spacing:.04em}
 .ad{font-size:17px;font-weight:600}
 .ad.yok{color:var(--soluk);font-weight:500}
 .meta{font-size:14px;color:var(--soluk)}
-.kucuk-btn{border:1px solid var(--cizgi);background:#fff;border-radius:12px;width:46px;height:46px;font-size:19px;flex:none}
+.kucuk-btn{border:1px solid var(--cizgi);background:#fff;color:var(--soluk);border-radius:12px;width:44px;height:44px;font-size:19px;flex:none;display:grid;place-items:center}
 .kucuk-btn:active{background:#F4ECE2}
 .dugmeler{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .buyuk{border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700}
 .birincil{background:var(--vurgu);color:#fff}
-.wa{background:#1F8F4E;color:#fff}
+.wa{background:#1B7A46;color:#fff}
+.buyuk{display:flex;align-items:center;justify-content:center;gap:8px}
+.ikili2{display:flex;gap:10px}.ikili2>button{flex:1;font-size:16px;padding:13px 8px}
+.secenek{display:flex!important;align-items:center;gap:12px}.secenek .ic{color:var(--vurgu)}
+.sure-not{display:flex;align-items:center;gap:6px;color:var(--soluk);font-size:14px;margin:10px 4px 0}.sure-not .ic{width:16px;height:16px}
 .ikincil{background:#fff;border:1.5px solid var(--cizgi)}
 .pisti{background:#E9F5EE;border:1px solid #B9DEC8;border-radius:14px;padding:12px;text-align:center}
 .oy{display:flex;gap:10px;justify-content:center;margin-top:8px}
@@ -95,10 +101,13 @@ input[type=text],select{font:inherit;width:100%;padding:10px;border:1px solid va
 label.alan{display:block;margin-top:10px;font-size:14px;color:var(--soluk)}
 .aylar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .aylar label{border:1px solid var(--cizgi);border-radius:8px;padding:4px 8px;font-size:13px;background:#fff}
-.bildirim{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2B211B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw}
+.bildirim .eylem{border:0;background:none;color:#FFC98F;font-weight:700;padding:6px 8px;white-space:nowrap;flex:none}
+.bildirim.eylemli{width:calc(100vw - 28px);max-width:532px;padding:8px 8px 8px 16px}
+.bildirim{display:flex;align-items:center;gap:4px;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2B211B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw}
 .gecmis{font-size:14px}
 .gecmis b{display:block;color:var(--vurgu);margin-top:8px}
 .soluk{color:var(--soluk)}
+.eylem-link{border:0;background:none;color:var(--vurgu);font-weight:700;text-decoration:underline;padding:0}
 </style>
 <meta property="og:title" content="Ne Pişirelim? 🍲 Bugün ne pişirsem derdine son">
 <meta property="og:description" content="Her akşama menü, basit tarifler, haftalık alışveriş listesi, gün ve kahvaltı menüleri. Ücretsiz, üyelik yok.">
@@ -109,18 +118,37 @@ label.alan{display:block;margin-top:10px;font-size:14px;color:var(--soluk)}
 <script data-goatcounter="https://nepisirelim.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-yenile" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-ayar" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-paylas" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+<symbol id="i-gonder" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="i-takvim" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+<symbol id="i-dolap" viewBox="0 0 24 24"><path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M5 10h14"/><path d="M15 7v6"/></symbol>
+<symbol id="i-fincan" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-izgara" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+<symbol id="i-tamam" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-misafir" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-saat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-mesaj" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-resim" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+<symbol id="i-oy" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+<symbol id="i-geri" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+</svg>
 <header class="ust">
-  <div><h1>Ne Pişirelim? 🍲</h1><div class="tarih" id="tarih"></div></div>
-  <div><button class="paylas-btn" id="onerBtn" aria-label="Arkadaşına öner">Paylaş ↗</button><button class="ayar-btn" id="ayarBtn" aria-label="Ayarlar">⚙️</button></div>
+  <div><h1>Ne Pişirelim?</h1><div class="tarih" id="tarih"></div></div>
+  <div><button class="paylas-btn" id="onerBtn" aria-label="Arkadaşına öner"><svg class="ic"><use href="#i-paylas"/></svg></button><button class="ayar-btn" id="ayarBtn" aria-label="Ayarlar"><svg class="ic"><use href="#i-ayar"/></svg></button></div>
 </header>
 <div class="sekmeler" id="ustSekme"></div>
 <main id="ana"></main>
 <nav class="altnav">
-  <button data-gun="0" data-grup="ev"><span>🍽️</span>Menü</button>
-  <button data-gun="h" data-grup="h"><span>🗓️</span>Bu Hafta</button>
-  <button data-gun="d" data-grup="d"><span>🧊</span>Dolap</button>
-  <button data-gun="k" data-grup="k"><span>🫖</span>Gün</button>
-  <button id="dahaBtn" data-grup="daha"><span>☰</span>Daha fazla</button>
+  <button data-gun="0" data-grup="ev"><span><svg class="ic"><use href="#i-menu"/></svg></span>Menü</button>
+  <button data-gun="h" data-grup="h"><span><svg class="ic"><use href="#i-takvim"/></svg></span>Bu Hafta</button>
+  <button data-gun="d" data-grup="d"><span><svg class="ic"><use href="#i-dolap"/></svg></span>Dolap</button>
+  <button data-gun="k" data-grup="k"><span><svg class="ic"><use href="#i-fincan"/></svg></span>Gün</button>
+  <button id="dahaBtn" data-grup="daha"><span><svg class="ic"><use href="#i-izgara"/></svg></span>Daha fazla</button>
 </nav>
 <script>
 const YEMEKLER = /*VERI*/[];
@@ -575,16 +603,18 @@ function soz(t) {
 const R_IFTAR = [{ k: 'iftariye', ad: 'İftariyelik', ikon: '🫒' }, ...KATLAR];
 const R_SAHUR = [{ k: 'sahur', ad: 'Sahurluk', ikon: '🍳' }, { k: 'sahuryan', ad: 'Yanına', ikon: '🧀' }, { k: 'sahuricecek', ad: 'İçecek', ikon: '🥛' }];
 const NOT_GIZLE = /^(Marmara|Ege|Akdeniz|İç Anadolu|Doğu Anadolu|Güneydoğu|Karadeniz)$|^\S+(yle|yla|le|la)$|Anadolu|yasağı|yerine dana|girmez|konmaz|gelmez|Etsiz gün|iyi gider|Misafir|Zahmetli/;
+const ic = (ad, ek = '') => `<svg class="ic${ek ? ' ' + ek : ''}"><use href="#i-${ad}"/></svg>`;
 function satir(c, y, degis, menu) {
   const yok = !y || bayrak(y, 'yok');
   const meta = y && !yok ? [besinGoster() && y.kc ? `≈${y.kc} kcal · ${y.pr} g protein` : '', y.sure ? `${y.sure} dk` : '', y.not && !bayrak(y, 'meyve') && !NOT_GIZLE.test(y.not) ? y.not : ''].filter(Boolean).join(' · ') : '';
-  return `<div class="satir">
-      <div class="ikon">${c.ikon}</div>
-      <div class="govde"${y && y.tarif ? ` data-tarif="${y.id}"` : ''}><div class="etiket">${c.ad}${c.saat ? ' · ' + c.saat : ''}</div>
+  const tarifli = y && !yok && y.tarif;
+  return `<div class="satir"${tarifli ? ` data-tarif="${y.id}"` : ''}>
+      <div class="ikon" aria-hidden="true">${c.ikon}</div>
+      <div class="govde"><div class="etiket">${c.ad}${c.saat ? ' · ' + c.saat : ''}</div>
         <div class="ad${yok ? ' yok' : ''}">${esc(yok ? (c.k === 'yan' ? 'Gerekmez' : 'Öneri yok') : y.ad)}</div>
         ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>
-      <button class="kucuk-btn" ${degis}="${c.k}" aria-label="${c.ad} değiştir">🔄</button>
-      ${y && !yok ? `<button class="kucuk-btn" ${menu}="${c.k}" aria-label="Bunu istemiyorum">👎</button>` : ''}
+      ${tarifli ? ic('ok', 'ok') : ''}
+      <button class="kucuk-btn" ${degis}="${c.k}" aria-label="${c.ad} değiştir">${ic('yenile')}</button>
     </div>`;
 }
 const tarihYaz = (t, ek) => { $('#tarih').textContent = `${t.getDate()} ${AYLAR[t.getMonth()]} ${GUNLER[t.getDay()]} · ${ek}`; };
@@ -626,7 +656,7 @@ function ciz() {
     }
   }
   const disari = disaridaMi(t);
-  if (!disari) h += '<p class="soluk" style="font-size:13px;margin:8px 4px 0">📖 işaretli yemeğe dokun, tarifi açılsın.</p>';
+  if (!disari && gun !== 'r') { const L = katlar(t).map((c) => yemek(m[c.k])).filter((y) => y && !bayrak(y, 'yok') && y.sure); const u = L.sort((a, b) => b.sure - a.sure)[0]; if (u && L.length > 1) h += `<div class="sure-not">${ic('saat')}<span>En uzun süren <b>${esc(u.ad)}</b>, yaklaşık ${u.sure >= 60 ? (u.sure % 60 ? Math.floor(u.sure / 60) + '\u00a0sa ' + (u.sure % 60) + '\u00a0dk' : u.sure / 60 + ' saat') : u.sure + ' dk'}. Ondan başla.</span></div>`; }
   if (gunNo === 0 && !modMu() && !yuklu() && !D.kurGizle && (D.acilis || 0) >= 2) h = `<div class="uyari" style="display:flex;gap:8px;align-items:center">📲 <span style="flex:1">Ana ekrana ekle, uygulama gibi açılsın.</span><button class="kucuk-btn" style="width:auto;padding:0 12px;font-weight:600" id="kurBtn">Ekle</button><button class="kucuk-btn" id="kurKapat" aria-label="Kapat">✕</button></div>` + h;
   h += '<div class="dugmeler">';
   if (disari) { $('#ana').innerHTML = h + '</div>'; return; }
@@ -634,12 +664,15 @@ function ciz() {
     if (m.pisti) {
       const ana = yemek(m.ana);
       h += `<div class="pisti">✓ Pişirildi. ${ana ? `<b>${esc(ana.ad)}</b> nasıldı?` : ''}
-        ${ana ? `<div class="oy"><button data-oy="1" class="${D.oy[ana.id] === 1 ? 'secili' : ''}">👍</button><button data-oy="-1" class="${D.oy[ana.id] === -1 ? 'secili' : ''}">👎</button></div>` : ''}</div>`;
-    } else h += '<button class="buyuk birincil" id="pistiBtn">Bunu pişirdim ✓</button>';
+        ${ana ? `<div class="oy"><button data-oy="1" class="${D.oy[ana.id] === 1 ? 'secili' : ''}">👍</button><button data-oy="-1" class="${D.oy[ana.id] === -1 ? 'secili' : ''}">👎</button></div>` : ''}
+        ${D.oy[ana?.id] === 1 ? '<div style="margin-top:8px;font-size:14px">Beğendiniz mi? <button class="eylem-link" id="onerBtn">Bir arkadaşına öner</button></div>' : ''}</div>`;
+    }
   }
-  if (typeof gun === 'number' && !m.pisti && !(D.oylama || {})[gunAnahtari(t)]) h += `<button class="buyuk ikincil" id="oylaBtn">🗳️ Ailene sor: hangisi olsun?</button>`;
-  h += `<button class="buyuk wa" id="waBtn">WhatsApp'a gönder</button><button class="buyuk ikincil" id="resimBtn">🖼️ Menüyü resim olarak paylaş</button>`;
-  if (!modMu()) h += `<button class="buyuk ikincil" id="misafirBtn">${misafirMi(t) ? '↩︎ Normal menüye dön' : `🎉 ${gun === 0 ? 'Bugün' : 'Yarın'} misafir var`}</button>`;
+  h += `<button class="buyuk wa" id="aileBtn">${ic('gonder')}Aileye gönder</button>`;
+  const ikinci = [];
+  if (gunNo === 0 && !m.pisti) ikinci.push(`<button class="buyuk ikincil" id="pistiBtn">${ic('tamam')}Pişirdim</button>`);
+  if (!modMu()) ikinci.push(`<button class="buyuk ikincil" id="misafirBtn">${misafirMi(t) ? ic('geri') + 'Normal menü' : ic('misafir') + 'Misafir var'}</button>`);
+  if (ikinci.length) h += `<div class="ikili2">${ikinci.join('')}</div>`;
   h += '</div>';
   $('#ana').innerHTML = h;
 }
@@ -757,14 +790,14 @@ function alisverisListesi(L) {
 function cizHafta() {
   const L = haftaMenuleri();
   tarihYaz(bugun(), 'Bu haftanın menüsü');
-  let h = '<p class="soz">Önümüzdeki 7 günün akşam menüsü (Bugün / Yarın ile aynı). Ana yemeği 🔄 ile değiştirebilirsin.</p><div class="kart">';
+  let h = '<p class="soz">Önümüzdeki 7 günün akşam menüsü (Bugün / Yarın ile aynı). Ana yemeği yanındaki düğmeyle değiştirebilirsin.</p><div class="kart">';
   for (const { i, t, m } of L) {
     const y = (k) => { const x = yemek(m[k]); return x && !bayrak(x, 'yok') ? x.ad : ''; };
     const misafir = (D.misafirGunler || []).includes(gunAnahtari(t));
     h += `<div class="gunk"><div class="govde"><div class="baslik">${i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : GUNLER[t.getDay()]} · ${t.getDate()} ${AYLAR[t.getMonth()]}${misafir ? ' · 🎉 misafir' : ''}</div>
       <div class="ana"${yemek(m.ana)?.tarif ? ` data-tarif="${m.ana}"` : ''}>${esc(y('ana') || '—')}</div>
       <div class="diger">${esc(['corba', 'yan', 'salata', 'tatli'].map(y).filter(Boolean).join(' · '))}</div></div>
-      <button class="kucuk-btn" data-hdegis="${i}" aria-label="Ana yemeği değiştir">🔄</button></div>`;
+      <button class="kucuk-btn" data-hdegis="${i}" aria-label="Ana yemeği değiştir">${ic('yenile')}</button></div>`;
   }
   h += '</div><div class="dugmeler"><button class="buyuk wa" id="haftaWa">Haftalık menüyü WhatsApp\'a gönder</button></div>';
   const { al, evde } = alisverisListesi(L);
@@ -806,7 +839,7 @@ function cizK() {
   let h = `<div class="cipler"><button class="cip${kTur() === 'gun' ? ' secili' : ''}" data-ktur="gun">🫖 Gün / çay saati</button><button class="cip${kTur() === 'kahvalti' ? ' secili' : ''}" data-ktur="kahvalti">🍳 Kahvaltı</button></div>`;
   h += `<p class="soz">${kTur() === 'gun' ? 'Altın günü, kabul günü ya da misafir çayı için bir sofra. Yanına demli çay.' : 'Uzun bir kahvaltı için öneriler. Yanına demli çay.'}</p>`;
   h += '<div class="kart">' + K_SATIR[kTur()].map((c) => satir(c, yemek(m[c.k]), 'data-kdegis', 'data-kmenu')).join('') + '</div>';
-  h += '<p class="soluk" style="font-size:13px;margin:8px 4px 0">📖 işaretli yemeğe dokun, tarifi açılsın.</p><div class="dugmeler"><button class="buyuk wa" id="waBtn">WhatsApp\'a gönder</button><button class="buyuk ikincil" id="resimBtn">🖼️ Resim olarak paylaş</button>' + (kTur() === 'gun' ? '<button class="buyuk birincil" id="davetBtn">💌 Gün daveti hazırla</button>' : '') + '</div>';
+  h += '<div class="dugmeler"><button class="buyuk wa" id="waBtn">WhatsApp\'a gönder</button><button class="buyuk ikincil" id="resimBtn">🖼️ Resim olarak paylaş</button>' + (kTur() === 'gun' ? '<button class="buyuk birincil" id="davetBtn">💌 Gün daveti hazırla</button>' : '') + '</div>';
   $('#ana').innerHTML = h;
 }
 
@@ -1143,6 +1176,10 @@ document.addEventListener('click', (e) => {
   if (b.dataset.asure) { const y = tumYemekler().find((x) => x.ad === 'Aşure'); document.querySelectorAll('.perde').forEach((x) => x.remove()); carpanOver = +b.dataset.asure / 20; try { tarifGoster(y); } finally { carpanOver = null; } return; }
   if (b.dataset.oykazan) { const a = gunAnahtari(gunEkle(bugun(), typeof gun === 'number' ? gun : 0)); const m2 = (D.oylama || {})[a]; if (b.dataset.oykazan === '2' && m2) D.menuler[a] = { ...m2, pisti: false }; delete D.oylama[a]; kaydet(); ciz(); bildir('Menü belli oldu, afiyet olsun!'); return; }
   if (b.dataset.gelen != null) { const g = window.__gelen; if (g) { const gn = +b.dataset.gelen; const tt = gunEkle(bugun(), gn); const a = gunAnahtari(tt); D.menuler[a] = { ...g.m, pisti: false }; kaydet(); gun = gn; } document.querySelectorAll('.perde').forEach((x) => x.remove()); ciz(); bildir('Menü eklendi.'); return; }
+  if (b.closest('#aileSec')) document.querySelectorAll('.perde').forEach((x) => x.remove());
+  if (b.id === 'aileBtn') { aileSec(); return; }
+  if (b.dataset.bgeri != null) { geriAl(); return; }
+  if (b.dataset.bonerme != null) { const y = window.__sonDegis?.eski; if (y) { if (!D.yasakli.includes(y.id)) D.yasakli.push(y.id); kaydet(); bildir(`${y.ad} artık önerilmeyecek.`); } window.__sonDegis = null; return; }
   if (b.id === 'oylaBtn') { oylamaBaslat(gunEkle(bugun(), typeof gun === 'number' ? gun : 0)); return; }
   if (b.id === 'kurbanBtn') { kurbanRehberi(); return; }
   if (b.id === 'asureBtn') { asureHesap(); return; }
@@ -1157,9 +1194,9 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.bolge) { D.bolge = b.dataset.bolge; kaydet(); ciz(); }
   else if (b.dataset.malz) { const k = b.dataset.malz; const s = new Set(D.dolap || []); s.has(k) ? s.delete(k) : s.add(k); D.dolap = [...s]; kaydet(); const y = window.scrollY; ciz(); window.scrollTo(0, y); }
   else if (b.id === 'dolapTemizle') { D.dolap = []; kaydet(); ciz(); }
-  else if (b.dataset.sdegis) { const m = saglikliAl(t); const k = b.dataset.sdegis; m[k] = sSec(t, k, m, [m[k]])?.id; kaydet(); ciz(); }
+  else if (b.dataset.sdegis) { const m = saglikliAl(t); const k = b.dataset.sdegis; const yd = { ...m }, eski = yemek(m[k]); m[k] = sSec(t, k, m, [m[k]])?.id; kaydet(); ciz(); degisBildir(m, yd, eski); }
   else if (b.dataset.smenu) secenekMenusu(t, b.dataset.smenu, true);
-  else if (b.dataset.degis) { const eski = yemek(depo()[gunAnahtari(t)]?.[b.dataset.degis]); if (eski) sayac('degisti/' + eski.ad); degistir(t, b.dataset.degis); }
+  else if (b.dataset.degis) { const m0 = depo()[gunAnahtari(t)]; const eski = yemek(m0?.[b.dataset.degis]); const yd = m0 ? { ...m0 } : null; if (eski) sayac('degisti/' + eski.ad); degistir(t, b.dataset.degis); if (yd) degisBildir(m0, yd, eski); }
   else if (b.dataset.menu) secenekMenusu(t, b.dataset.menu);
   else if (b.id === 'pistiBtn') { menuAl(t).pisti = true; kaydet(); ciz(); }
   else if (b.dataset.oy) { const ana = yemek(menuAl(t).ana); if (ana) { const v = +b.dataset.oy; D.oy[ana.id] = D.oy[ana.id] === v ? 0 : v; kaydet(); ciz(); bildir(v === 1 ? 'Daha sık önereceğim.' : 'Daha seyrek önereceğim.'); } }
@@ -1176,7 +1213,7 @@ document.addEventListener('click', (e) => {
   }
   else if (b.id === 'listeSifirla') { D.alisIsaret = []; kaydet(); ciz(); }
   else if (b.dataset.ktur) { D.kTur = b.dataset.ktur; kaydet(); ciz(); }
-  else if (b.dataset.kdegis) { const m = kAl(t); const c = K_SATIR[kTur()].find((x) => x.k === b.dataset.kdegis); m[c.k] = kSec(t, c, m, [m[c.k]])?.id; kaydet(); ciz(); }
+  else if (b.dataset.kdegis) { const m = kAl(t); const c = K_SATIR[kTur()].find((x) => x.k === b.dataset.kdegis); const yd = { ...m }, eski = yemek(m[c.k]); m[c.k] = kSec(t, c, m, [m[c.k]])?.id; kaydet(); ciz(); degisBildir(m, yd, eski); }
   else if (b.dataset.kmenu) { const m = kAl(t); const c = K_SATIR[kTur()].find((x) => x.k === b.dataset.kmenu); const y = yemek(m[c.k]); if (y) { if (!D.yasakli.includes(y.id)) D.yasakli.push(y.id); m[c.k] = kSec(t, c, m, [y.id])?.id; kaydet(); ciz(); bildir(`${y.ad} artık önerilmeyecek.`); } }
   else if (b.id === 'waBtn') { const link = gun !== 's' && gun !== 'k' && gun !== 'r' ? '\n\n👉 Bu menüyü uygulamada aç:\n' + menuLinki(t, menuAl(t)) : '';
     const metin = menuMetni(t, gun === 's' ? saglikliAl(t) : gun === 'k' ? kAl(t) : menuAl(t)) + link + '\n\n🍲 Ne Pişirelim? uygulamasıyla hazırlandı. Sen de dene, ücretsiz:\nhttps://cepatolye.github.io/ne-pisirelim/'; window.open('https://wa.me/?text=' + encodeURIComponent(metin), '_blank'); }
@@ -1285,10 +1322,32 @@ function ayarlar() {
     };
   });
 }
+function aileSec() {
+  const t = gunEkle(bugun(), typeof gun === 'number' ? gun : 0);
+  const oy = typeof gun === 'number' && !menuAl(t).pisti && !(D.oylama || {})[gunAnahtari(t)];
+  pencere(`<div id="aileSec"><h2>Aileye gönder</h2>
+    <button class="secenek" id="waBtn">${ic('mesaj')}<span>WhatsApp'ta mesaj olarak<br><small class="soluk">Menü yazı olarak gider, tarif linkiyle</small></span></button>
+    <button class="secenek" id="resimBtn">${ic('resim')}<span>Resim olarak<br><small class="soluk">Menü kartı görsel olarak paylaşılır</small></span></button>
+    ${oy ? `<button class="secenek" id="oylaBtn">${ic('oy')}<span>Ailene sor: hangisi olsun?<br><small class="soluk">İki menü arasında oylama</small></span></button>` : ''}
+    <button class="secenek" data-kapat style="justify-content:center">Vazgeç</button></div>`);
+}
+// değiştirdikten sonra: Geri al · Bir daha önerme
+function degisBildir(m, yedek, eski) {
+  if (!eski || bayrak(eski, 'yok')) return;
+  window.__sonDegis = { m, yedek, eski };
+  bildir(`${eski.ad} değişti.`, [['bgeri', 'Geri al'], ['bonerme', 'Bir daha önerme']], 5000);
+}
+function geriAl() {
+  const s = window.__sonDegis; if (!s) return;
+  for (const k of Object.keys(s.m)) delete s.m[k];
+  Object.assign(s.m, s.yedek); window.__sonDegis = null;
+  kaydet(); const y = window.scrollY; ciz(); window.scrollTo(0, y); bildir('Geri alındı.');
+}
 let bTimer;
-function bildir(m) {
+function bildir(m, eylemler, sure) {
   let b = $('.bildirim'); if (!b) { b = document.createElement('div'); b.className = 'bildirim'; document.body.appendChild(b); }
-  b.textContent = m; b.hidden = false; clearTimeout(bTimer); bTimer = setTimeout(() => { b.hidden = true; }, 2600);
+  b.innerHTML = ''; const sp = document.createElement('span'); sp.style.flex = '1'; sp.textContent = m; b.appendChild(sp); for (const [k, ad] of eylemler || []) { const e = document.createElement('button'); e.className = 'eylem'; e.dataset[k] = ''; e.textContent = ad; b.appendChild(e); }
+  b.classList.toggle('eylemli', !!(eylemler && eylemler.length)); b.hidden = false; clearTimeout(bTimer); bTimer = setTimeout(() => { b.hidden = true; }, sure || 2600);
 }
 document.addEventListener('change', (e) => {
   const c = e.target.closest('[data-alis]'); if (!c) return;
