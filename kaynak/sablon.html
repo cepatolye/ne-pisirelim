@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8A3B12">
+<title>Ne Pişirelim?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<style>
+:root{--zemin:#FBF6EF;--kart:#fff;--yazi:#2B211B;--soluk:#7A6B5F;--vurgu:#8A3B12;--vurgu2:#C8651B;--cizgi:#EADFD2;--yesil:#2E7D4F;--kirmizi:#B3261E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.ust{padding:calc(14px + env(safe-area-inset-top)) 18px 6px;display:flex;align-items:flex-end;justify-content:space-between}
+.ust h1{margin:0;font-size:22px;color:var(--vurgu);letter-spacing:-.01em}
+.ust .tarih{color:var(--soluk);font-size:14px}
+.ayar-btn{border:0;background:none;font-size:22px;padding:6px}
+.paylas-btn{border:0;background:#1E8C50;color:#fff;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;margin-right:6px;vertical-align:middle}
+.sekmeler{display:flex;gap:8px;padding:8px 18px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sekmeler::-webkit-scrollbar{display:none}
+.sekme{flex:none;border:1.5px solid var(--cizgi);background:var(--kart);border-radius:12px;padding:9px 14px;font-weight:600;color:var(--soluk);white-space:nowrap}
+.govde[data-tarif]{cursor:pointer}
+.govde[data-tarif] .ad::after{content:" 📖";font-size:13px;opacity:.55}
+.bolum-baslik{margin:16px 4px 8px;font-weight:700;color:var(--vurgu)}
+.tarif ul{margin:4px 0 0;padding-left:20px}
+.tarif ol{margin:4px 0 0;padding-left:22px}
+.tarif li{margin:4px 0}
+.ozelgun{background:linear-gradient(135deg,#FFF4E0,#FDE8D7);border:2px solid #F0C08A;border-radius:18px;padding:14px 14px 6px;margin:6px 0 12px}.ozelgun b{font-size:19px;color:#8A3B12}.ozelgun p{margin:6px 0 10px;color:#5C4A3D;font-size:15px}.ozelgun .cip{cursor:pointer}.ozelgun .buyuk{margin:8px 0}
+.oylama{background:#EEF7F1;border:2px solid #9FD3B4;border-radius:18px;padding:12px 14px;margin:10px 0}.oylama b{color:#1E6B40}.oylama .ikili{display:flex;gap:8px;margin-top:10px}.oylama .ikili button{flex:1}
+.disari{background:#FFF4E0;border:2px dashed #F0883E;border-radius:20px;padding:20px 16px;text-align:center;margin:10px 0}.disari b{font-size:21px;color:#8A3B12}.disari p{margin:8px 0 14px;color:#6B5A4C}
+.tarif .puf{background:#FFF4E0;border-left:4px solid #F0883E;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px;line-height:1.45}
+.tarif .alt{font-weight:600;margin-top:10px}
+.cipler{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.cip{border:1.5px solid var(--cizgi);background:#fff;border-radius:999px;padding:8px 12px;font-size:15px}
+.cip.secili{border-color:var(--vurgu);background:#FFF4EA;color:var(--vurgu);font-weight:600}
+.eksik{font-size:13px;color:var(--kirmizi)}
+.gunk{padding:10px 12px 10px 14px;border-top:1px solid var(--cizgi);display:flex;gap:8px;align-items:center}
+.gunk:first-child{border-top:0}
+.gunk .baslik{font-size:12px;color:var(--soluk);text-transform:uppercase;letter-spacing:.04em}
+.gunk .ana{font-weight:700;font-size:16px}
+.gunk .diger{font-size:13px;color:var(--soluk)}
+.alis{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-top:1px solid var(--cizgi)}
+.alis:first-child{border-top:0}
+.alis input{width:20px;height:20px;margin-top:2px;flex:none}
+.alis.tamam .ad2{text-decoration:line-through;color:var(--soluk)}
+.ad2{font-weight:600}
+.alis small{display:block;color:var(--soluk);font-size:12.5px}
+.sekme.secili{border-color:var(--vurgu);color:var(--vurgu);background:#FFF4EA}
+main{padding:8px 14px calc(110px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.altnav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--cizgi);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+.altnav button{flex:1;border:0;background:none;font-size:12.5px;font-weight:600;color:var(--soluk);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;min-height:52px}
+.altnav button span{font-size:22px;line-height:1.1}
+.altnav button.secili{color:var(--vurgu)}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.izgara button{border:1.5px solid var(--cizgi);background:#fff;border-radius:14px;padding:14px 10px;font-size:15.5px;font-weight:600;text-align:left;min-height:64px}
+.izgara button small{display:block;font-weight:400;color:var(--soluk);font-size:12.5px;margin-top:3px}
+.sekmeler:empty{display:none}
+.soz{margin:6px 4px 10px;color:var(--soluk);font-size:14px}
+.uyari{background:#FFF1D6;border:1px solid #F2D18F;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;overflow:hidden}
+.satir{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;border-top:1px solid var(--cizgi)}
+.satir:first-child{border-top:0}
+.ikon{font-size:22px;width:28px;text-align:center;flex:none}
+.govde{flex:1;min-width:0}
+.etiket{font-size:12.5px;color:var(--soluk);text-transform:uppercase;letter-spacing:.04em}
+.ad{font-size:17px;font-weight:600}
+.ad.yok{color:var(--soluk);font-weight:500}
+.meta{font-size:14px;color:var(--soluk)}
+.kucuk-btn{border:1px solid var(--cizgi);background:#fff;border-radius:12px;width:46px;height:46px;font-size:19px;flex:none}
+.kucuk-btn:active{background:#F4ECE2}
+.dugmeler{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.buyuk{border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700}
+.birincil{background:var(--vurgu);color:#fff}
+.wa{background:#1F8F4E;color:#fff}
+.ikincil{background:#fff;border:1.5px solid var(--cizgi)}
+.pisti{background:#E9F5EE;border:1px solid #B9DEC8;border-radius:14px;padding:12px;text-align:center}
+.oy{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.oy button{border:1px solid var(--cizgi);background:#fff;border-radius:12px;padding:8px 16px;font-size:20px}
+.oy button.secili{border-color:var(--vurgu);background:#FFF4EA}
+.perde{position:fixed;inset:0;background:rgba(30,20,10,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.pencere{background:var(--zemin);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.pencere h2{margin:0 0 10px;font-size:19px}
+.pencere h3{margin:18px 0 6px;font-size:15px;color:var(--vurgu)}
+.liste{background:#fff;border:1px solid var(--cizgi);border-radius:12px}
+.liste>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--cizgi);font-size:15px}
+.liste>div:first-child{border-top:0}
+.liste button{border:1px solid var(--cizgi);background:#fff;border-radius:8px;padding:5px 10px;font-size:13px}
+.secenek{display:block;width:100%;text-align:left;border:1px solid var(--cizgi);background:#fff;border-radius:12px;padding:12px;margin-top:8px;font-size:16px}
+.anahtar{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:12px}
+input[type=text],select{font:inherit;width:100%;padding:10px;border:1px solid var(--cizgi);border-radius:10px;background:#fff;margin-top:4px}
+label.alan{display:block;margin-top:10px;font-size:14px;color:var(--soluk)}
+.aylar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.aylar label{border:1px solid var(--cizgi);border-radius:8px;padding:4px 8px;font-size:13px;background:#fff}
+.bildirim{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2B211B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw}
+.gecmis{font-size:14px}
+.gecmis b{display:block;color:var(--vurgu);margin-top:8px}
+.soluk{color:var(--soluk)}
+</style>
+<meta property="og:title" content="Ne Pişirelim? 🍲 Bugün ne pişirsem derdine son">
+<meta property="og:description" content="Her akşama menü, basit tarifler, haftalık alışveriş listesi, gün ve kahvaltı menüleri. Ücretsiz, üyelik yok.">
+<meta property="og:image" content="https://cepatolye.github.io/ne-pisirelim/kart.png">
+<meta property="og:url" content="https://cepatolye.github.io/ne-pisirelim/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://nepisirelim.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="ust">
+  <div><h1>Ne Pişirelim? 🍲</h1><div class="tarih" id="tarih"></div></div>
+  <div><button class="paylas-btn" id="onerBtn" aria-label="Arkadaşına öner">Paylaş ↗</button><button class="ayar-btn" id="ayarBtn" aria-label="Ayarlar">⚙️</button></div>
+</header>
+<div class="sekmeler" id="ustSekme"></div>
+<main id="ana"></main>
+<nav class="altnav">
+  <button data-gun="0" data-grup="ev"><span>🍽️</span>Menü</button>
+  <button data-gun="h" data-grup="h"><span>🗓️</span>Bu Hafta</button>
+  <button data-gun="d" data-grup="d"><span>🧊</span>Dolap</button>
+  <button data-gun="k" data-grup="k"><span>🫖</span>Gün</button>
+  <button id="dahaBtn" data-grup="daha"><span>☰</span>Daha fazla</button>
+</nav>
+<script>
+const YEMEKLER = /*VERI*/[];
+const SAGLIKLI = /*SAGLIKLI*/[];
+const RAMAZAN = /*RAMAZAN*/[];
+const GUN = /*GUN*/[];
+const MODLAR = {
+  g: { ad: 'Türk mutfağı', soz: '🇹🇷 Günün menüsü: bugün bu sekmede herkese aynı menü çıkıyor. Arkadaşına sor, o ne pişirdi? Beğenmediğini 🔄 ile değiştir.' },
+  o: { ad: 'Osmanlı saray mutfağı', soz: '👑 Osmanlı saray mutfağından bir sofra. Eski tariflerdeki kuzu yerine dana kullanıldı.' },
+  p: { ad: 'Pratik', soz: '⚡ Hepsi yarım saat civarında biter; ıslatma ve marine yok.' },
+  r: { ad: 'Ramazan', soz: '' },
+  b: { ad: 'Bölgesel', soz: '' },
+  w: { ad: 'Dünya mutfağı', soz: '' },
+  c: { ad: 'Çocuk', soz: '🧒 Acısız, az tuzlu, çocukların sevdiği besleyici yemekler. Yarının okul beslenmesi de altta.' },
+  sp: { ad: 'Sporcu', soz: '💪 Yüksek proteinli akşam yemeği, kahvaltı ve antrenman ara öğünü. Değerler 1 porsiyon için yaklaşıktır.' },
+  dy: { ad: 'Diyet', soz: '⚖️ Doyurucu ama hafif akşam yemekleri. Menünün toplam kalorisi altta; değerler 1 porsiyon için yaklaşıktır.' },
+  sf: { ad: 'Şef', soz: '👨‍🍳 Özel günler ve davetler için restoran usulü sofra. Tariflerin sonunda tabak sunumu önerisi var.' },
+  v: { ad: 'Vejetaryen', soz: '🌱 Et, tavuk ve balık yok; protein bakliyat, yumurta, peynir ve mantardan. Her gün vejetaryen yemek istiyorsan ⚙️ Ayarlar\'dan "Vejetaryen" seç, bütün menüler etsiz gelsin.' },
+  gl: { ad: 'Glutensiz', soz: '🌾 Buğday, arpa, çavdar ve yulaf içermeyen yemekler. Çölyak için: salça, baharat ve hazır ürünlerin etiketine bakın, mutfakta bulaşmaya dikkat edin.' },
+};
+const OZM = { c: 'cocuk', sp: 'sporcu', dy: 'diyet', sf: 'sef' };
+const MOD_EK = { c: [{ k: 'beslenme', ad: 'Yarınki beslenme', ikon: '🎒' }, { k: 'kahvalti', ad: 'Kahvaltı', ikon: '🍳' }], sp: [{ k: 'kahvalti', ad: 'Kahvaltı', ikon: '🍳' }, { k: 'araogun', ad: 'Antrenman ara öğünü', ikon: '🥤' }] };
+const besinGoster = () => gun === 'sp' || gun === 'dy';
+const MUTFAKLAR = [['İtalyan', '🇮🇹'], ['Yunan / Balkan', '🇬🇷'], ['Arap / Levant', '🇱🇧'], ['Hint', '🇮🇳'], ['Uzak Doğu', '🇨🇳'], ['Meksika', '🇲🇽'], ['Fransız', '🇫🇷'], ['İspanyol', '🇪🇸'], ['Japon', '🇯🇵'], ['Kore', '🇰🇷'], ['İran', '🇮🇷'], ['Azerbaycan / Kafkas', '🇦🇿'], ['Fas / Kuzey Afrika', '🇲🇦'], ['Amerikan', '🇺🇸']].filter(([m]) => YEMEKLER.some((y) => y.dm === m));
+const YEMEZ_AD = { et: '🌱 Et, tavuk, balık (vejetaryenim)', kuzu: 'Kuzu / koyun', sakatat: 'Sakatat (ciğer, işkembe…)', balik: 'Balık ve deniz ürünü', patlican: 'Patlıcan', mantar: 'Mantar', bamya: 'Bamya', pirasa: 'Pırasa', karnabahar: 'Karnabahar', brokoli: 'Brokoli', kabak: 'Kabak', enginar: 'Enginar', kereviz: 'Kereviz', zeytinyagli: 'Zeytinyağlılar' };
+const zahmetliMi = (y) => bayrak(y, 'zahmetli') || (['corba', 'ana'].includes(y.k) && (y.sure || 0) >= 120);
+const yenmez = (y) => (y.yz || []).some((t) => (D.yemez || []).includes(t));
+const BOLGELER = ['Marmara', 'Ege', 'Akdeniz', 'İç Anadolu', 'Karadeniz', 'Doğu Anadolu', 'Güneydoğu'];
+const MALZ_AD = { kuzu: '🐑 Kuzu eti', sakatat: 'Ciğer / sakatat', salatalik: '🥒 Salatalık', kiyma: '🥩 Kıyma', dana: '🍖 Dana eti', tavuk: '🍗 Tavuk', balik: '🐟 Balık', yumurta: '🥚 Yumurta', patates: '🥔 Patates', patlican: '🍆 Patlıcan', biber: '🫑 Biber', domates: '🍅 Domates', ispanak: '🥬 Ispanak', lahana: '🥬 Lahana', bezelye: '🫛 Bezelye', fasulye: '🫛 Taze fasulye', bamya: 'Bamya', havuc: '🥕 Havuç', mantar: '🍄 Mantar', pirinc: '🍚 Pirinç', bulgur: '🌾 Bulgur', makarna: '🍝 Makarna / şehriye', mercimek: 'Mercimek', nohut: 'Nohut', kurufasulye: 'Kuru fasulye', yufka: '🫓 Yufka / lavaş', peynir: '🧀 Peynir', yogurt: '🥣 Yoğurt', sut: '🥛 Süt', ceviz: '🌰 Ceviz / badem', irmik: 'İrmik' };
+const KATLAR = [
+  { k: 'corba', ad: 'Çorba', ikon: '🥣' },
+  { k: 'ana', ad: 'Ana yemek', ikon: '🍲' },
+  { k: 'yan', ad: 'Yanında', ikon: '🍚' },
+  { k: 'salata', ad: 'Salata / meze', ikon: '🥗' },
+  { k: 'tatli', ad: 'Tatlı', ikon: '🍮' },
+];
+const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUNLER = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- kayıt ----------
+const ANAHTAR = 'nePisirelim.v1';
+function yukle() {
+  try {
+    const v = JSON.parse(localStorage.getItem(ANAHTAR));
+    if (v && v.menuler) {
+      if (!Array.isArray(v.misafirGunler)) v.misafirGunler = v.misafir ? [v.misafir] : []; delete v.misafir;
+      if (!v.surum) {
+        // ilk sürümü kullananlar (kardeşin evi): eski kısıtlar korunur
+        v.surum = 2; v.kisi = v.kisi || 5;
+        for (const y of YEMEKLER) if ((y.f || []).includes('olmaz') && !v.yasakli.includes(y.id)) v.yasakli.push(y.id);
+        v.modlar = { g: v.genel || {} }; delete v.genel;
+      }
+      v.modlar = v.modlar || {};
+      // sonradan eklenen "olmaz" yemekler (kuzu, sakatat, yenmeyen sebzeler) kısıtlı evde de önerilmesin
+      const olmaz = YEMEKLER.filter((y) => (y.f || []).includes('olmaz'));
+      if (v.kisitli == null) {
+        const ilk = olmaz.filter((y) => (y.f || []).includes('olmaz0'));
+        v.kisitli = ilk.filter((y) => v.yasakli.includes(y.id)).length >= ilk.length - 5;
+        v.olmazIslenen = v.kisitli ? ilk.map((y) => y.id) : [];
+      }
+      if (v.kisitli) for (const y of olmaz) if (!v.olmazIslenen.includes(y.id)) { v.olmazIslenen.push(y.id); if (!v.yasakli.includes(y.id)) v.yasakli.push(y.id); }
+      return v;
+    }
+  } catch (e) {}
+  return { surum: 2, kisi: 4, menuler: {}, modlar: {}, yasakli: [], oy: {}, ekli: [], misafirGunler: [], saglikli: {} };
+}
+let D = yukle();
+// aileden biri yeni telefona kurarsa: adres sonuna ?ev=bizim eklenir
+try {
+  if (new URLSearchParams(location.search).get('ev') === 'bizim' && !D.kisitli) {
+    const olmaz = YEMEKLER.filter((y) => (y.f || []).includes('olmaz')).map((y) => y.id);
+    D.kisitli = true; D.evSecenegi = true; D.kisi = D.kisi === 4 ? 5 : D.kisi; D.olmazIslenen = olmaz;
+    for (const id of olmaz) if (!D.yasakli.includes(id)) D.yasakli.push(id);
+    localStorage.setItem(ANAHTAR, JSON.stringify(D));
+  }
+  if (new URLSearchParams(location.search).get('ev')) history.replaceState(null, '', location.pathname);
+} catch (e) {}
+const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(D)); } catch (e) { bildir('Kaydedilemedi: telefon hafızası dolu olabilir.'); } };
+
+// ---------- tarih ----------
+const gunAnahtari = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const gunEkle = (t, n) => { const x = new Date(t); x.setDate(x.getDate() + n); return x; };
+const bugun = () => { const t = new Date(); t.setHours(12, 0, 0, 0); return t; };
+const haftaSonu = (t) => t.getDay() === 0 || t.getDay() === 6;
+// sekmeler: 0/1 = ev menüsü (bugün/yarın), g/o/p/r = mutfak sekmeleri (ayrı geçmiş), s = sağlıklı
+const modMu = () => typeof gun === 'string' && gun in MODLAR;
+const depoAd = () => gun === 'b' ? 'b:' + (D.bolge || '') : gun === 'w' ? 'w:' + (D.mutfak || '') : gun;
+const depo = () => modMu() ? ((D.modlar = D.modlar || {})[depoAd()] = D.modlar[depoAd()] || {}) : D.menuler;
+const misafirMi = (t) => typeof gun === 'number' && (D.misafirGunler || []).includes(gunAnahtari(t));
+function havuzda(y) {
+  const f = (x) => bayrak(y, x);
+  // etin yerini tutan vejetaryen yemekler (soya köfte, burger, döner) sadece vejetaryenlere ve 🌱 sekmesine
+  if (f('vejozel') && !(gun === 'v' || (D.yemez || []).includes('et'))) return false;
+  if (gun in OZM) return f(OZM[gun]) || f('yok') || (f('meyve') && gun !== 'sf');
+  if (f('ozelmenu')) return false;
+  if (gun === 'v') return (f('vej') || f('yok') || f('meyve')) && !f('dunya');
+  if (gun === 'gl') return (f('glutensiz') || f('yok') || f('meyve')) && !f('dunya');
+  if (gun === 'w') return y.dm === D.mutfak || f('yok');
+  if (f('dunya')) return false;
+  if (gun === 'b') return (y.b || []).includes(D.bolge) || f('yok');
+  if (f('karadeniz')) return false;
+  if (gun === 'o') return f('osmanli') || f('yok');
+  if (gun === 'p') return !f('zahmetli') && !f('islat') && !f('marine') && (y.sure || 0) <= (y.k === 'ana' ? 40 : 35);
+  if (gun === 'g' || gun === 'r') return true;
+  // Bugün/Yarın: bizim evde (kısıtlı) Van ağırlıklı ev listesi, başkalarında bütün Türk mutfağı
+  return D.kisitli ? !f('genel') && !f('saray') : true;
+}
+const ARA = { k: 'ara', ad: 'Ara sıcak', ikon: '🥟' };
+const katlar = (t) => gun === 'r' ? [...R_IFTAR, ...R_SAHUR] : MOD_EK[gun] ? [...KATLAR, ...MOD_EK[gun]] : misafirMi(t) ? [KATLAR[0], KATLAR[1], ARA, ...KATLAR.slice(2)] : KATLAR;
+
+// ---------- yemek havuzu ----------
+const tumYemekler = () => YEMEKLER.concat(D.ekli || [], SAGLIKLI, RAMAZAN, GUN);
+const yemek = (id) => tumYemekler().find((y) => y.id === id);
+function mevsimde(y, t) {
+  if (!y.ay.includes(t.getMonth() + 1)) return false;
+  if (y.yasak) { // [[ay,gün],[ay,gün]] arası gelmez
+    const md = (t.getMonth() + 1) * 100 + t.getDate();
+    const [a, b] = y.yasak.map(([m, d]) => m * 100 + d);
+    if (md >= a && md < b) return false;
+  }
+  return true;
+}
+const bayrak = (y, f) => (y.f || []).includes(f);
+
+// geçmiş: verilen günden önceki n günün menüleri
+function oncekiMenuler(t, n) {
+  const out = [];
+  for (let i = 1; i <= n; i++) { const m = depo()[gunAnahtari(gunEkle(t, -i))]; if (m) out.push(m); }
+  return out;
+}
+const sonGunlerde = (t, n, kat) => new Set(oncekiMenuler(t, n).map((m) => m[kat]).filter(Boolean));
+
+function agirlikliSec(liste, agirlik) {
+  const w = liste.map(agirlik); const top = w.reduce((a, b) => a + b, 0);
+  if (!top) return liste[Math.floor(Math.random() * liste.length)] || null;
+  let r = Math.random() * top;
+  for (let i = 0; i < liste.length; i++) { r -= w[i]; if (r <= 0) return liste[i]; }
+  return liste[liste.length - 1];
+}
+const temelAgirlik = (y) => (typeof gun === 'number' && D.yore && (y.b || []).includes(D.yore) ? 2 : 1) * (bayrak(y, 'genel') ? (gun === 'g' ? 2.5 : 1) : modMu() && !(y.w < 1) ? 1 : (y.w ?? 1)) * (D.oy[y.id] === 1 ? 1.6 : D.oy[y.id] === -1 ? 0.3 : 1);
+function aday(kat, t, haric = []) {
+  const temel = tumYemekler().filter((y) => y.k === kat && mevsimde(y, t) && !D.yasakli.includes(y.id) && !haric.includes(y.id) && !yenmez(y));
+  const l = temel.filter(havuzda);
+  // mutfak sekmesinde o kategoride hiç yemek kalmazsa genelden seç
+  return l.some((y) => !bayrak(y, 'yok')) || !modMu() ? l : temel.filter((y) => !bayrak(y, 'ozelmenu') && (!bayrak(y, 'saray') || gun === 'g') && (!bayrak(y, 'karadeniz') || D.bolge === 'Karadeniz') && !bayrak(y, 'dunya'));
+}
+
+// ---------- menü kuralları ----------
+function anaSec(t, haric = []) {
+  const son14 = sonGunlerde(t, 14, 'ana');
+  const dun = depo()[gunAnahtari(gunEkle(t, -1))];
+  const dunTur = dun && yemek(dun.ana) ? yemek(dun.ana).tur : null;
+  const hafta = oncekiMenuler(t, 6).map((m) => yemek(m.ana)).filter(Boolean);
+  const say = (tur) => hafta.filter((y) => y.tur === tur).length;
+  const rahat = haftaSonu(t) || misafirMi(t);
+  const kurallar = [
+    (y) => !son14.has(y.id),
+    (y) => y.tur !== dunTur,
+    (y) => !(y.tur === 'Bakliyat' && say('Bakliyat') >= 2),
+    (y) => !(y.tur === 'Balık' && say('Balık') >= 1),
+    (y) => rahat || !zahmetliMi(y),
+  ];
+  const misafir = misafirMi(t);
+  let liste = aday('ana', t, haric);
+  // misafir günü: ana yemek et yemeği (güveç, sote, kebap, kavurma...); sarma/dolma/börek ara sıcağa gider
+  if (misafir) { const m = liste.filter((y) => bayrak(y, 'misafirana')); if (m.length) liste = m; }
+  // kurallar sırayla gevşetilir: hiçbir aday kalmazsa en son kural düşer
+  for (let n = kurallar.length; n >= 0; n--) {
+    const l = liste.filter((y) => kurallar.slice(0, n).every((f) => f(y)));
+    if (l.length) { liste = l; break; }
+  }
+  return agirlikliSec(liste, (y) => temelAgirlik(y) * (misafir && y.ag === 'Ağır' ? 1.5 : 1));
+}
+
+function araSec(t, ana, haric = []) {
+  const son7 = sonGunlerde(t, 7, 'ara');
+  let liste = aday('ana', t, haric).filter((y) => bayrak(y, 'arasicak') && y.id !== ana?.id);
+  const l2 = liste.filter((y) => !son7.has(y.id)); if (l2.length) liste = l2;
+  return agirlikliSec(liste, temelAgirlik);
+}
+
+// ramazan: iftariyelik ve sahur kalemleri
+const R_EK = ['iftariye', 'sahur', 'sahuryan', 'sahuricecek'];
+function basitSec(t, kat, haric) {
+  const once = sonGunlerde(t, 3, kat);
+  let l = aday(kat, t, haric); const l2 = l.filter((y) => !once.has(y.id)); if (l2.length) l = l2;
+  return agirlikliSec(l, temelAgirlik);
+}
+
+function corbaSec(t, ana, haric = []) {
+  const son4 = sonGunlerde(t, 4, 'corba');
+  let liste = aday('corba', t, haric).filter((y) => !son4.has(y.id) && (haftaSonu(t) || misafirMi(t) || !zahmetliMi(y)));
+  if (ana && (ana.tur === 'Bakliyat')) liste = liste.filter((y) => y.tur !== 'Bakliyat' && !bayrak(y, 'nohut'));
+  if (!liste.length) liste = aday('corba', t, haric);
+  // yazın sıcak günlerde cacık öne çıksın
+  return agirlikliSec(liste, (y) => temelAgirlik(y) * (bayrak(y, 'cacik') ? (gun === 'r' ? 0.2 : 1.5) : 1) * (gun === 'r' && /mercimek|ezogelin|yayla|tarhana/i.test(y.ad) ? 2.5 : 1));
+}
+
+function yanSec(t, ana, haric = []) {
+  const hepsi = aday('yan', t, haric);
+  const yok = hepsi.find((y) => bayrak(y, 'yok')) || tumYemekler().find((y) => bayrak(y, 'yok'));
+  if (!ana) return null;
+  if (bayrak(ana, 'pilavyok') || ana.tur === 'Hamur' || ana.tur === 'Balık') return haric.includes(yok?.id) ? agirlikliSec(hepsi.filter((y) => !bayrak(y, 'yok')), temelAgirlik) : yok;
+  let liste = hepsi.filter((y) => !bayrak(y, 'yok'));
+  if (bayrak(ana, 'patates')) liste = liste.filter((y) => y.tur !== 'Patates');
+  // ana malzemesi aynı olan yan yemek gelmesin (etli nohut + nohutlu pilav gibi)
+  for (const m of ['nohut', 'mercimek', 'şehriye']) if (ana.ad.toLocaleLowerCase('tr').includes(m)) liste = liste.filter((y) => !y.ad.toLocaleLowerCase('tr').includes(m));
+  const son2 = sonGunlerde(t, 2, 'yan');
+  const l2 = liste.filter((y) => !son2.has(y.id)); if (l2.length) liste = l2;
+  return agirlikliSec(liste, (y) => {
+    let w = temelAgirlik(y);
+    if (y.tur === 'Pilav') w *= 3;
+    if (ana.tur === 'Bakliyat' && /pirinç/i.test(y.ad)) w *= 3;
+    if (/mercimek|ıspanak/i.test(ana.ad) && /bulgur/i.test(y.ad)) w *= 3;
+    if (misafirMi(t) && y.ad.toLocaleLowerCase('tr').includes('iç pilav')) w *= 8;
+    return w;
+  });
+}
+
+function salataSec(t, ana, corba, haric = []) {
+  let liste = aday('salata', t, haric);
+  if (ana && bayrak(ana, 'patates')) liste = liste.filter((y) => !/patates/i.test(y.ad));
+  if (ana && bayrak(ana, 'patlican')) liste = liste.filter((y) => !/patlıcan/i.test(y.ad));
+  if (corba && bayrak(corba, 'cacik')) liste = liste.filter((y) => !/cacık/i.test(y.ad));
+  if (misafirMi(t)) { const l = liste.filter((y) => !bayrak(y, 'tursu') && !bayrak(y, 'gunluk')); if (l.length) liste = l; }
+  const son2 = sonGunlerde(t, 2, 'salata');
+  const l2 = liste.filter((y) => !son2.has(y.id)); if (l2.length) liste = l2;
+  return agirlikliSec(liste, (y) => {
+    let w = temelAgirlik(y);
+    if (misafirMi(t) && /çoban|gavurdağı|ezme|cacık|haydari/i.test(y.ad)) w *= 2.5;
+    if (ana && ana.tur === 'Balık' && /roka|soğan|mevsim/i.test(y.ad)) w *= 4;
+    if (ana && ana.tur === 'Bakliyat' && bayrak(y, 'tursu')) w *= 4;
+    if (ana && bayrak(ana, 'yogurtister') && /cacık|haydari|yoğurt/i.test(y.ad)) w *= 3;
+    if (bayrak(y, 'tursu') && !(ana && ana.tur === 'Bakliyat')) w *= 0.3;
+    return w;
+  });
+}
+
+function tatliSec(t, ana, haric = []) {
+  const ozelGun = misafirMi(t) || gun === 'r' || gun === 'o' || gun === 'b' || gun === 'w';
+  const hepsi = aday('tatli', t, haric).filter((y) => (ozelGun || !bayrak(y, 'ozel')) && !(ozelGun && (bayrak(y, 'nadir') || bayrak(y, 'gunluk'))));
+  const meyve = hepsi.find((y) => bayrak(y, 'meyve'));
+  const hafta = oncekiMenuler(t, 6).map((m) => yemek(m.tatli)).filter(Boolean);
+  const yapilan = hafta.filter((y) => !bayrak(y, 'meyve')).length;
+  const serbetli = hafta.filter((y) => y.tur === 'Şerbetli').length;
+  const agir = ana && ana.ag === 'Ağır';
+  let meyveOlasilik = agir ? 0.75 : 0.55;
+  if (yapilan >= 3) meyveOlasilik = 0.9;
+  if (ozelGun) meyveOlasilik = 0;
+  if (meyve && Math.random() < meyveOlasilik) return meyve;
+  let liste = hepsi.filter((y) => !bayrak(y, 'meyve'));
+  if (!ozelGun && (agir || serbetli >= 1)) liste = liste.filter((y) => y.tur !== 'Şerbetli');
+  const son7 = sonGunlerde(t, 7, 'tatli');
+  const l2 = liste.filter((y) => !son7.has(y.id)); if (l2.length) liste = l2;
+  if (!liste.length) liste = hepsi.filter((y) => !bayrak(y, 'meyve'));
+  if (!liste.length) return meyve || tumYemekler().find((y) => bayrak(y, 'meyve')) || null;
+  return agirlikliSec(liste, (y) => temelAgirlik(y) * (ana && ana.tur === 'Balık' && y.tur === 'Helva' ? 4 : 1) * (ozelGun && (y.tur === 'Şerbetli' || y.tur === 'Sütlü' || bayrak(y, 'ozel')) ? 3 : 1) * (gun === 'r' && /güllaç/i.test(y.ad) ? 6 : 1) * (bayrak(y, 'nadir') ? 0.2 : 1));
+}
+
+function menuKur(t) {
+  const ana = anaSec(t);
+  const corba = corbaSec(t, ana);
+  const yan = yanSec(t, ana);
+  const salata = salataSec(t, ana, corba);
+  const tatli = tatliSec(t, ana);
+  const m = { ana: ana?.id, corba: corba?.id, yan: yan?.id, salata: salata?.id, tatli: tatli?.id, pisti: false };
+  if (misafirMi(t)) m.ara = araSec(t, ana)?.id;
+  if (gun === 'r') for (const k of R_EK) m[k] = basitSec(t, k, [])?.id;
+  for (const c of MOD_EK[gun] || []) m[c.k] = basitSec(t, c.k, [])?.id;
+  return m;
+}
+function menuAl(t) {
+  const a = gunAnahtari(t);
+  const d = depo();
+  if (!d[a]) {
+    if (gun === 'g') { // herkese aynı günün menüsü: tarihe göre sabit tohum
+      let x = 0; for (const ch of a) x = (x * 31 + ch.charCodeAt(0)) >>> 0;
+      const asil = Math.random; Math.random = () => { x = (x + 0x6D2B79F5) >>> 0; let z = x; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
+      try { d[a] = menuKur(t); } finally { Math.random = asil; }
+    } else d[a] = menuKur(t);
+    temizle(); kaydet();
+  }
+  if (misafirMi(t) && !d[a].ara) { d[a].ara = araSec(t, yemek(d[a].ana))?.id; kaydet(); }
+  if (gun === 'r' && !d[a].sahur) { for (const k of R_EK) d[a][k] = basitSec(t, k, [])?.id; kaydet(); }
+  for (const c of MOD_EK[gun] || []) if (!(c.k in d[a])) { d[a][c.k] = basitSec(t, c.k, [])?.id; kaydet(); }
+  return d[a];
+}
+function degistir(t, kat) {
+  const a = gunAnahtari(t); const m = depo()[a];
+  const ana = yemek(m.ana); const corba = yemek(m.corba);
+  const haric = [m[kat]];
+  let yeni;
+  if (kat === 'ana') {
+    yeni = anaSec(t, haric);
+    m.ana = yeni?.id;
+    // ana değişince ona bağlı kalemler uyumsuz kalmasın
+    const y = yemek(m.yan);
+    if (!y || bayrak(yeni, 'pilavyok') || yeni?.tur === 'Hamur' || yeni?.tur === 'Balık' || bayrak(y, 'yok') || (bayrak(yeni, 'patates') && y.tur === 'Patates')) m.yan = yanSec(t, yeni)?.id;
+    const c = yemek(m.corba);
+    if (yeni?.tur === 'Bakliyat' && c && (c.tur === 'Bakliyat' || bayrak(c, 'nohut'))) m.corba = corbaSec(t, yeni)?.id;
+    if (!misafirMi(t) && yeni?.ag === 'Ağır' && yemek(m.tatli)?.tur === 'Şerbetli') m.tatli = tatliSec(t, yeni)?.id;
+    if (m.ara === yeni?.id) m.ara = araSec(t, yeni)?.id;
+  } else if (kat === 'ara') m.ara = araSec(t, ana, haric)?.id;
+  else if (R_EK.includes(kat) || (MOD_EK[gun] || []).some((c) => c.k === kat)) m[kat] = basitSec(t, kat, haric)?.id;
+  else if (kat === 'corba') m.corba = corbaSec(t, ana, haric)?.id;
+  else if (kat === 'yan') m.yan = yanSec(t, ana, haric)?.id;
+  else if (kat === 'salata') m.salata = salataSec(t, ana, corba, haric)?.id;
+  else if (kat === 'tatli') m.tatli = tatliSec(t, ana, haric)?.id;
+  kaydet(); ciz();
+}
+// 60 günden eski menüleri sil
+function temizle() {
+  const sinir = gunAnahtari(gunEkle(bugun(), -60));
+  for (const d of [D.menuler, ...Object.values(D.modlar || {})]) for (const k of Object.keys(d)) if (k < sinir) delete d[k];
+}
+
+// ---------- sağlıklı beslen ----------
+const S_KATLAR = [
+  { k: 'kahvalti', ad: 'Kahvaltı', saat: '08:00', ikon: '🍳' },
+  { k: 'ara1', havuz: 'ara', ad: 'Kuşluk ara öğünü', saat: '10:30', ikon: '🥜' },
+  { k: 'ogle', ad: 'Öğle', saat: '13:00', ikon: '🥙' },
+  { k: 'ara2', havuz: 'ara', ad: 'İkindi ara öğünü', saat: '16:00', ikon: '🍎' },
+  { k: 'aksam', ad: 'Akşam', saat: '19:00', ikon: '🍽️' },
+];
+function sOnceki(t, n) { const o = []; for (let i = 1; i <= n; i++) { const m = (D.saglikli || {})[gunAnahtari(gunEkle(t, -i))]; if (m) o.push(m); } return o; }
+function sSec(t, kat, m, haric = []) {
+  const havuz = S_KATLAR.find((c) => c.k === kat).havuz || kat;
+  let liste = aday(havuz, t, haric);
+  // son günlerde gelenler gelmesin (ara öğün: 2 gün, kahvaltı: 3 gün, öğle/akşam: 7 gün)
+  const gun = { kahvalti: 3, ara1: 2, ara2: 2, ogle: 7, aksam: 7 }[kat];
+  const once = new Set(sOnceki(t, gun).flatMap((x) => havuz === 'ara' ? [x.ara1, x.ara2] : [x[kat]]));
+  const ayni = new Set(Object.entries(m).filter(([k]) => k !== kat).map(([, v]) => v));
+  const yemekTur = (k) => yemek(m[k])?.tur;
+  const kurallar = [
+    (y) => !ayni.has(y.id),
+    (y) => !once.has(y.id),
+    // öğle ve akşam aynı türden olmasın; günde en fazla bir bakliyat
+    (y) => !(kat === 'aksam' && y.tur === yemekTur('ogle')) && !(kat === 'ogle' && y.tur === yemekTur('aksam')),
+    (y) => !(y.tur === 'Bakliyat' && (kat === 'aksam' ? yemekTur('ogle') : kat === 'ogle' ? yemekTur('aksam') : '') === 'Bakliyat'),
+    // iki ara öğün aynı türden olmasın
+    (y) => !(havuz === 'ara' && y.tur === yemekTur(kat === 'ara1' ? 'ara2' : 'ara1')),
+  ];
+  for (let n = kurallar.length; n >= 0; n--) {
+    const l = liste.filter((y) => kurallar.slice(0, n).every((f) => f(y)));
+    if (l.length) { liste = l; break; }
+  }
+  return agirlikliSec(liste, temelAgirlik);
+}
+function saglikliAl(t) {
+  D.saglikli = D.saglikli || {};
+  const a = gunAnahtari(t);
+  if (!D.saglikli[a]) {
+    const m = {};
+    for (const c of ['aksam', 'ogle', 'kahvalti', 'ara1', 'ara2']) m[c] = sSec(t, c, m)?.id;
+    D.saglikli[a] = m;
+    const sinir = gunAnahtari(gunEkle(bugun(), -60));
+    for (const k of Object.keys(D.saglikli)) if (k < sinir) delete D.saglikli[k];
+    kaydet();
+  }
+  return D.saglikli[a];
+}
+function cizSaglikli() {
+  const t = bugun();
+  const m = saglikliAl(t);
+  let h = `<p class="soz">Bugünün dengeli planı. Öğün atlamamak ve ara öğünleri proteinle yapmak kan şekerini dengede tutar.</p><div class="kart">`;
+  for (const c of S_KATLAR) {
+    h += satir(c, yemek(m[c.k]), 'data-sdegis', 'data-smenu');
+  }
+  h += `</div><p class="soluk" style="font-size:13px;margin:10px 4px 0">Şeker hastalığı varsa ya da kan şekerini düşüren bir ilaç kullanılıyorsa, öğün düzeni için doktora ya da diyetisyene danışın.</p>
+    <div class="dugmeler"><button class="buyuk wa" id="waBtn">WhatsApp'a gönder</button><button class="buyuk ikincil" id="resimBtn">🖼️ Resim olarak paylaş</button></div>`;
+  $('#ana').innerHTML = h;
+}
+
+// ---------- ekran ----------
+let gun = 0;
+const SOZLER = {
+  kis: ['Hava soğuk, sıcak bir çorba iyi gider.', 'Kış akşamı: tencere yemeği zamanı.', 'Soğukta mercimek çorbası gibisi yok.'],
+  ilk: ['Bahar geldi, taze sebzeler tezgâhta.', 'İlkbahar sofrası: hafif ve taze.'],
+  yaz: ['Sıcakta hafif bir sofra iyi gelir.', 'Yaz akşamı: soğuk ayran aşı ya da cacık iyi gider.'],
+  son: ['Sonbahar: balık mevsimi başladı.', 'Serin akşamlara sıcak tencere yemeği.'],
+};
+// ---------- özel günler (Diyanet dini günler takvimi; her yıl yeni yılın tarihleri eklenmeli) ----------
+const DINI_GUNLER = [['2026-12-10', 'kandil', 'Regaip Kandili'], ['2027-01-04', 'kandil', 'Miraç Kandili'], ['2027-01-22', 'kandil', 'Berat Kandili'],
+  ['2027-02-08', 'ramazan', 'Ramazan başladı'], ['2027-03-05', 'kandil', 'Kadir Gecesi'], ['2027-03-08', 'arefe', 'Ramazan Bayramı arefesi'],
+  ['2027-03-09', 'bayram', 'Ramazan Bayramı'], ['2027-03-10', 'bayram', 'Ramazan Bayramı 2. gün'], ['2027-03-11', 'bayram', 'Ramazan Bayramı 3. gün'],
+  ['2027-05-15', 'karefe', 'Kurban Bayramı arefesi'], ['2027-05-16', 'kurban', 'Kurban Bayramı'], ['2027-05-17', 'kurban', 'Kurban Bayramı 2. gün'], ['2027-05-18', 'kurban', 'Kurban Bayramı 3. gün'], ['2027-05-19', 'kurban', 'Kurban Bayramı 4. gün'],
+  ['2027-06-06', 'hicri', 'Hicri yılbaşı'], ['2027-06-15', 'asure', 'Aşure Günü'], ['2027-08-13', 'kandil', 'Mevlid Kandili'], ['2027-12-02', 'kandil', 'Regaip Kandili'], ['2027-12-24', 'kandil', 'Miraç Kandili']];
+const ymd = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const nPazar = (y, ay, n) => { const d = new Date(y, ay, 1); d.setDate(1 + ((7 - d.getDay()) % 7) + 7 * (n - 1)); return ymd(d); };
+function ozelGun(t) {
+  const k = ymd(t); const y = t.getFullYear();
+  const L = [...DINI_GUNLER, [`${y}-12-31`, 'yilbasi', 'Yılbaşı akşamı'], [nPazar(y, 4, 2), 'anne', 'Anneler Günü'], [nPazar(y, 5, 3), 'baba', 'Babalar Günü']];
+  return L.find((x) => x[0] === k) || null;
+}
+const OG_YEMEK = { kandil: ['Kandil simidi', 'Lokma', 'İrmik helvası', 'Un helvası'], arefe: ['Baklava (hazır yufkayla)', 'Şekerpare', 'Zeytinyağlı yaprak sarma', 'Sütlaç'],
+  bayram: ['Baklava (hazır yufkayla)', 'Şekerpare', 'Güllaç', 'Etli taze fasulye'], karefe: ['Dana kavurma', 'Kuzu kavurma (ev usulü)', 'Baklava (hazır yufkayla)'],
+  kurban: ['Kuzu kavurma (ev usulü)', 'Dana kavurma', 'Sac kavurma (dana)', 'Kuzu tandır', 'Tas kebabı (dana)', 'Kuzu haşlama'], asure: ['Aşure'], hicri: ['Aşure', 'Zerde'],
+  yilbasi: ['Fırında dana tandır', 'Rus salatası', 'Kaz tandır'], anne: [], baba: [] };
+const OG_SOZ = { kandil: 'Kandiliniz mübarek olsun! 🕯️ Kandil simidi, lokma ya da helva yapıp komşuya dağıtmak güzel bir adettir.', ramazan: '🌙 Hayırlı Ramazanlar! İftar ve sahur menüsü Ramazan sekmesinde.',
+  arefe: '🎉 Yarın bayram! Bayram sofrası ve misafirler için şimdiden hazırlık:', bayram: '🎉 Bayramınız mübarek olsun! Misafir gelecekse misafir menüsünü açabilirsin.',
+  karefe: '🐑 Yarın Kurban Bayramı. Et rehberine bir göz at:', kurban: '🐑 Bayramınız mübarek olsun! Kurban eti rehberi ve et yemekleri:', asure: '🥣 Aşure Günü! Aşureyi kaç kase dağıtacaksan ona göre hesaplayalım.',
+  hicri: '🌙 Hicri yılbaşı. 10 gün sonra Aşure Günü; malzemeleri şimdiden alabilirsin.', yilbasi: '🎄 Yılbaşı akşamı! Şef menüsünden özel bir sofra kurabilirsin.',
+  anne: '💐 Anneler Günü! Bugün mutfak anneye tatil: yemeği evin diğerleri yapsın ya da dışarıdan söyleyin 😊', baba: '👔 Babalar Günü! Babanın sevdiği yemeği yapmaya ne dersin?' };
+function ozelGunKart(t) {
+  const og = ozelGun(t); if (!og) return '';
+  const [, tur, ad] = og;
+  const yem = (OG_YEMEK[tur] || []).map((n) => tumYemekler().find((y) => y.ad === n)).filter((y) => y && y.tarif && !yenmez(y) && !D.yasakli.includes(y.id));
+  let h = `<div class="ozelgun"><b>${esc(ad)}</b><p>${esc(OG_SOZ[tur] || '')}</p>`;
+  if (yem.length) h += `<div class="cipler">${yem.map((y) => `<span class="cip" data-tarif="${y.id}">📖 ${esc(y.ad)}</span>`).join('')}</div>`;
+  if (tur === 'ramazan') h += '<button class="buyuk ikincil" data-gun="r">🌙 Ramazan menüsü</button>';
+  if (tur === 'yilbasi' || tur === 'baba') h += '<button class="buyuk ikincil" data-gun="sf">👨‍🍳 Şef menüsü</button>';
+  if (tur === 'karefe' || tur === 'kurban') h += '<button class="buyuk ikincil" id="kurbanBtn">🥩 Kurban eti rehberi</button>';
+  if (tur === 'asure') h += '<button class="buyuk ikincil" id="asureBtn">🧮 Aşure dağıtım hesabı</button>';
+  return h + '</div>';
+}
+function kurbanRehberi() {
+  pencere(`<div class="tarif"><h2>🥩 Kurban eti rehberi</h2>
+    <h3>Kesimden sonra</h3><ol><li>Eti hemen pişirmeyin; buzdolabında en az 12–24 saat dinlendirin. Sıcak et sert ve kokulu olur.</li><li>Eti kanından arındırıp kurulayın, kemikli ve kemiksiz parçaları ayırın.</li><li>Bir pişirimlik porsiyonlara bölün (4–5 kişi için yarım–1 kg), poşetin üstüne tarih ve parça adı yazın.</li><li>Kıymalık parçaları çektirip yassı poşetlerde dondurun; daha hızlı çözülür.</li></ol>
+    <h3>Hangi parça ne olur?</h3><ul><li><b>But, kol:</b> kavurma, tandır, fırın</li><li><b>Kaburga, gerdan:</b> haşlama, güveç, çorba</li><li><b>Pirzola, bonfile:</b> ızgara, tava</li><li><b>Kemikler:</b> et suyu (dondurup çorbalarda kullanın)</li><li><b>Yağlı parçalar:</b> kavurmaya (kendi yağıyla)</li></ul>
+    <h3>Saklama</h3><ul><li>Buzdolabında 2–3 gün, derin dondurucuda 6–8 ay.</li><li>Çözdürmeyi buzdolabının alt rafında yapın; çözülen eti tekrar dondurmayın.</li><li>Kavurmayı kendi yağıyla kavanozlayıp buzdolabında 2–3 hafta saklayabilirsiniz.</li></ul>
+    <h3>Paylaştırma</h3><p class="soluk">Gelenek: üçte biri ev, üçte biri akraba–komşu, üçte biri ihtiyaç sahipleri.</p>
+    <div class="dugmeler"><button class="buyuk ikincil" data-kapat>Kapat</button></div></div>`);
+}
+let carpanOver = null;
+function asureHesap() {
+  const y = tumYemekler().find((x) => x.ad === 'Aşure'); if (!y) return;
+  pencere(`<div class="tarif"><h2>🧮 Aşure dağıtım hesabı</h2><p class="soluk">Kaç kase dağıtacaksın? (Ev için ayıracağın kaseleri de say.) Tarif yaklaşık 20 kase verir; seçtiğin kase sayısına göre malzemeleri hesaplarım.</p>
+    <div class="cipler">${[10, 20, 30, 40, 50, 75, 100].map((n) => `<button class="cip" data-asure="${n}">${n} kase</button>`).join('')}</div>
+    <div class="dugmeler"><button class="buyuk ikincil" data-kapat>Kapat</button></div></div>`);
+}
+
+// Ayın 15-20'si arasında bir gün (tercihen hafta sonu) "dışarıdan yiyelim" günü
+function disaridaGunu(t) {
+  const y = t.getFullYear(), a = t.getMonth();
+  let x = (y * 12 + a) * 2654435761 >>> 0;
+  const gunler = [15, 16, 17, 18, 19, 20];
+  const hs = gunler.filter((g) => [0, 5, 6].includes(new Date(y, a, g).getDay()));
+  const L = hs.length ? hs : gunler;
+  return L[x % L.length];
+}
+const disaridaMi = (t) => typeof gun === 'number' && t.getDate() === disaridaGunu(t) && !(D.disariGec || []).includes(gunAnahtari(t)) && !misafirMi(t);
+function soz(t) {
+  const ay = t.getMonth() + 1;
+  const s = [12, 1, 2].includes(ay) ? SOZLER.kis : ay <= 5 ? SOZLER.ilk : ay <= 8 ? SOZLER.yaz : SOZLER.son;
+  const yz = D.yemez || []; const L = s.filter((x) => !((yz.includes('balik') || yz.includes('et')) && /balık|hamsi|palamut|lüfer/i.test(x)) && !(yz.includes('et') && /\bet\b|kuzu|kurban|kavurma|sucuk/i.test(x)) && !(yz.includes('patlican') && /patlıcan/i.test(x)));
+  return (L.length ? L : ['Afiyet olsun!'])[t.getDate() % (L.length || 1)];
+}
+const R_IFTAR = [{ k: 'iftariye', ad: 'İftariyelik', ikon: '🫒' }, ...KATLAR];
+const R_SAHUR = [{ k: 'sahur', ad: 'Sahurluk', ikon: '🍳' }, { k: 'sahuryan', ad: 'Yanına', ikon: '🧀' }, { k: 'sahuricecek', ad: 'İçecek', ikon: '🥛' }];
+const NOT_GIZLE = /^(Marmara|Ege|Akdeniz|İç Anadolu|Doğu Anadolu|Güneydoğu|Karadeniz)$|^\S+(yle|yla|le|la)$|Anadolu|yasağı|yerine dana|girmez|konmaz|gelmez|Etsiz gün|iyi gider|Misafir|Zahmetli/;
+function satir(c, y, degis, menu) {
+  const yok = !y || bayrak(y, 'yok');
+  const meta = y && !yok ? [besinGoster() && y.kc ? `≈${y.kc} kcal · ${y.pr} g protein` : '', y.sure ? `${y.sure} dk` : '', y.not && !bayrak(y, 'meyve') && !NOT_GIZLE.test(y.not) ? y.not : ''].filter(Boolean).join(' · ') : '';
+  return `<div class="satir">
+      <div class="ikon">${c.ikon}</div>
+      <div class="govde"${y && y.tarif ? ` data-tarif="${y.id}"` : ''}><div class="etiket">${c.ad}${c.saat ? ' · ' + c.saat : ''}</div>
+        <div class="ad${yok ? ' yok' : ''}">${esc(yok ? (c.k === 'yan' ? 'Gerekmez' : 'Öneri yok') : y.ad)}</div>
+        ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>
+      <button class="kucuk-btn" ${degis}="${c.k}" aria-label="${c.ad} değiştir">🔄</button>
+      ${y && !yok ? `<button class="kucuk-btn" ${menu}="${c.k}" aria-label="Bunu istemiyorum">👎</button>` : ''}
+    </div>`;
+}
+const tarihYaz = (t, ek) => { $('#tarih').textContent = `${t.getDate()} ${AYLAR[t.getMonth()]} ${GUNLER[t.getDay()]} · ${ek}`; };
+function ciz() {
+  const grup = gun === 0 || gun === 1 ? 'ev' : ['h', 'd', 'k'].includes(gun) ? gun : 'daha';
+  document.querySelectorAll('.altnav button').forEach((b) => b.classList.toggle('secili', b.dataset.grup === grup));
+  $('#ustSekme').innerHTML = grup === 'ev' ? `<button class="sekme${gun === 0 ? ' secili' : ''}" data-gun="0">Bugün</button><button class="sekme${gun === 1 ? ' secili' : ''}" data-gun="1">Yarın</button>`
+    : grup === 'daha' ? `<button class="sekme" id="dahaBtn2">☰ Diğer menüler</button><button class="sekme secili">${esc(DAHA.find((x) => x[0] === gun)?.[1] || '')}</button>` : '';
+  if (gun === 's') { tarihYaz(bugun(), 'Sağlıklı beslen'); cizSaglikli(); return; }
+  if (gun === 'd') { tarihYaz(bugun(), 'Dolapta ne var?'); cizDolap(); return; }
+  if (gun === 'k') { cizK(); return; }
+  if (gun === 'h') { cizHafta(); return; }
+  if (gun === 'tt') { tarihYaz(bugun(), 'Tatlılar'); cizTatli(); return; }
+  const bolgeSec = gun === 'b' ? `<div class="cipler">${BOLGELER.map((b) => `<button class="cip${D.bolge === b ? ' secili' : ''}" data-bolge="${b}">${b}</button>`).join('')}</div>` : '';
+  const mutfakSec = gun === 'w' ? `<div class="cipler">${MUTFAKLAR.map(([m, b]) => `<button class="cip${D.mutfak === m ? ' secili' : ''}" data-mutfak="${m}">${b} ${m}</button>`).join('')}</div>` : '';
+  if (gun === 'w' && !D.mutfak) { tarihYaz(bugun(), 'Dünya mutfağı'); $('#ana').innerHTML = `<p class="soz">🌍 Hangi mutfaktan olsun? Tarifler Türkiye'de bulunan malzemelerle; domuz eti ve alkol yok.</p>${mutfakSec}`; return; }
+  if (gun === 'b' && !D.bolge) { tarihYaz(bugun(), 'Bölgesel'); $('#ana').innerHTML = `<p class="soz">🗺️ Hangi bölgenin mutfağından olsun?</p>${bolgeSec}`; return; }
+  const gunNo = modMu() ? 0 : gun;
+  const t = gunEkle(bugun(), gunNo);
+  tarihYaz(t, gun === 'b' ? D.bolge + ' mutfağı' : gun === 'w' ? D.mutfak + ' mutfağı' : modMu() ? MODLAR[gun].ad : `${D.kisi || 4} kişilik`);
+  const m = menuAl(t);
+  const hazirlik = katlar(t).map((c) => yemek(m[c.k])).filter((y) => y && (bayrak(y, 'islat') || bayrak(y, 'marine')));
+  let h = gun === 'r' ? '' : gun === 'b' ? bolgeSec : gun === 'w' ? mutfakSec : `<p class="soz">${esc(modMu() ? MODLAR[gun].soz : misafirMi(t) ? '🎉 Misafir menüsü: et yemeği, ara sıcak ve gerçek tatlı.' : soz(t))}</p>`;
+  if (typeof gun === 'number' && !disaridaMi(t)) h = ozelGunKart(t) + h + oylamaKart(t);
+  if (disaridaMi(t)) h = `<div class="disari"><div style="font-size:34px">🍕🥙🍔</div><b>${gun === 1 ? 'Yarın' : 'Bugün'} dışarıdan yiyelim!</b><p>Ay ortası geldi, mutfağa bir gün izin. Pide, lahmacun, döner… ya da bir lokantaya gidin. Bulaşık da yok 😊</p><button class="buyuk ikincil" data-disari-gec="${gunAnahtari(t)}">Yine de pişireceğim, menüyü göster</button></div>`;
+  else if (hazirlik.length) {
+    const ne = hazirlik.map((y) => `<b>${esc(y.ad)}</b>: ${esc(bayrak(y, 'islat') ? 'akşamdan ıslatılmalı' : 'akşamdan marine edilebilir')}`).join('<br>');
+    h += `<div class="uyari">⏰ ${gun === 1 ? 'Bu akşam hazırla' : 'Ön hazırlık'}: ${ne}</div>`;
+  }
+  if (gun === 'r') {
+    h += '<div class="bolum-baslik">🌙 İftar</div><div class="kart">' + R_IFTAR.map((c) => satir(c, yemek(m[c.k]), 'data-degis', 'data-menu')).join('') + '</div>';
+    h += '<div class="bolum-baslik">🌅 Sahur</div><div class="kart">' + R_SAHUR.map((c) => satir(c, yemek(m[c.k]), 'data-degis', 'data-menu')).join('') + '</div>';
+    h += '<p class="soluk" style="font-size:13px;margin:10px 4px 0">Sahurda tuzlu ve çok baharatlı yiyecekler susatır; bol su için.</p>';
+  } else if (!disaridaMi(t)) {
+    h += '<div class="kart">' + katlar(t).map((c) => satir(c, yemek(m[c.k]), 'data-degis', 'data-menu')).join('') + '</div>';
+    if (besinGoster()) {
+      const L = KATLAR.map((c) => yemek(m[c.k])).filter((y) => y && y.kc);
+      if (L.length) h += `<div class="uyari" style="margin-top:10px">🔢 Akşam menüsü toplamı (1 kişi): ≈ <b>${L.reduce((a, y) => a + y.kc, 0)} kcal</b> · ${L.reduce((a, y) => a + y.pr, 0)} g protein</div>`;
+    }
+  }
+  const disari = disaridaMi(t);
+  if (!disari) h += '<p class="soluk" style="font-size:13px;margin:8px 4px 0">📖 işaretli yemeğe dokun, tarifi açılsın.</p>';
+  if (gunNo === 0 && !modMu() && !yuklu() && !D.kurGizle && (D.acilis || 0) >= 2) h = `<div class="uyari" style="display:flex;gap:8px;align-items:center">📲 <span style="flex:1">Ana ekrana ekle, uygulama gibi açılsın.</span><button class="kucuk-btn" style="width:auto;padding:0 12px;font-weight:600" id="kurBtn">Ekle</button><button class="kucuk-btn" id="kurKapat" aria-label="Kapat">✕</button></div>` + h;
+  h += '<div class="dugmeler">';
+  if (disari) { $('#ana').innerHTML = h + '</div>'; return; }
+  if (gunNo === 0) {
+    if (m.pisti) {
+      const ana = yemek(m.ana);
+      h += `<div class="pisti">✓ Pişirildi. ${ana ? `<b>${esc(ana.ad)}</b> nasıldı?` : ''}
+        ${ana ? `<div class="oy"><button data-oy="1" class="${D.oy[ana.id] === 1 ? 'secili' : ''}">👍</button><button data-oy="-1" class="${D.oy[ana.id] === -1 ? 'secili' : ''}">👎</button></div>` : ''}</div>`;
+    } else h += '<button class="buyuk birincil" id="pistiBtn">Bunu pişirdim ✓</button>';
+  }
+  if (typeof gun === 'number' && !m.pisti && !(D.oylama || {})[gunAnahtari(t)]) h += `<button class="buyuk ikincil" id="oylaBtn">🗳️ Ailene sor: hangisi olsun?</button>`;
+  h += `<button class="buyuk wa" id="waBtn">WhatsApp'a gönder</button><button class="buyuk ikincil" id="resimBtn">🖼️ Menüyü resim olarak paylaş</button>`;
+  if (!modMu()) h += `<button class="buyuk ikincil" id="misafirBtn">${misafirMi(t) ? '↩︎ Normal menüye dön' : `🎉 ${gun === 0 ? 'Bugün' : 'Yarın'} misafir var`}</button>`;
+  h += '</div>';
+  $('#ana').innerHTML = h;
+}
+
+function menuMetni(t, m) {
+  const tr = `${t.getDate()} ${AYLAR[t.getMonth()]}`;
+  const sat = (L) => L.map((c) => { const y = yemek(m[c.k]); return y && !bayrak(y, 'yok') ? `${c.ikon} ${c.saat ? c.ad + ' (' + c.saat + '): ' : ''}${y.ad}` : null; }).filter(Boolean).join('\n');
+  if (gun === 's') return `🥗 Bugünün sağlıklı planı (${tr})\n\n${sat(S_KATLAR)}`;
+  if (gun === 'k') return `${kTur() === 'gun' ? '🫖 Gün / çay saati menüsü' : '🍳 Kahvaltı menüsü'} (${tr})\n\n${sat(K_SATIR[kTur()])}`;
+  if (gun === 'r') return `🌙 İftar (${tr})\n\n${sat(R_IFTAR)}\n\n🌅 Sahur\n\n${sat(R_SAHUR)}`;
+  const baslik = gun === 'b' ? `${D.bolge} mutfağı menüsü` : gun === 'w' ? `${D.mutfak} mutfağı menüsü` : modMu() ? `${MODLAR[gun].ad} menüsü` : `${gun === 1 ? 'Yarın akşamki' : 'Bu akşamki'} menü`;
+  return `🍽️ ${baslik} (${tr})\n\n${sat(katlar(t))}`;
+}
+
+// ---------- bu hafta + alışveriş listesi ----------
+function evGun(i, fn) { const g = gun; gun = i; try { return fn(); } finally { gun = g; } }
+const HAFTA_KAT = ['ana', 'corba', 'yan', 'salata', 'tatli'];
+const BIRIM = /^((?:\d+[¼½¾]|\d+[.,/]?\d*|yarım|bir|birkaç|½|¼|¾)(?:\s*-\s*\d+)?\s*(?:su bardağı|yemek kaşığı|tatlı kaşığı|çay kaşığı|kg|gr|g|litre|lt|ml|adet|demet|diş|dilim|paket|kutu|tutam|avuç|koçan|baş|kase|fincan|yaprak|tane|parça|top|kavanoz|somun|dal|damla|çay bardağı|bardak|kupa|çubuk)?)\s+(.+)$/i;
+const EVDE_VAR = /(^|\s)(su|suyu)$|^(tuz|karabiber|pul biber|kimyon|kekik|nane|kuru nane|su|sıcak su|soğuk su|ılık su|buzlu su|sıvı yağ|kızartma yağı|kızartma için sıvı yağ|yağ|salça|domates salçası|biber salçası|un|şeker|toz şeker|tarçın|yenibahar|kırmızı toz biber|sumak|karbonat|kabartma tozu|vanilya|sirke|karanfil|defne|defne yaprağı|muskat|zerdeçal|isot|beyaz biber|tuz, karabiber)$/;
+// ---------- kişi sayısına göre ölçek ----------
+const TEMEL_KISI = 5;
+const OLCEKLI = ['corba', 'ana', 'yan', 'salata', 'tatli'];
+const carpan = (y) => carpanOver != null ? carpanOver : y && OLCEKLI.includes(y.k) && !bayrak(y, 'yok') ? (D.kisi || 4) / TEMEL_KISI : 1;
+const KESIR = { '½': 0.5, '¼': 0.25, '¾': 0.75, 'yarım': 0.5 };
+const sayiOku = (x) => { const k = x.match(/^(\d+)([¼½¾])$/); return k ? +k[1] + KESIR[k[2]] : _sayiOku(x); };
+const _sayiOku = (x) => KESIR[x] ?? (x.includes('/') ? x.split('/').reduce((a, b) => a / b) : parseFloat(x.replace(',', '.')));
+function guzelSayi(n, birim) {
+  const b = (birim || '').trim().toLocaleLowerCase('tr');
+  if (/^(g|gr)\b/.test(b)) { const st = n < 100 ? 5 : n < 500 ? 25 : 50; return String(Math.max(st, Math.round(n / st) * st)); }
+  if (/^(kg|litre|lt)\b/.test(b)) n = Math.round(n * 4) / 4;
+  else if (/^ml\b/.test(b)) return String(Math.max(10, Math.round(n / 10) * 10));
+  else if (/bardağı|bardak|kaşığı|fincan|kase|paket|kutu|demet|çay bardağı/.test(b)) n = Math.max(0.25, Math.round(n * 4) / 4);
+  else n = Math.max(1, Math.round(n));
+  const t = Math.floor(n), k = Math.round((n - t) * 4) / 4;
+  const ks = { 0: '', 0.25: '¼', 0.5: '½', 0.75: '¾' }[k] ?? '';
+  if (!t && k === 0.5 && !/^(kg|litre|lt)/.test(b)) return 'yarım';
+  return (t ? String(t) : '') + ks || '0';
+}
+function olcekMetin(it, f) {
+  if (Math.abs(f - 1) < 0.01) return it;
+  const m = it.match(/^(\d+[¼½¾]|\d+(?:[.,]\d+)?|\d+\/\d+|yarım|½|¼|¾)(?:\s*-\s*(\d+(?:[.,]\d+)?))?(\s+.*)$/i);
+  if (!m) return it;
+  const a = sayiOku(m[1].toLocaleLowerCase('tr')) * f;
+  const b = m[2] ? sayiOku(m[2]) * f : null;
+  const g1 = guzelSayi(a, m[3]), g2 = b != null ? guzelSayi(b, m[3]) : null;
+  return (g2 && g2 !== g1 ? g1 + '-' + g2 : g1) + m[3];
+}
+
+function malzemeler(y) {
+  if (!y || !y.tarif || !y.tarif.m) return [];
+  const out = [];
+  for (const b of y.tarif.m.split(/\.\s+(?=[A-ZÇĞİÖŞÜ])/)) {
+    const x = b.match(/^([^:,]{2,25}):\s*(.*)$/);
+    for (let it of (x ? x[2] : b).replace(/\([^)]*\)/g, '').replace(/\.$/, '').split(/,\s+/)) {
+      it = it.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); if (!it) continue;
+      it = olcekMetin(it, carpan(y));
+      const m = it.match(BIRIM);
+      let ad = (m ? m[2] : it).toLocaleLowerCase('tr').replace(/\s*(isteğe bağlı|isteğe göre)$/, '').trim();
+      ad = ad.replace(/^(veya|ya da|isteğe göre|isteğe bağlı)\s+/, '');
+      ad = ad.replace(/\s+rendesi$/, '').replace(/^(\S+)un suyu$/, '$1 suyu').replace(/^limonun suyu$/, 'limon').replace(/^limon suyu$/, 'limon').replace(/^yumurta (sarısı|akı)$/, 'yumurta').trim();
+      if (ad.length < 2) continue;
+      out.push({ ad, miktar: m ? m[1] : '' });
+    }
+  }
+  return out;
+}
+const REYONLAR = [['manav', '🥬 Manav'], ['kasap', '🥩 Kasap / balıkçı'], ['sut', '🧀 Süt, peynir, yumurta'], ['bakkal', '🛒 Market / bakkal']];
+function reyon(ad) {
+  if (/kıyma|dana|tavuk|\bet\b|bonfile|antrikot|incik|kuzu|ciğer|sucuk|pastırma|sosis|hamsi|levrek|çipura|sardalya|palamut|mezgit|alabalık|lüfer|uskumru|somon|kefal|balık|midye|ahtapot|kaz\b|kemik/.test(ad)) return 'kasap';
+  if (/süt\b|yoğurt|peynir|kaşar|lor\b|tereyağ|krema|kaymak|yumurta|labne|mozzarella|parmesan|hellim|ayran|kefir|mascarpone/.test(ad)) return 'sut';
+  if (/soğan|sarımsak|domates(?! salçası| püresi)|biber(?! salçası)|patates|patlıcan|havuç|ıspanak|lahana|maydanoz|dereotu|nane(?!$)|taze nane|roka|marul|salatalık|limon|elma|ayva|muz|mantar|bezelye|fasulye(?! \(?kuru)|taze fasulye|bamya|kabak|pırasa|portakal|\bnar\b|kişniş|fesleğen|zencefil|turp|semizotu|pancar|mısır|avokado|mango|armut|kayısı(?! \(kuru)|kiraz|vişne|çilek|ot\b|otlar|yeşillik|pazı|kestane|ebegümeci|şevketi|enginar|karnabahar|brokoli|kereviz|börülce/.test(ad) && !/kuru |konserve|salçası|unu|sirkesi|ekşisi/.test(ad)) return 'manav';
+  return 'bakkal';
+}
+function toplamMiktar(ner) {
+  const top = {}; let birimsiz = 0, okunamayan = 0;
+  for (const { miktar } of ner) {
+    if (!miktar) { okunamayan++; continue; }
+    const m = miktar.match(/^(\d+[¼½¾]|\d+(?:[.,]\d+)?|\d+\/\d+|yarım|½|¼|¾)(?:\s*-\s*(\d+(?:[.,]\d+)?))?\s*(.*)$/i);
+    if (!m) { okunamayan++; continue; }
+    let n = m[2] ? (sayiOku(m[1].toLocaleLowerCase('tr')) + sayiOku(m[2])) / 2 : sayiOku(m[1].toLocaleLowerCase('tr'));
+    let b = (m[3] || '').trim().toLocaleLowerCase('tr');
+    if (b === 'kg') { n *= 1000; b = 'g'; } if (b === 'gr') b = 'g'; if (b === 'litre' || b === 'lt') { n *= 1000; b = 'ml'; }
+    if (!b) { birimsiz += n; continue; }
+    top[b] = (top[b] || 0) + n;
+  }
+  const parca = [];
+  if (birimsiz) parca.push(guzelSayi(birimsiz, '') + ' adet');
+  for (const [b, n] of Object.entries(top)) {
+    if (b === 'g' && n >= 1000) parca.push(guzelSayi(n / 1000, 'kg') + ' kg');
+    else if (b === 'ml' && n >= 1000) parca.push(guzelSayi(n / 1000, 'litre') + ' litre');
+    else parca.push(guzelSayi(n, b) + ' ' + b);
+  }
+  return parca.join(' + ');
+}
+const ozet = (ner) => { const mk = ner.map((x) => x.miktar).filter(Boolean); const ad = [...new Set(ner.map((x) => x.y))];
+  return (mk.length ? mk.slice(0, 4).join(' + ') + (mk.length > 4 ? ' …' : '') + ' · ' : '') + (ad.length === 1 ? ad[0] : ad.length + ' yemekte'); };
+function haftaMenuleri() {
+  const L = [];
+  for (let i = 0; i < 7; i++) { const t = gunEkle(bugun(), i); L.push({ i, t, m: evGun(i, () => menuAl(t)) }); }
+  return L;
+}
+function alisverisListesi(L) {
+  const top = new Map();
+  for (const { m } of L) for (const k of HAFTA_KAT) {
+    const y = yemek(m[k]); if (!y || bayrak(y, 'yok') || bayrak(y, 'meyve')) continue;
+    for (const { ad, miktar } of malzemeler(y)) {
+      if (!top.has(ad)) top.set(ad, []);
+      top.get(ad).push({ miktar, y: y.ad });
+    }
+  }
+  const al = [], evde = [];
+  for (const [ad, ner] of [...top.entries()].sort((a, b) => a[0].localeCompare(b[0], 'tr'))) (EVDE_VAR.test(ad) ? evde : al).push({ ad, ner, reyon: reyon(ad), toplam: toplamMiktar(ner) });
+  return { al, evde };
+}
+function cizHafta() {
+  const L = haftaMenuleri();
+  tarihYaz(bugun(), 'Bu haftanın menüsü');
+  let h = '<p class="soz">Önümüzdeki 7 günün akşam menüsü (Bugün / Yarın ile aynı). Ana yemeği 🔄 ile değiştirebilirsin.</p><div class="kart">';
+  for (const { i, t, m } of L) {
+    const y = (k) => { const x = yemek(m[k]); return x && !bayrak(x, 'yok') ? x.ad : ''; };
+    const misafir = (D.misafirGunler || []).includes(gunAnahtari(t));
+    h += `<div class="gunk"><div class="govde"><div class="baslik">${i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : GUNLER[t.getDay()]} · ${t.getDate()} ${AYLAR[t.getMonth()]}${misafir ? ' · 🎉 misafir' : ''}</div>
+      <div class="ana"${yemek(m.ana)?.tarif ? ` data-tarif="${m.ana}"` : ''}>${esc(y('ana') || '—')}</div>
+      <div class="diger">${esc(['corba', 'yan', 'salata', 'tatli'].map(y).filter(Boolean).join(' · '))}</div></div>
+      <button class="kucuk-btn" data-hdegis="${i}" aria-label="Ana yemeği değiştir">🔄</button></div>`;
+  }
+  h += '</div><div class="dugmeler"><button class="buyuk wa" id="haftaWa">Haftalık menüyü WhatsApp\'a gönder</button></div>';
+  const { al, evde } = alisverisListesi(L);
+  const isaret = new Set(D.alisIsaret || []);
+  h += `<div class="bolum-baslik">🛒 Alışveriş listesi (${al.length} kalem, ${D.kisi || 4} kişilik)</div>`;
+  for (const [rk, rad] of REYONLAR) {
+    const L2 = al.filter((x) => x.reyon === rk); if (!L2.length) continue;
+    h += `<div class="alt" style="margin:12px 4px 6px;font-weight:700">${rad}</div><div class="kart">${L2.map(({ ad, ner, toplam }) => `<label class="alis${isaret.has(ad) ? ' tamam' : ''}"><input type="checkbox" data-alis="${esc(ad)}" ${isaret.has(ad) ? 'checked' : ''}><div><span class="ad2">${esc(ad)}</span>${toplam ? ` <b style="font-weight:600;color:var(--vurgu)">${esc(toplam)}</b>` : ''}<small>${esc([...new Set(ner.map((x) => x.y))].join(' · '))}</small></div></label>`).join('')}</div>`;
+  }
+  if (evde.length) h += `<p class="soluk" style="font-size:13px;margin:8px 4px 0">Evde genelde olanlar (listeye koymadım): ${esc(evde.map((x) => x.ad).join(', '))}</p>`;
+  h += '<div class="dugmeler"><button class="buyuk wa" id="listeWa">Listeyi WhatsApp\'a gönder</button><button class="buyuk ikincil" id="listeSifirla">İşaretleri temizle</button></div>';
+  $('#ana').innerHTML = h;
+}
+
+// ---------- gün & kahvaltı ----------
+const K_SATIR = {
+  gun: [{ k: 'gt1', h: 'gun_tuzlu', ad: 'Tuzlu', ikon: '🥐' }, { k: 'gt2', h: 'gun_tuzlu', ad: 'Tuzlu', ikon: '🥟' }, { k: 'gs', h: 'gunsalata', ad: 'Salata / meze', ikon: '🥗' },
+    { k: 'gk', h: 'gun_tatli', ad: 'Kek / pasta', ikon: '🍰' }, { k: 'gc', h: 'gun_kurabiye', ad: 'Kurabiye', ikon: '🍪' }],
+  kahvalti: [{ k: 'ks', h: 'sahur', ad: 'Sıcak', ikon: '🍳' }, { k: 'kh', h: 'gun_tuzlu', ad: 'Hamur işi', ikon: '🥐' },
+    { k: 'kk', h: 'sahuryan', ad: 'Kahvaltılık', ikon: '🧀' }, { k: 'kk2', h: 'sahuryan', ad: 'Tatlı', ikon: '🍯', tatli: 1 }],
+};
+const kTur = () => D.kTur || 'gun';
+const kDepo = () => ((D.modlar = D.modlar || {})['k:' + kTur()] = D.modlar['k:' + kTur()] || {});
+function kSec(t, c, m, haric = []) {
+  const diger = Object.entries(m).filter(([k]) => k !== c.k).map(([, v]) => v);
+  const once = new Set(); for (let i = 1; i <= 4; i++) { const x = kDepo()[gunAnahtari(gunEkle(t, -i))]; if (x) once.add(x[c.k]); }
+  let l = tumYemekler().filter((y) => (c.h === 'gunsalata' ? y.k === 'salata' && bayrak(y, 'gunsalata') : y.k === c.h || (c.h === 'sahur' && y.k === 'kahvalti') || (c.h === 'sahuryan' && y.k === 'kahvaltilik')) && (!c.tatli === !['Tatlı', 'Kuruyemiş'].includes(y.tur) || c.h !== 'sahuryan') && !(c.h === 'sahur' && y.tur === 'Çorba') && !D.yasakli.includes(y.id) && !yenmez(y) && !haric.includes(y.id) && !diger.includes(y.id));
+  const l2 = l.filter((y) => !once.has(y.id)); if (l2.length) l = l2;
+  return agirlikliSec(l, temelAgirlik);
+}
+function kAl(t) {
+  const d = kDepo(); const a = gunAnahtari(t);
+  if (!d[a]) { const m = {}; for (const c of K_SATIR[kTur()]) m[c.k] = kSec(t, c, m)?.id; d[a] = m; kaydet(); }
+  return d[a];
+}
+function cizK() {
+  const t = bugun(); const m = kAl(t);
+  tarihYaz(t, kTur() === 'gun' ? 'Gün / çay saati' : 'Hafta sonu kahvaltısı');
+  let h = `<div class="cipler"><button class="cip${kTur() === 'gun' ? ' secili' : ''}" data-ktur="gun">🫖 Gün / çay saati</button><button class="cip${kTur() === 'kahvalti' ? ' secili' : ''}" data-ktur="kahvalti">🍳 Kahvaltı</button></div>`;
+  h += `<p class="soz">${kTur() === 'gun' ? 'Altın günü, kabul günü ya da misafir çayı için bir sofra. Yanına demli çay.' : 'Uzun bir kahvaltı için öneriler. Yanına demli çay.'}</p>`;
+  h += '<div class="kart">' + K_SATIR[kTur()].map((c) => satir(c, yemek(m[c.k]), 'data-kdegis', 'data-kmenu')).join('') + '</div>';
+  h += '<p class="soluk" style="font-size:13px;margin:8px 4px 0">📖 işaretli yemeğe dokun, tarifi açılsın.</p><div class="dugmeler"><button class="buyuk wa" id="waBtn">WhatsApp\'a gönder</button><button class="buyuk ikincil" id="resimBtn">🖼️ Resim olarak paylaş</button>' + (kTur() === 'gun' ? '<button class="buyuk birincil" id="davetBtn">💌 Gün daveti hazırla</button>' : '') + '</div>';
+  $('#ana').innerHTML = h;
+}
+
+// ---------- ilk açılış kurulumu ----------
+function kurulumHtml() {
+  const yz = new Set(D.yemez || []);
+  return `<label class="alan">Kaç kişisiniz?<select id="kKisi">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<option ${n === (D.kisi || 4) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label class="alan">Hangi bölgedesiniz? (o yörenin yemekleri biraz daha sık gelir)<select id="kYore"><option value="">Fark etmez</option>${BOLGELER.map((b) => `<option ${D.yore === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
+    <label class="alan">Evde neleri yemezsiniz? (dokunarak seçin)</label>
+    <div class="cipler">${Object.entries(YEMEZ_AD).map(([k, a]) => `<button class="cip${yz.has(k) ? ' secili' : ''}" data-yemez="${k}">${a}</button>`).join('')}</div>`;
+}
+function kurulumBagla(p) {
+  p.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-yemez]'); if (!c) return;
+    c.classList.toggle('secili');
+  });
+}
+function kurulumKaydet(p) {
+  D.kisi = +$('#kKisi', p).value; D.yore = $('#kYore', p).value || '';
+  D.yemez = [...p.querySelectorAll('[data-yemez].secili')].map((c) => c.dataset.yemez);
+  D.menuler = {}; D.modlar = {}; D.kurulum = 1; kaydet();
+}
+function kurulum() {
+  pencere(`<h2>Hoş geldin 👋</h2><p class="soluk" style="margin:0 0 6px">Menüleri evine göre ayarlayalım. Sonra ⚙️ Ayarlar'dan değiştirebilirsin.</p>${kurulumHtml()}
+    <div class="dugmeler"><button class="buyuk birincil" id="kTamam">Başla</button></div>`, (p, kapat) => {
+    kurulumBagla(p);
+    $('#kTamam', p).onclick = () => { kurulumKaydet(p); kapat(); ciz(); };
+  });
+}
+
+// ---------- sayaç (GoatCounter: çerezsiz, kişisel veri yok) ----------
+function sayac(ad) {
+  if (window.__test) return;
+  const dene = (n) => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: ad, title: ad, event: true }); else if (n > 0) setTimeout(() => dene(n - 1), 1500); };
+  dene(8);
+}
+// ilk açılış bir kez sayılır (indirme / kurulum sayısı)
+function ilkAcilisSay() { if (!D.sayildi) { D.sayildi = 1; kaydet(); sayac('ilk-acilis'); } }
+// ---------- görüş / geri bildirim ----------
+const GORUS_LINK = 'https://forms.gle/fdCuswJyYejod5Er5';
+function gorus() { sayac('gorus'); window.open(GORUS_LINK, '_blank'); }
+// kaç farklı gün açıldığı sayılır: 3. ve 7. gün GoatCounter'a (kalıcılık), 7. günde bir kez görüş sorulur
+function kullanimGunu() {
+  const g = gunAnahtari(bugun()); D.gunler = D.gunler || [];
+  if (D.gunler.includes(g)) return;
+  D.gunler.push(g); if (D.gunler.length > 40) D.gunler = D.gunler.slice(-40);
+  D.gunSay = (D.gunSay || 0) + 1; kaydet();
+  if (D.gunSay === 3) sayac('gun-3');
+  if (D.gunSay === 7) sayac('gun-7');
+  if (D.gunSay === 30) sayac('gun-30');
+  if (D.gunSay >= 7 && !D.gorusSoruldu && D.kurulum) setTimeout(() => {
+    if (document.querySelector('.perde')) return;
+    D.gorusSoruldu = 1; kaydet(); sayac('gorus-soruldu');
+    pencere(`<h2>Bir haftadır birlikteyiz 🍲</h2><p>Ne Pişirelim işine yarıyor mu? Eksik gördüğün, eklenmesini istediğin bir şey varsa 2 dakikalık görüşün bizim için çok değerli 🙏</p>
+      <div class="dugmeler"><button class="buyuk birincil" id="gorusEvet">💬 Görüşümü yazayım</button><button class="buyuk ikincil" id="gorusHayir">Şimdi değil</button></div>`, (p, kapat) => {
+      $('#gorusEvet', p).onclick = () => { kapat(); gorus(); };
+      $('#gorusHayir', p).onclick = () => kapat();
+    });
+  }, 2500);
+}
+
+// ---------- arkadaşına öner ----------
+const ONER_METIN = 'Akşam ne pişireceğini düşünmeye son 😊 Her güne menü, tarifler, haftalık alışveriş listesi, gün menüsü… Ücretsiz, üyelik yok:\nhttps://cepatolye.github.io/ne-pisirelim/\nAçınca menüden "Ana ekrana ekle" de, uygulama gibi kullan.';
+const ONER_LINK = 'https://cepatolye.github.io/ne-pisirelim/';
+async function kartDosyasi() { const b = await (await fetch('kart.png')).blob(); return new File([b], 'Ne-Pisirelim-davet.png', { type: 'image/png' }); }
+function oner() {
+  sayac('oneri');
+  pencere(`<h2>💌 Arkadaşına öner</h2>
+    <img src="kart.png" alt="Davet kartı" style="width:100%;border-radius:14px;border:1px solid var(--cizgi);margin:4px 0 10px">
+    <div class="dugmeler">
+      <button class="buyuk wa" id="oWa">💬 WhatsApp'tan gönder</button>
+      <button class="buyuk birincil" id="oKart">🖼️ Kartı paylaş (durum, Instagram…)</button>
+      <button class="buyuk ikincil" id="oKopya">🔗 Linki kopyala</button>
+      <button class="buyuk ikincil" id="oIndir">⬇️ Kartı telefona kaydet</button>
+    </div>
+    <p class="soluk" style="font-size:13px;margin:8px 2px 0">WhatsApp'tan giden linkte bu kart önizleme olarak görünür.</p>`, (p, kapat) => {
+    $('#oWa', p).onclick = () => { window.open('https://wa.me/?text=' + encodeURIComponent(ONER_METIN), '_blank'); };
+    $('#oKart', p).onclick = async () => {
+      try { const f = await kartDosyasi(); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Ne Pişirelim?', text: ONER_METIN }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      bildir('Bu telefon resim paylaşmayı desteklemiyor; kartı kaydedip paylaşabilirsin.');
+    };
+    $('#oKopya', p).onclick = async () => { try { await navigator.clipboard.writeText(ONER_METIN); bildir('Kopyalandı, istediğin yere yapıştır.'); } catch (e) { prompt('Kopyala:', ONER_LINK); } };
+    $('#oIndir', p).onclick = () => { const a = document.createElement('a'); a.href = 'kart.png'; a.download = 'Ne-Pisirelim-davet.png'; document.body.appendChild(a); a.click(); a.remove(); bildir('Kart indirildi, galeriden paylaşabilirsin.'); };
+  });
+}
+
+// ---------- menüyü resim olarak paylaş ----------
+function menuSatirlari(t) {
+  if (gun === 's') return S_KATLAR.map((c) => [c.ikon, c.ad, yemek(saglikliAl(t)[c.k])]);
+  if (gun === 'k') { const m = kAl(t); return K_SATIR[kTur()].map((c) => [c.ikon, c.ad, yemek(m[c.k])]); }
+  const m = menuAl(t); return katlar(t).map((c) => [c.ikon, c.ad, yemek(m[c.k])]);
+}
+function menuBasligi() {
+  if (gun === 'k') return kTur() === 'gun' ? 'Gün menüsü' : 'Kahvaltı menüsü';
+  if (gun === 's') return 'Sağlıklı gün planı';
+  if (gun === 'b') return D.bolge + ' mutfağı';
+  if (gun === 'w') return D.mutfak + ' mutfağı';
+  if (modMu()) return MODLAR[gun].ad + ' menüsü';
+  return gun === 1 ? 'Yarın akşamın menüsü' : 'Bu akşamın menüsü';
+}
+async function menuResmi() {
+  const t = gunEkle(bugun(), typeof gun === 'number' ? gun : 0);
+  const satir = menuSatirlari(t).filter(([, , y]) => y && !bayrak(y, 'yok'));
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#FDF6EC'; g.fillRect(0, 0, W, H); g.fillStyle = '#D66E28'; g.fillRect(0, 0, W, 16); g.fillRect(0, H - 16, W, 16);
+  const yazi = (txt, x, y, boy, renk, kalin, hiza) => { g.font = `${kalin ? '700' : '500'} ${boy}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; g.fillStyle = renk; g.textAlign = hiza || 'left'; g.fillText(txt, x, y); };
+  yazi('🍲 ' + menuBasligi(), W / 2, 120, 64, '#7A3A10', true, 'center');
+  yazi(`${t.getDate()} ${AYLAR[t.getMonth()]} ${GUNLER[t.getDay()]}`, W / 2, 190, 40, '#D66E28', false, 'center');
+  const bos = H - 230 - 220, adim = Math.min(170, bos / Math.max(1, satir.length));
+  let y = 230 + Math.max(0, (bos - adim * satir.length) / 2);
+  for (const [ikon, etiket, ym] of satir) {
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.roundRect(60, y, W - 120, adim - 18, 26); g.fill();
+    yazi(ikon, 100, y + adim / 2 + 14, 56, '#000', false);
+    yazi(etiket.toLocaleUpperCase('tr'), 190, y + adim / 2 - 22, 28, '#8C7A6B', false);
+    let ad = ym.ad; g.font = '700 46px system-ui, sans-serif'; while (g.measureText(ad).width > W - 280 && ad.length > 5) ad = ad.slice(0, -2);
+    if (ad !== ym.ad) ad = ad.trim() + '…';
+    yazi(ad, 190, y + adim / 2 + 34, 46, '#3C2D23', true);
+    y += adim;
+  }
+  g.fillStyle = '#1E8C50'; g.beginPath(); g.roundRect(60, H - 190, W - 120, 120, 60); g.fill();
+  yazi('Ne Pişirelim? uygulamasından · ücretsiz', W / 2, H - 140, 36, '#fff', true, 'center');
+  yazi('cepatolye.github.io/ne-pisirelim', W / 2, H - 92, 34, '#fff', false, 'center');
+  return new Promise((ok) => c.toBlob(ok, 'image/png'));
+}
+async function resimPaylas() {
+  sayac('menu-resmi');
+  const blob = await menuResmi(); const f = new File([blob], 'menu.png', { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: '🍲 ' + menuBasligi() + '\nhttps://cepatolye.github.io/ne-pisirelim/' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'menu.png'; document.body.appendChild(a); a.click(); a.remove(); bildir('Menü resmi indirildi, galeriden paylaşabilirsin.');
+}
+
+// ---------- her gün 16:00 hatırlatma (takvime eklenir, sunucu gerekmez) ----------
+function hatirlatma() {
+  const d = new Date(); const p2 = (n) => String(n).padStart(2, '0');
+  const bas = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}T160000`;
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NePisirelim//TR', 'BEGIN:VEVENT', 'UID:nepisirelim-gunluk@cepatolye.github.io', `DTSTAMP:${bas}`, `DTSTART:${bas}`, `DTEND:${bas.replace('T160000', 'T161000')}`,
+    'RRULE:FREQ=DAILY', 'SUMMARY:🍲 Akşama ne pişiriyorsun?', 'DESCRIPTION:Bugünün menüsü hazır: https://cepatolye.github.io/ne-pisirelim/', 'URL:https://cepatolye.github.io/ne-pisirelim/',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Akşama ne pişiriyorsun?', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'ne-pisirelim-hatirlatma.ics'; document.body.appendChild(a); a.click(); a.remove();
+  sayac('hatirlatma');
+  pencere(`<h2>⏰ Hatırlatma</h2><p>Bir takvim dosyası indi. Dosyayı açıp <b>Kaydet / Ekle</b>'ye dokununca takvimine her gün saat <b>16:00</b>'da "Akşama ne pişiriyorsun?" hatırlatması eklenir.</p><p class="soluk" style="font-size:14px">Saati değiştirmek ya da kapatmak istersen takvimdeki etkinliği düzenlemen yeterli.</p><div class="dugmeler"><button class="buyuk ikincil" data-kapat>Tamam</button></div>`);
+}
+
+// ---------- gün daveti ----------
+function davet() {
+  const m = kAl(bugun()); const menu = K_SATIR.gun.map((c) => yemek(m[c.k])).filter(Boolean).map((y) => '▫️ ' + y.ad).join('\n');
+  pencere(`<h2>💌 Gün daveti</h2>
+    <label class="alan">Hangi gün?<input id="dTarih" type="date" style="width:100%;font-size:16px;padding:10px;border:1.5px solid var(--cizgi);border-radius:12px"></label>
+    <label class="alan">Saat<input id="dSaat" type="time" value="14:00" style="width:100%;font-size:16px;padding:10px;border:1.5px solid var(--cizgi);border-radius:12px"></label>
+    <label class="alan">Nerede?<input id="dEv" placeholder="Örn. Ayşe'lerde, bizde" style="width:100%;font-size:16px;padding:10px;border:1.5px solid var(--cizgi);border-radius:12px"></label>
+    <label class="alan">Not (isteğe bağlı)<input id="dNot" placeholder="Örn. altın günü, 3. kat" style="width:100%;font-size:16px;padding:10px;border:1.5px solid var(--cizgi);border-radius:12px"></label>
+    <div class="dugmeler"><button class="buyuk wa" id="dGonder">WhatsApp grubuna gönder</button><button class="buyuk ikincil" id="dResim">🖼️ Menüyü resim olarak da paylaş</button></div>`, (p) => {
+    const td = new Date(); $('#dTarih', p).value = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
+    $('#dGonder', p).onclick = () => {
+      const dt = $('#dTarih', p).value ? new Date($('#dTarih', p).value + 'T12:00') : null;
+      const ne = dt ? `${dt.getDate()} ${AYLAR[dt.getMonth()]} ${GUNLER[dt.getDay()]}` : '';
+      const metin = `🫖 Sevgili arkadaşlar, ${ne}${$('#dSaat', p).value ? ' saat ' + $('#dSaat', p).value : ''} ${$('#dEv', p).value || 'bizde'} gün var, hepinizi bekliyoruz 💐${$('#dNot', p).value ? '\n📌 ' + $('#dNot', p).value : ''}\n\nMenümüz:\n${menu}\n\n🍲 Ne Pişirelim? ile hazırlandı: https://cepatolye.github.io/ne-pisirelim/`;
+      sayac('gun-daveti'); window.open('https://wa.me/?text=' + encodeURIComponent(metin), '_blank');
+    };
+    $('#dResim', p).onclick = () => resimPaylas();
+  });
+}
+
+// ---------- arama ----------
+function ara() {
+  pencere(`<h2>🔍 Yemek ara</h2><input id="araKutu" type="search" placeholder="Örn. mercimek, köfte, kek…" style="width:100%;font-size:17px;padding:12px;border:1.5px solid var(--cizgi);border-radius:12px" autocomplete="off"><div id="araSonuc" style="margin-top:8px"></div>`, (p, kapat) => {
+    const kutu = $('#araKutu', p), sonuc = $('#araSonuc', p);
+    const norm = (x) => x.toLocaleLowerCase('tr');
+    const tum = tumYemekler().filter((y) => y.tarif);
+    const goster = () => {
+      const q = norm(kutu.value.trim());
+      if (q.length < 2) { sonuc.innerHTML = '<p class="soluk" style="font-size:14px">En az iki harf yaz.</p>'; return; }
+      const L = tum.filter((y) => norm(y.ad).includes(q)).slice(0, 40);
+      const L2 = L.length < 8 ? tum.filter((y) => !L.includes(y) && norm(y.tarif.m).includes(q)).slice(0, 20) : [];
+      sonuc.innerHTML = !L.length && !L2.length ? '<p class="soluk">Bulunamadı.</p>' :
+        L.concat(L2).map((y) => `<button class="secenek" data-ac="${y.id}">${esc(y.ad)}${L2.includes(y) ? ' <small class="soluk">(malzemesinde geçiyor)</small>' : ''}</button>`).join('');
+    };
+    kutu.addEventListener('input', goster); goster(); setTimeout(() => kutu.focus(), 50);
+    sonuc.addEventListener('click', (e) => { const b = e.target.closest('[data-ac]'); if (b) { kapat(); tarifGoster(yemek(+b.dataset.ac)); } });
+  });
+}
+
+// ---------- ana ekrana ekle ----------
+let kurIstek = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurIstek = e; });
+const yuklu = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+async function kurYonlendir() {
+  if (yuklu()) { bildir('Uygulama zaten ana ekranında 👍'); return; }
+  if (kurIstek) { kurIstek.prompt(); const c = await kurIstek.userChoice; kurIstek = null; if (c.outcome === 'accepted') { D.kurGizle = 1; kaydet(); sayac('ana-ekran'); ciz(); } return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  pencere(`<h2>📲 Ana ekrana ekle</h2>${ios
+    ? '<ol><li>Bu sayfayı <b>Safari</b> ile aç.</li><li>Alttaki <b>Paylaş</b> düğmesine dokun (kare ve yukarı ok).</li><li><b>Ana Ekrana Ekle</b>\'yi seç, sonra <b>Ekle</b>.</li></ol>'
+    : '<ol><li>Sağ üstteki <b>⋮</b> (üç nokta) menüsüne dokun.</li><li><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>\'yi seç.</li><li><b>Ekle / Yükle</b>\'ye dokun.</li></ol>'}
+    <p class="soluk" style="font-size:14px">Sonra uygulamayı ana ekrandaki 🍲 simgesinden açarsın; internet olmasa da açılır.</p>
+    <div class="dugmeler"><button class="buyuk ikincil" data-kapat>Tamam</button></div>`);
+}
+
+// ---------- aile oylaması: iki menüden hangisi? ----------
+function menuSatirMetni(t, m) { return katlar(t).map((c) => yemek(m[c.k])).filter((y) => y && !bayrak(y, 'yok')).map((y) => y.ad).join(' · '); }
+function oylamaBaslat(t) {
+  const a = gunAnahtari(t); const m1 = menuAl(t);
+  let m2 = null; for (let i = 0; i < 6; i++) { const x = menuKur(t); if (x.ana !== m1.ana) { m2 = x; break; } }
+  if (!m2) { bildir('İkinci menü bulunamadı.'); return; }
+  (D.oylama = D.oylama || {})[a] = m2; kaydet();
+  const metin = `🗳️ Akşama hangisi olsun? ${gun === 1 ? '(yarın)' : ''}\n\n1️⃣ ${menuSatirMetni(t, m1)}\n\n2️⃣ ${menuSatirMetni(t, m2)}\n\nCevap olarak 1 ya da 2 yaz 😊\n\n🍲 Ne Pişirelim? ile hazırlandı: https://cepatolye.github.io/ne-pisirelim/`;
+  sayac('oylama'); window.open('https://wa.me/?text=' + encodeURIComponent(metin), '_blank'); ciz();
+}
+function oylamaKart(t) {
+  const m2 = (D.oylama || {})[gunAnahtari(t)]; if (!m2) return '';
+  return `<div class="oylama"><b>🗳️ Ailene sordun. Hangisi kazandı?</b><div class="soluk" style="font-size:14px;margin-top:6px">1️⃣ ${esc(menuSatirMetni(t, menuAl(t)))}<br>2️⃣ ${esc(menuSatirMetni(t, m2))}</div>
+    <div class="ikili"><button class="buyuk ikincil" data-oykazan="1">1️⃣ kazandı</button><button class="buyuk ikincil" data-oykazan="2">2️⃣ kazandı</button></div></div>`;
+}
+
+// ---------- menüyü link olarak paylaş ----------
+const SITE = 'https://cepatolye.github.io/ne-pisirelim/';
+function menuLinki(t, m) {
+  const p = katlar(t).filter((c) => m[c.k]).map((c) => `${c.k}-${m[c.k]}`).join('.');
+  return `${SITE}?menu=${encodeURIComponent((modMu() ? gun : 'e') + '.' + p)}`;
+}
+function gelenMenu() {
+  const q = new URLSearchParams(location.search).get('menu'); if (!q) return;
+  history.replaceState(null, '', location.pathname);
+  const [mod, ...parca] = q.split('.');
+  const m = {}; for (const x of parca) { const [k, id] = x.split('-'); if (k && yemek(+id)) m[k] = +id; }
+  if (!m.ana) return;
+  sayac('menu-link-acildi');
+  const sira = [...KATLAR, ARA, ...Object.values(MOD_EK).flat()];
+  const L = sira.filter((c, i, A) => m[c.k] && A.findIndex((x) => x.k === c.k) === i).map((c) => [c, yemek(m[c.k])]).filter(([, y]) => !bayrak(y, 'yok'));
+  window.__gelen = { mod, m };
+  pencere(`<div class="tarif"><h2>📩 Sana bir menü gönderildi</h2><p class="soluk">Yemeğe dokun, tarifi açılsın.</p><div class="kart">${L.map(([c, y]) => `<div class="satir"><div class="ikon">${c.ikon}</div><div class="govde"${y.tarif ? ` data-tarif="${y.id}"` : ''}><div class="etiket">${esc(c.ad)}</div><div class="ad">${esc(y.ad)}</div></div></div>`).join('')}</div>
+    <div class="dugmeler"><button class="buyuk birincil" data-gelen="0">Bugünkü menüm olsun</button><button class="buyuk ikincil" data-gelen="1">Yarınki menüm olsun</button><button class="buyuk ikincil" data-kapat>Sadece baktım</button></div></div>`);
+}
+
+// ---------- tatlı menüsü ----------
+const TGRUPLAR = [['Sütlü', '🍮'], ['Şerbetli', '🍯'], ['Kek ve kurabiye', '🍪'], ['Pasta', '🎂'], ['Pratik (20 dk)', '⚡'], ['Meyveli', '🍓'], ['Soğuk / dondurmalı', '🍨'], ['Çay saati (tuzlu-tatlı)', '🥐'], ['Bayram ve özel gün', '🎉']];
+const T_IKON = [[/çilek/, '🍓'], [/muz/, '🍌'], [/elma/, '🍎'], [/armut/, '🍐'], [/portakal|mandalina/, '🍊'], [/limon/, '🍋'], [/kiraz|vişne/, '🍒'], [/şeftali|kayısı/, '🍑'], [/karpuz/, '🍉'], [/kavun/, '🍈'], [/üzüm|pekmez|pelte|paluze|pepeçura/, '🍇'], [/ananas/, '🍍'], [/mango/, '🥭'], [/hindistan/, '🥥'], [/incir|hurma/, '🫐'], [/kestane|fındık|ceviz|fıstık|badem/, '🌰'],
+  [/dondurma|affogato|haytalı|parfe|semifreddo/, '🍨'], [/çikolata|brownie|kakao|sufle|profiterol|supangle/, '🍫'], [/cheesecake|pasta|tiramisu|trileçe|magnolia/, '🍰'], [/doğum|yaş pasta/, '🎂'], [/muffin|cupcake|kek/, '🧁'], [/kurabiye|gurabiye|kete|bisküvi|cookie/, '🍪'],
+  [/tart|turta|crumble|pay\b/, '🥧'], [/pankek|krep/, '🥞'], [/waffle/, '🧇'], [/lokma|tulumba|halka|churros|donut|gulab/, '🍩'], [/baklava|kadayıf|künefe|sütlü nuriye|şöbiyet|burma|bülbül/, '🥮'], [/helva|helvası|cezerye/, '🥄'], [/lokum/, '🍬'], [/aşure|keşkül|muhallebi|sütlaç|puding|kazandibi|tavuk göğsü|krem|güllaç|panna|flan|kheer|zerde|ekmek kadayıfı/, '🍮'],
+  [/poğaça|açma|çörek|simit|börek|pişi|gözleme/, '🥐'], [/kahve/, '☕'], [/bal\b|şerbet/, '🍯']];
+const tatliIkon = (y) => { const ad = y.ad.toLocaleLowerCase('tr'); for (const [r, i] of T_IKON) if (r.test(ad)) return i; return (TGRUPLAR.find((x) => x[0] === y.tg) || ['', '🍰'])[1]; };
+function tatliListe(g) { return YEMEKLER.filter((y) => y.tg && (!g || y.tg === g) && y.tarif && !D.yasakli.includes(y.id) && !yenmez(y)); }
+function gununTatlisi() {
+  const L = tatliListe().filter((y) => !y.tg.startsWith('Çay') && mevsimde(y, bugun())); if (!L.length) return null;
+  let x = 0; for (const ch of gunAnahtari(bugun()) + 'tt') x = (x * 31 + ch.charCodeAt(0)) >>> 0;
+  return L[x % L.length];
+}
+function cizTatli() {
+  const g = D.tGrup || '';
+  const gt = gununTatlisi();
+  let h = `<p class="soz">🍰 Bugün tatlı ne yapsak? Gruba dokun, listeden seç; 📖 tarif açılır.</p>`;
+  if (gt) h += `<div class="bolum-baslik">⭐ Günün tatlısı</div><div class="kart"><div class="satir"><div class="ikon">${tatliIkon(gt)}</div><div class="govde" data-tarif="${gt.id}"><div class="etiket">${esc(gt.tg)}</div><div class="ad">${esc(gt.ad)}</div><div class="meta">${gt.sure ? gt.sure + ' dk' : ''}</div></div></div></div>`;
+  h += `<div class="cipler" style="margin-top:12px"><button class="cip${!g ? ' secili' : ''}" data-tgrup="">Hepsi</button>${TGRUPLAR.map(([a, i]) => `<button class="cip${g === a ? ' secili' : ''}" data-tgrup="${a}">${i} ${a}</button>`).join('')}</div>`;
+  const L = tatliListe(g).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  h += `<div class="kart">${L.map((y) => `<div class="satir"><div class="ikon">${tatliIkon(y)}</div><div class="govde" data-tarif="${y.id}"><div class="ad">${esc(y.ad)}</div><div class="meta">${[y.sure ? y.sure + ' dk' : '', g ? '' : y.tg].filter(Boolean).join(' · ')}</div></div></div>`).join('')}</div>`;
+  $('#ana').innerHTML = h;
+}
+
+// ---------- daha fazla ----------
+const DAHA = [['g', '🇹🇷 Türk Mutfağı', 'Bütün yörelerden'], ['b', '🗺️ Bölgesel', 'Yedi bölgenin yemekleri'], ['w', '🌍 Dünya', 'İtalyan, Hint, Meksika…'], ['o', '👑 Osmanlı Saray', 'Saray mutfağından'],
+  ['r', '🌙 Ramazan', 'İftar ve sahur'], ['p', '⚡ Pratik', '35 dakikada hazır'], ['s', '🥗 Sağlıklı', 'Kahvaltıdan akşama'],
+  ['tt', '🍰 Tatlılar', 'Kek, pasta, sütlü, şerbetli'], ['c', '🧒 Çocuk', 'Beslenme çantası dahil'], ['sp', '💪 Sporcu', 'Yüksek protein'], ['dy', '⚖️ Diyet', 'Kalorisi hesaplı'],
+  ['sf', '👨‍🍳 Şef', 'Özel gün sofrası'], ['gl', '🌾 Glutensiz', 'Buğdaysız menü'], ['v', '🌱 Vejetaryen', 'Etsiz, doyurucu']];
+function daha() {
+  pencere(`<h2>Diğer menüler</h2><div class="izgara">${DAHA.map(([g, a, k]) => `<button data-gun="${g}">${a}<small>${k}</small></button>`).join('')}
+    <button id="araBtn">🔍 Yemek ara<small>Tarif bul</small></button><button id="onerBtn3">💌 Arkadaşına öner<small>Kartı gönder</small></button>
+    <button id="ayarBtn2">⚙️ Ayarlar<small>Kişi, yemediklerimiz</small></button><button id="kurBtn">📲 Ana ekrana ekle<small>Uygulama gibi kullan</small></button>
+    <button id="hatirBtn">⏰ Her gün hatırlat<small>Saat 16:00'da takvimden</small></button><button id="gorusBtn">💬 Görüş / öneri<small>Bize yaz, isim sormuyoruz</small></button></div>`);
+}
+
+// ---------- dolapta ne var ----------
+const KAT_SIRA = ['ana', 'corba', 'salata', 'yan', 'tatli'];
+function cizDolap() {
+  const sec = new Set(D.dolap || []);
+  let h = `<p class="soz">Evde olanlara dokun. Soğan, salça, yağ, un ve baharat her evde var sayılır.</p>
+    <div class="cipler">${Object.entries(MALZ_AD).filter(([k]) => !(D.yemez || []).includes(k) && !((D.yemez || []).includes('et') && ['kuzu', 'sakatat', 'kiyma', 'dana', 'tavuk', 'balik'].includes(k))).map(([k, a]) => `<button class="cip${sec.has(k) ? ' secili' : ''}" data-malz="${k}">${a}</button>`).join('')}</div>`;
+  if (!sec.size) { $('#ana').innerHTML = h; return; }
+  h += `<div class="dugmeler" style="margin:6px 0 0"><button class="buyuk ikincil" id="dolapTemizle" style="padding:9px;font-size:15px">Seçimi temizle</button></div>`;
+  const havuz = YEMEKLER.concat(D.ekli || []).filter((y) => (y.mz || []).length && !D.yasakli.includes(y.id) && !bayrak(y, 'karadeniz') && !yenmez(y));
+  const sonuc = havuz.map((y) => { const eksik = y.mz.filter((m) => !sec.has(m)); return { y, eksik, var: y.mz.length - eksik.length }; })
+    .filter((x) => x.var >= 1 && x.eksik.length <= 1)
+    .sort((a, b) => a.eksik.length - b.eksik.length || b.var - a.var || KAT_SIRA.indexOf(a.y.k) - KAT_SIRA.indexOf(b.y.k));
+  const grup = (baslik, liste, sinir) => {
+    if (!liste.length) return '';
+    let g = `<div class="bolum-baslik">${baslik}</div>`;
+    for (const k of KAT_SIRA) {
+      const L = liste.filter((x) => x.y.k === k).slice(0, sinir); if (!L.length) continue;
+      const c = KATLAR.find((x) => x.k === k);
+      g += `<div class="kart" style="margin-bottom:10px">${L.map(({ y, eksik }) => `<div class="satir"><div class="ikon">${c.ikon}</div>
+        <div class="govde" data-tarif="${y.id}"><div class="etiket">${c.ad}</div><div class="ad">${esc(y.ad)}</div>
+        ${eksik.length ? `<div class="eksik">Eksik: ${esc(MALZ_AD[eksik[0]].replace(/^[^\p{L}]+/u, ''))}</div>` : y.sure ? `<div class="meta">${y.sure} dk</div>` : ''}</div></div>`).join('')}</div>`;
+    }
+    return g;
+  };
+  const tam = sonuc.filter((x) => !x.eksik.length), bir = sonuc.filter((x) => x.eksik.length === 1);
+  h += grup('✅ Hepsi var, yapabilirsin', tam, 10) + grup('🛒 Bir malzeme eksik', bir, 6);
+  if (!tam.length && !bir.length) h += '<p class="soz">Bu malzemelerle uygun yemek bulamadım. Birkaç malzeme daha seç.</p>';
+  $('#ana').innerHTML = h;
+}
+
+// ---------- tarif ----------
+// vejetaryen kullanıcıya "su veya tavuk suyu" gibi seçenekler sadece "su" diye gösterilir
+const vejMi = () => gun === 'v' || (D.yemez || []).includes('et');
+const vejSu = (s, puf) => {
+  if (!s || !vejMi()) return s;
+  if (puf) s = s.split(/(?<=\.)\s+/).filter((c) => !/(et|tavuk) suy/i.test(c)).join(' ');
+  return s.replace(/su(yu)? (veya|ya da) (et|tavuk) suyunu/gi, 'suyu').replace(/(sıcak |soğuk )?su (veya|ya da) (et|tavuk) suyu/gi, '$1su').replace(/(sıcak |soğuk )?(et|tavuk) suyu (veya|ya da) su\b/gi, '$1su')
+    .replace(/suyu (veya|ya da) (et|tavuk) suyunu/gi, 'suyu').replace(/(et|tavuk) suyunu/gi, 'suyu').replace(/\b(Et|Tavuk) suyu/g, 'Su').replace(/\b(et|tavuk) suyu/g, 'su');
+};
+function tarifGoster(y) {
+  if (!y || !y.tarif) return;
+  sayac('tarif/' + y.ad);
+  if (vejMi() && bayrak(y, 'vej')) y = { ...y, tarif: { m: vejSu(y.tarif.m), y: y.tarif.y.map(vejSu), p: vejSu(y.tarif.p, 1) } };
+  const bolumler = y.tarif.m.split(/\.\s+(?=[A-ZÇĞİÖŞÜ])/).map((b) => {
+    const x = b.match(/^([^:,]{2,25}):\s*(.*)$/);
+    const ad = x ? x[1] : ''; const liste = (x ? x[2] : b).replace(/\.$/, '').split(/,\s+/).filter(Boolean).map((i) => olcekMetin(i, carpan(y)));
+    return `${ad ? `<div class="alt">${esc(ad)}</div>` : ''}<ul>${liste.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  }).join('');
+  const ust = [y.sure ? `⏱ ${y.sure} dk` : '', carpanOver != null ? `🥣 yaklaşık ${Math.round(carpanOver * 20)} kase için` : OLCEKLI.includes(y.k) ? `👥 ${D.kisi || 4} kişilik` : ''].filter(Boolean).join(' · ');
+  pencere(`<div class="tarif"><h2>${esc(y.ad)}</h2>${ust ? `<div class="soluk" style="font-size:14px">${ust}${carpanOver == null && OLCEKLI.includes(y.k) && (D.kisi || 4) !== TEMEL_KISI ? ' (miktarlar kişi sayına göre ayarlandı)' : ''}</div>` : ''}
+    ${y.tarif.m ? `<h3>Malzemeler</h3>${bolumler}` : ''}
+    <h3>Yapılışı</h3><ol>${y.tarif.y.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>
+    ${y.tarif.p ? `<div class="puf"><b>💡 Püf noktası</b><br>${esc(y.tarif.p)}</div>` : ''}
+    <div class="dugmeler"><button class="buyuk ikincil" data-kapat>Kapat</button></div></div>`);
+}
+
+document.addEventListener('click', (e) => {
+  const tr = e.target.closest('[data-tarif]');
+  if (tr && !e.target.closest('button') && (!e.target.closest('.perde') || tr.closest('.kart'))) { tarifGoster(yemek(+tr.dataset.tarif)); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.asure) { const y = tumYemekler().find((x) => x.ad === 'Aşure'); document.querySelectorAll('.perde').forEach((x) => x.remove()); carpanOver = +b.dataset.asure / 20; try { tarifGoster(y); } finally { carpanOver = null; } return; }
+  if (b.dataset.oykazan) { const a = gunAnahtari(gunEkle(bugun(), typeof gun === 'number' ? gun : 0)); const m2 = (D.oylama || {})[a]; if (b.dataset.oykazan === '2' && m2) D.menuler[a] = { ...m2, pisti: false }; delete D.oylama[a]; kaydet(); ciz(); bildir('Menü belli oldu, afiyet olsun!'); return; }
+  if (b.dataset.gelen != null) { const g = window.__gelen; if (g) { const gn = +b.dataset.gelen; const tt = gunEkle(bugun(), gn); const a = gunAnahtari(tt); D.menuler[a] = { ...g.m, pisti: false }; kaydet(); gun = gn; } document.querySelectorAll('.perde').forEach((x) => x.remove()); ciz(); bildir('Menü eklendi.'); return; }
+  if (b.id === 'oylaBtn') { oylamaBaslat(gunEkle(bugun(), typeof gun === 'number' ? gun : 0)); return; }
+  if (b.id === 'kurbanBtn') { kurbanRehberi(); return; }
+  if (b.id === 'asureBtn') { asureHesap(); return; }
+  if (b.dataset.tgrup != null) { D.tGrup = b.dataset.tgrup; kaydet(); cizTatli(); return; }
+  if (b.dataset.disariGec) { (D.disariGec = D.disariGec || []).push(b.dataset.disariGec); D.disariGec = D.disariGec.slice(-6); kaydet(); ciz(); return; }
+  const t = gunEkle(bugun(), typeof gun === 'number' ? gun : 0);
+  if (b.dataset.gun != null) { const g = b.dataset.gun; gun = isNaN(+g) ? g : +g; document.querySelectorAll('.perde').forEach((x) => x.remove()); ciz(); window.scrollTo(0, 0); }
+  else if (b.id === 'dahaBtn' || b.id === 'dahaBtn2') daha();
+  else if (b.id === 'ayarBtn2') { document.querySelectorAll('.perde').forEach((x) => x.remove()); ayarlar(); }
+  else if (b.id === 'onerBtn3') { document.querySelectorAll('.perde').forEach((x) => x.remove()); oner(); }
+  else if (b.dataset.mutfak) { D.mutfak = b.dataset.mutfak; kaydet(); ciz(); }
+  else if (b.dataset.bolge) { D.bolge = b.dataset.bolge; kaydet(); ciz(); }
+  else if (b.dataset.malz) { const k = b.dataset.malz; const s = new Set(D.dolap || []); s.has(k) ? s.delete(k) : s.add(k); D.dolap = [...s]; kaydet(); const y = window.scrollY; ciz(); window.scrollTo(0, y); }
+  else if (b.id === 'dolapTemizle') { D.dolap = []; kaydet(); ciz(); }
+  else if (b.dataset.sdegis) { const m = saglikliAl(t); const k = b.dataset.sdegis; m[k] = sSec(t, k, m, [m[k]])?.id; kaydet(); ciz(); }
+  else if (b.dataset.smenu) secenekMenusu(t, b.dataset.smenu, true);
+  else if (b.dataset.degis) { const eski = yemek(depo()[gunAnahtari(t)]?.[b.dataset.degis]); if (eski) sayac('degisti/' + eski.ad); degistir(t, b.dataset.degis); }
+  else if (b.dataset.menu) secenekMenusu(t, b.dataset.menu);
+  else if (b.id === 'pistiBtn') { menuAl(t).pisti = true; kaydet(); ciz(); }
+  else if (b.dataset.oy) { const ana = yemek(menuAl(t).ana); if (ana) { const v = +b.dataset.oy; D.oy[ana.id] = D.oy[ana.id] === v ? 0 : v; kaydet(); ciz(); bildir(v === 1 ? 'Daha sık önereceğim.' : 'Daha seyrek önereceğim.'); } }
+  else if (b.dataset.hdegis != null) { const i = +b.dataset.hdegis; const y = window.scrollY; evGun(i, () => { const tt = gunEkle(bugun(), i); menuAl(tt); degistir(tt, 'ana'); }); ciz(); window.scrollTo(0, y); }
+  else if (b.id === 'haftaWa') {
+    const L = haftaMenuleri();
+    const metin = '🗓️ Bu haftanın akşam menüsü\n\n' + L.map(({ i, t, m }) => `*${i === 0 ? 'Bugün' : GUNLER[t.getDay()]} ${t.getDate()} ${AYLAR[t.getMonth()]}*\n` + HAFTA_KAT.map((k) => yemek(m[k])).filter((y) => y && !bayrak(y, 'yok')).map((y) => y.ad).join(' · ')).join('\n\n');
+    window.open('https://wa.me/?text=' + encodeURIComponent(metin + '\n\n🍲 Ne Pişirelim? uygulamasıyla hazırlandı. Sen de dene, ücretsiz:\nhttps://cepatolye.github.io/ne-pisirelim/'), '_blank');
+  }
+  else if (b.id === 'listeWa') {
+    const { al } = alisverisListesi(haftaMenuleri()); const isaret = new Set(D.alisIsaret || []);
+    const metin = '🛒 Bu haftanın alışveriş listesi\n' + REYONLAR.map(([rk, rad]) => { const L2 = al.filter((x) => x.reyon === rk && !isaret.has(x.ad)); return L2.length ? '\n*' + rad + '*\n' + L2.map((x) => '▫️ ' + x.ad + (x.toplam ? ' — ' + x.toplam : '')).join('\n') : ''; }).join('\n');
+    window.open('https://wa.me/?text=' + encodeURIComponent(metin + '\n\n🍲 Ne Pişirelim? ile hazırlandı: https://cepatolye.github.io/ne-pisirelim/'), '_blank');
+  }
+  else if (b.id === 'listeSifirla') { D.alisIsaret = []; kaydet(); ciz(); }
+  else if (b.dataset.ktur) { D.kTur = b.dataset.ktur; kaydet(); ciz(); }
+  else if (b.dataset.kdegis) { const m = kAl(t); const c = K_SATIR[kTur()].find((x) => x.k === b.dataset.kdegis); m[c.k] = kSec(t, c, m, [m[c.k]])?.id; kaydet(); ciz(); }
+  else if (b.dataset.kmenu) { const m = kAl(t); const c = K_SATIR[kTur()].find((x) => x.k === b.dataset.kmenu); const y = yemek(m[c.k]); if (y) { if (!D.yasakli.includes(y.id)) D.yasakli.push(y.id); m[c.k] = kSec(t, c, m, [y.id])?.id; kaydet(); ciz(); bildir(`${y.ad} artık önerilmeyecek.`); } }
+  else if (b.id === 'waBtn') { const link = gun !== 's' && gun !== 'k' && gun !== 'r' ? '\n\n👉 Bu menüyü uygulamada aç:\n' + menuLinki(t, menuAl(t)) : '';
+    const metin = menuMetni(t, gun === 's' ? saglikliAl(t) : gun === 'k' ? kAl(t) : menuAl(t)) + link + '\n\n🍲 Ne Pişirelim? uygulamasıyla hazırlandı. Sen de dene, ücretsiz:\nhttps://cepatolye.github.io/ne-pisirelim/'; window.open('https://wa.me/?text=' + encodeURIComponent(metin), '_blank'); }
+  else if (b.id === 'ayarBtn') ayarlar();
+  else if (b.id === 'onerBtn' || b.id === 'onerBtn2') oner();
+  else if (b.id === 'resimBtn') resimPaylas();
+  else if (b.id === 'davetBtn') davet();
+  else if (b.id === 'gorusBtn') { document.querySelectorAll('.perde').forEach((x) => x.remove()); gorus(); }
+  else if (b.id === 'hatirBtn') { document.querySelectorAll('.perde').forEach((x) => x.remove()); hatirlatma(); }
+  else if (b.id === 'kurKapat') { D.kurGizle = 1; kaydet(); ciz(); }
+  else if (b.id === 'araBtn') { document.querySelectorAll('.perde').forEach((x) => x.remove()); ara(); }
+  else if (b.id === 'kurBtn') { document.querySelectorAll('.perde').forEach((x) => x.remove()); kurYonlendir(); }
+  else if (b.id === 'misafirBtn') {
+    const a = gunAnahtari(t); const acik = misafirMi(t);
+    D.misafirGunler = (D.misafirGunler || []).filter((x) => x !== a && x >= gunAnahtari(gunEkle(bugun(), -60)));
+    if (!acik) D.misafirGunler.push(a);
+    D.menuYedek = D.menuYedek || {};
+    if (!acik) { D.menuYedek[a] = D.menuler[a]; delete D.menuler[a]; menuAl(t); }
+    else { delete D.menuler[a]; if (D.menuYedek[a]) { D.menuler[a] = D.menuYedek[a]; delete D.menuYedek[a]; } else menuAl(t); }
+    kaydet(); ciz(); bildir(acik ? 'Normal menüye dönüldü.' : 'Misafir menüsü hazır.');
+  }
+});
+
+// ---------- pencereler ----------
+function pencere(html, kur) {
+  const p = document.createElement('div'); p.className = 'perde';
+  p.innerHTML = `<div class="pencere">${html}</div>`;
+  const kapat = () => p.remove();
+  p.addEventListener('click', (e) => { if (e.target === p || e.target.closest('[data-kapat]')) kapat(); });
+  document.body.appendChild(p);
+  if (kur) kur(p.firstElementChild, kapat);
+}
+function secenekMenusu(t, kat, saglikli) {
+  const m = saglikli ? saglikliAl(t) : menuAl(t); const y = yemek(m[kat]); if (!y) return;
+  pencere(`<h2>${esc(y.ad)}</h2>
+    <button class="secenek" data-x="asla">🚫 Bunu bir daha önerme</button>
+    <button class="secenek" data-x="seyrek">🐢 Arada bir öner (daha seyrek)</button>
+    <button class="secenek" data-kapat>Vazgeç</button>`, (p, kapat) => {
+    p.addEventListener('click', (e) => {
+      const x = e.target.closest('[data-x]')?.dataset.x; if (!x) return;
+      if (x === 'asla') { if (!D.yasakli.includes(y.id)) D.yasakli.push(y.id); bildir(`${y.ad} artık önerilmeyecek. Ayarlar'dan geri alabilirsin.`); }
+      else { D.oy[y.id] = -1; bildir('Daha seyrek önereceğim.'); }
+      kaydet(); kapat();
+      if (saglikli) { m[kat] = sSec(t, kat, m, [y.id])?.id; kaydet(); ciz(); } else degistir(t, kat);
+    });
+  });
+}
+function ayarlar() {
+  const t = bugun();
+  const yasakli = D.yasakli.map(yemek).filter(Boolean);
+  const gecmis = oncekiMenuler(gunEkle(t, 1), 14).slice(0, 14);
+  pencere(`<h2>Ayarlar</h2>
+    ${D.kisitli ? `<label class="alan">Kaç kişisiniz?<select id="kisiSec">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<option ${n === (D.kisi || 4) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : `${kurulumHtml()}<div class="dugmeler"><button class="buyuk ikincil" id="kKaydet">Bu ayarları kaydet</button></div>`}
+    ${D.kisitli || D.evSecenegi ? `<label class="alan">Bugün / Yarın menüsü<select id="menuTur"><option value="0" ${D.kisitli ? '' : 'selected'}>Bütün Türk mutfağı</option><option value="1" ${D.kisitli ? 'selected' : ''}>Bizim ev (Van; kuzu, sakatat ve sevilmeyenler yok)</option></select></label>` : ''}
+    <div class="dugmeler"><button class="buyuk wa" id="onerBtn2">💌 Arkadaşına öner</button></div>
+    <h3>Önerilmeyenler</h3>
+    <div class="liste">${yasakli.length ? yasakli.map((y) => `<div><span>${esc(y.ad)}</span><button data-geri="${y.id}">Geri al</button></div>`).join('') : '<div class="soluk">Henüz yok.</div>'}</div>
+    <h3>Yemek ekle</h3>
+    <label class="alan">Yemeğin adı<input type="text" id="yAd" placeholder="ör. Mercimekli köfte"></label>
+    <label class="alan">Nereye<select id="yKat">${KATLAR.map((c) => `<option value="${c.k}">${c.ad}</option>`).join('')}</select></label>
+    <label class="alan">Türü<select id="yTur"><option>Kıyma</option><option>Et</option><option>Tavuk</option><option>Balık</option><option>Bakliyat</option><option>Sebze</option><option>Yoğurtlu</option><option>Tahıl</option><option>Hamur</option><option>Pilav</option><option>Salata</option><option>Meze</option><option>Sütlü</option><option>Şerbetli</option><option>Diğer</option></select></label>
+    <label class="alan">Hangi aylarda<div class="aylar">${AYLAR.map((a, i) => `<label><input type="checkbox" class="yAy" value="${i + 1}" checked> ${a.slice(0, 3)}</label>`).join('')}</div></label>
+    <label class="alan"><input type="checkbox" id="yIslat"> Akşamdan ıslatılır</label>
+    <div class="dugmeler"><button class="buyuk ikincil" id="yEkle">Ekle</button></div>
+    ${(D.ekli || []).length ? `<h3>Eklediklerin</h3><div class="liste">${D.ekli.map((y) => `<div><span>${esc(y.ad)}</span><button data-sil="${y.id}">Sil</button></div>`).join('')}</div>` : ''}
+    <h3>Son günler</h3>
+    <div class="gecmis">${gecmis.length ? Object.entries(depo()).filter(([k]) => k < gunAnahtari(gunEkle(t, 1))).sort().reverse().slice(0, 10).map(([k, m]) => `<b>${k.split('-').reverse().join('.')}${m.pisti ? ' ✓' : ''}</b>${esc(yemek(m.ana)?.ad || '')}${yemek(m.corba) ? ' · ' + esc(yemek(m.corba).ad) : ''}`).join('') : '<span class="soluk">Henüz geçmiş yok.</span>'}</div>
+    <h3>Yedek</h3>
+    <div class="dugmeler"><button class="buyuk ikincil" id="yedekAl">Yedek al (dosya indir)</button><button class="buyuk ikincil" id="yedekYukle">Yedekten geri yükle</button></div>
+    <div class="dugmeler"><button class="buyuk ikincil" data-kapat>Kapat</button></div>`, (p, kapat) => {
+    p.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-geri]'); const s = e.target.closest('[data-sil]');
+      if (g) { D.yasakli = D.yasakli.filter((id) => id !== +g.dataset.geri); kaydet(); kapat(); ayarlar(); }
+      if (s) { D.ekli = D.ekli.filter((y) => y.id !== +s.dataset.sil); kaydet(); kapat(); ayarlar(); }
+    });
+    if ($('#menuTur', p)) $('#menuTur', p).onchange = (e) => {
+      const olmaz = YEMEKLER.filter((y) => bayrak(y, 'olmaz')).map((y) => y.id);
+      D.kisitli = e.target.value === '1'; D.evSecenegi = true;
+      if (D.kisitli) { for (const id of olmaz) if (!D.yasakli.includes(id)) D.yasakli.push(id); D.olmazIslenen = olmaz; }
+      else D.yasakli = D.yasakli.filter((id) => !olmaz.includes(id));
+      delete D.menuler[gunAnahtari(bugun())]; delete D.menuler[gunAnahtari(gunEkle(bugun(), 1))];
+      kaydet(); kapat(); ciz(); bildir(D.kisitli ? 'Bizim ev menüsüne geçildi.' : 'Bütün Türk mutfağına geçildi.');
+    };
+    if ($('#kisiSec', p)) $('#kisiSec', p).onchange = (e) => { D.kisi = +e.target.value; kaydet(); ciz(); };
+    if ($('#kKaydet', p)) { kurulumBagla(p); $('#kKaydet', p).onclick = () => { kurulumKaydet(p); kapat(); ciz(); bildir('Ayarlar kaydedildi, menüler yenilendi.'); }; }
+    $('#yEkle', p).onclick = () => {
+      const ad = $('#yAd', p).value.trim(); if (!ad) { bildir('Yemeğin adını yaz.'); return; }
+      const ay = [...p.querySelectorAll('.yAy:checked')].map((x) => +x.value); if (!ay.length) { bildir('En az bir ay seç.'); return; }
+      const f = $('#yIslat', p).checked ? ['islat'] : [];
+      D.ekli = D.ekli || [];
+      D.ekli.push({ id: 10000 + Date.now() % 1e8, k: $('#yKat', p).value, ad, ay, tur: $('#yTur', p).value, sure: 0, ag: 'Orta', not: '', w: 1, f });
+      kaydet(); bildir(`${ad} eklendi.`); kapat(); ayarlar();
+    };
+    $('#yedekAl', p).onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(D)], { type: 'application/json' }));
+      a.download = `ne-pisirelim-yedek-${gunAnahtari(t)}.json`; a.click();
+    };
+    $('#yedekYukle', p).onclick = () => {
+      const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json';
+      i.onchange = async () => {
+        try { const v = JSON.parse(await i.files[0].text()); if (!v.menuler) throw 0; D = { ...yukle(), ...v }; kaydet(); kapat(); ciz(); bildir('Yedek yüklendi.'); }
+        catch (e) { bildir('Bu dosya bir yedek değil.'); }
+      };
+      i.click();
+    };
+  });
+}
+let bTimer;
+function bildir(m) {
+  let b = $('.bildirim'); if (!b) { b = document.createElement('div'); b.className = 'bildirim'; document.body.appendChild(b); }
+  b.textContent = m; b.hidden = false; clearTimeout(bTimer); bTimer = setTimeout(() => { b.hidden = true; }, 2600);
+}
+document.addEventListener('change', (e) => {
+  const c = e.target.closest('[data-alis]'); if (!c) return;
+  const s = new Set(D.alisIsaret || []); c.checked ? s.add(c.dataset.alis) : s.delete(c.dataset.alis); D.alisIsaret = [...s]; kaydet();
+  c.closest('.alis').classList.toggle('tamam', c.checked);
+});
+// gün değişince (uygulama açık kalmışsa) yenile
+document.addEventListener('visibilitychange', () => { if (!document.hidden) ciz(); });
+ciz();
+if (!D.kurulum && !D.kisitli && !window.__test) kurulum();
+gelenMenu();
+ilkAcilisSay(); kullanimGunu();
+D.acilis = (D.acilis || 0) + 1; kaydet();
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js'); } catch (e) {}
+</script>
+</body>
+</html>

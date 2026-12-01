@@ -1,0 +1,475 @@
+corba	Mercimek çorbası	
+corba	Ezogelin çorbası	
+corba	Yeşil mercimek çorbası	
+corba	Nohut çorbası	
+corba	Yayla çorbası	
+corba	Ayran aşı	
+corba	Toyga çorbası	
+corba	Lebeniye çorbası	
+corba	Tarhana çorbası	
+corba	Domates çorbası	
+corba	Şehriye çorbası	
+corba	Tavuk suyu şehriye çorbası	
+corba	Terbiyeli tavuk çorbası	
+corba	Düğün çorbası (dana etiyle)	
+corba	Kesme aşı (erişte çorbası)	
+corba	Tutmaç çorbası	
+corba	Un çorbası (tereyağlı)	
+corba	Bulgur çorbası (domatesli)	
+corba	Sebze çorbası (havuç, patates, bezelye)	
+corba	Patates çorbası	
+corba	Havuç çorbası	
+corba	Mantar çorbası	
+corba	Ispanak çorbası (yoğurtlu)	
+corba	Mısır çorbası	
+corba	Cacık (yazın çorba yerine)	
+ana	Karnıyarık	
+ana	Patlıcan musakka	
+ana	Patates musakka	
+ana	Ali Nazik	
+ana	Patlıcan kebabı (fırın)	
+ana	Biber dolması (kıymalı)	
+ana	Lahana sarması (kıymalı)	
+ana	Yaprak sarma (kıymalı)	
+ana	Kıymalı ıspanak	
+ana	Kapuska (kıymalı lahana)	
+ana	Fırında köfte patates	
+ana	Izgara / tava köfte	
+ana	Cızbız köfte	
+ana	İzmir köfte	
+ana	Kadınbudu köfte	
+ana	Sulu köfte (patatesli)	
+ana	Ekşili köfte	
+ana	İçli köfte	
+ana	Kıymalı fırın makarna	
+ana	Kıymalı tepsi böreği	
+ana	Mantı	
+ana	Etli taze fasulye	
+ana	Etli bamya	
+ana	Etli bezelye	
+ana	Etli patates yemeği	
+ana	Etli türlü (kabaksız)	
+ana	Etli kuru fasulye	
+ana	Etli nohut	
+ana	Etli kuru barbunya	
+ana	Kıymalı yeşil mercimek yemeği	
+ana	Keledoş (dana etiyle)	
+ana	Tas kebabı (dana)	
+ana	Dana kavurma	
+ana	Dana sote	
+ana	Orman kebabı (dana)	
+ana	Dana haşlama (sebzeli)	
+ana	Hünkar beğendi (dana)	
+ana	Et güveç	
+ana	Tavuk sote	
+ana	Fırında tavuk but ve patates	
+ana	Tavuk şiş (fırın / tava)	
+ana	Tavuk pirzola	
+ana	Tavuk döner (ev usulü)	
+ana	Tavuk köfte	
+ana	Tavuklu bezelye	
+ana	Tavuk güveç (sebzeli, kabaksız)	
+ana	Tavuklu patates yemeği	
+ana	Tavuk kapama (pilavlı)	
+ana	Hamsi tava	
+ana	Palamut (tava / ızgara)	
+ana	Mezgit tava	
+ana	İnci kefali tava	
+ana	Alabalık (tava / fırın)	
+ana	Fırında levrek / çipura	
+ana	Ispanaklı tepsi böreği	
+ana	Patatesli börek	
+ana	Fırın makarna (beşamelli)	
+ana	Patates oturtma (yumurtalı)	
+yan	Şehriyeli pirinç pilavı	
+yan	Sade pirinç pilavı	
+yan	Bulgur pilavı (domatesli)	
+yan	Biberli bulgur pilavı	
+yan	Mercimekli bulgur pilavı	
+yan	Nohutlu pilav	
+yan	Firik pilavı	
+yan	Domatesli pilav	
+yan	Arpa şehriye pilavı	
+yan	İç pilav (ciğersiz)	
+yan	Tereyağlı erişte	
+yan	Salçalı makarna	
+yan	Patates püresi	
+yan	Fırın patates	
+yan	Patates kızartması	
+yan	Yok (bugün pilav gerekmez)	
+salata	Çoban salatası	
+salata	Mevsim salatası (marul, havuç, nar)	
+salata	Yeşil salata (marul)	
+salata	Lahana salatası	
+salata	Kırmızı lahana salatası	
+salata	Roka salatası	
+salata	Soğan salatası (sumaklı)	
+salata	Gavurdağı salatası	
+salata	Pancar salatası	
+salata	Semizotu salatası (yoğurtlu)	
+salata	Piyaz	
+salata	Patates salatası	
+salata	Kısır	
+salata	Mercimek köftesi	
+salata	Cacık	
+salata	Haydari	
+salata	Yoğurtlu havuç	
+salata	Yoğurtlu patlıcan	
+salata	Patlıcan salatası (köz)	
+salata	Acılı ezme	
+salata	Turşu (ev turşusu)	
+salata	Zeytinyağlı taze fasulye	
+salata	Zeytinyağlı barbunya	
+salata	Zeytinyağlı bezelye	
+salata	Zeytinyağlı biber dolması	
+salata	Zeytinyağlı yaprak sarma	
+salata	Zeytinyağlı lahana sarması	
+tatli	Mevsim meyvesi	
+tatli	Sütlaç	
+tatli	Fırın sütlaç	
+tatli	Muhallebi	
+tatli	Keşkül	
+tatli	Ev pudingi (kakaolu / vanilyalı)	
+tatli	Supangle	
+tatli	Sütlü irmik tatlısı	
+tatli	İrmik helvası	
+tatli	Un helvası	
+tatli	Revani	
+tatli	Şekerpare	
+tatli	Kalburabastı	
+tatli	Ekmek kadayıfı	
+tatli	Baklava (hazır yufkayla)	
+tatli	Güllaç	
+tatli	Aşure	
+tatli	Lokma	
+tatli	Ayva tatlısı	
+tatli	Fırında tarçınlı elma	
+tatli	Komposto / hoşaf	
+tatli	Ev keki	
+tatli	Islak kek	
+tatli	Mozaik pasta	
+corba	Yüksük çorbası	
+corba	Arabaşı çorbası (tavuklu)	
+corba	Malhıta çorbası	
+corba	Alaca çorbası	
+corba	Firik çorbası	
+corba	Sütlü pirinç çorbası	
+corba	Analı kızlı çorbası (dana kıymalı)	
+ana	Çökertme kebabı (dana)	
+ana	Testi kebabı (dana)	
+ana	Elbasan tava (dana etiyle)	
+ana	Kağıt kebabı (dana)	
+ana	Sac kavurma (dana)	
+ana	Maklube (tavuklu)	
+ana	Tepsi kebabı (dana kıyma)	
+ana	Fırında beyti (dana)	
+ana	Patlıcan oturtma (kıymalı)	
+ana	Kuru dolma (patlıcan ve biber)	
+ana	Tavuk tandır (fırında)	
+ana	Fırında tavuk kanat ve patates	
+ana	Tavuklu bamya	
+ana	Mantarlı tavuk sote	
+ana	Fırında balık buğulama	
+ana	Sardalya tava	
+ana	Lüfer / çinekop ızgara	
+ana	Ev lahmacunu	
+ana	Kıymalı pide (ev)	
+ana	Su böreği	
+ana	Peynirli gözleme	
+ana	Hasanpaşa köfte	
+ana	Terbiyeli köfte (sulu)	
+ana	Kaşarlı köfte	
+ana	Islama köfte	
+ana	Etli ekmek	
+ana	Kayseri yağlaması	
+ana	Ankara tava (dana)	
+ana	Ev usulü İskender (dana)	
+ana	Beğendili tavuk	
+yan	Perde pilavı (tavuklu)	
+yan	Kuskus pilavı	
+yan	Domates soslu spagetti	
+salata	Humus	
+salata	Atom (yoğurtlu acı biber)	
+salata	Babagannuş	
+salata	Şakşuka (kabaksız)	
+salata	Fava	
+salata	Muhammara	
+salata	Etsiz çiğ köfte	
+salata	Rus salatası	
+salata	Sigara böreği	
+tatli	Kazandibi	
+tatli	Kemalpaşa tatlısı	
+tatli	Künefe (hazır kadayıfla)	
+tatli	Lor tatlısı	
+tatli	Tavuk göğsü (tatlı)	
+tatli	Zerde	
+tatli	Höşmerim	
+tatli	Tulumba tatlısı	
+tatli	Tel kadayıf (cevizli)	
+tatli	Trileçe	
+corba	Bademli saray çorbası (tavuklu)	
+corba	Ekşili mercimek çorbası (sumaklı)	
+corba	Sultan çorbası (sebzeli, terbiyeli)	
+ana	Mahmudiye (kayısılı tavuk)	
+ana	Mutancana (dana)	
+ana	İslim kebabı (dana)	
+ana	Etli ayva dolması	
+ana	Kavun dolması	
+ana	Talaş böreği (dana)	
+ana	Beykoz kebabı (dana)	
+ana	Fırında dana incik	
+ana	Paşa köftesi	
+ana	Kağıtta levrek	
+ana	Uskumru dolması	
+ana	Saray kebabı (beğendili dana)	
+yan	Acem pilavı (bademli, üzümlü)	
+yan	Kestaneli pilav	
+yan	Patlıcanlı pilav	
+salata	Çerkez tavuğu	
+salata	Tarator (cevizli)	
+salata	Patlıcan beğendi meze	
+tatli	Saray lokması	
+tatli	Paluze (pelte)	
+tatli	Sakızlı muhallebi	
+tatli	Kabak tatlısı	
+ana	Karnabahar graten	
+ana	Kabak dolması (kıymalı)	
+salata	Zeytinyağlı pırasa	
+salata	Zeytinyağlı enginar	
+salata	Mücver	
+corba	Karalahana çorbası	
+ana	İnegöl köfte	
+ana	Tekirdağ köftesi	
+ana	Tavuklu keşkek	
+ana	Ev usulü Adana kebap (dana)	
+ana	Tantuni (dana)	
+ana	Tirit (dana)	
+ana	Hingel	
+ana	Hamsili pilav	
+ana	Karalahana sarması (kıymalı)	
+ana	Kıymalı karalahana	
+yan	Mısır ekmeği	
+salata	Fasulye turşusu kavurması	
+tatli	Peynir helvası	
+tatli	Laz böreği	
+tatli	Kadayıf dolması	
+corba	İşkembe çorbası	
+corba	Balık çorbası	
+ana	Sultanahmet köftesi	
+ana	Edirne tava ciğer	
+salata	Arnavut ciğeri	
+salata	Midye dolma	
+salata	Topik	
+corba	Ebegümeci çorbası	
+ana	Manisa kebabı	
+ana	Etli şevketi bostan	
+ana	Kuzu kapama	
+ana	Denizli kebabı	
+ana	Ege usulü otlu börek	
+salata	Kabak çiçeği dolması	
+salata	Deniz börülcesi	
+salata	Girit ezmesi	
+salata	Ahtapot salatası	
+tatli	Şambali	
+ana	Oruk (Hatay içli köftesi)	
+ana	Burdur şiş köfte	
+ana	Isparta kebabı	
+ana	Ciğer şiş	
+ana	Topalak (nohutlu köfte)	
+salata	Hibeş	
+salata	Batırık	
+tatli	Haytalı	
+tatli	Bici bici	
+tatli	Kerebiç	
+corba	Ovmaç çorbası	
+corba	Bamya çorbası (Konya)	
+ana	Pastırmalı kuru fasulye	
+ana	Çiğ börek	
+ana	Sivas köftesi	
+ana	Fırın kebabı (Konya)	
+ana	Niğde tava	
+ana	Kayseri mantısı (ev yapımı)	
+tatli	Sac arası	
+tatli	Cevizli lokum tatlısı (Kayseri)	
+corba	Hamsi çorbası	
+ana	Hamsi buğulama	
+ana	Hamsi köftesi	
+ana	Akçaabat köftesi	
+ana	Trabzon pidesi (kaşarlı, yumurtalı)	
+ana	Tokat kebabı (dana)	
+ana	Fasulye diblesi (taze fasulye)	
+tatli	Pepeçura	
+tatli	Fındık helvası	
+corba	Kelle paça çorbası	
+ana	Cağ kebabı (ev usulü, dana)	
+ana	Herise (tavuklu)	
+ana	Kaz tandır	
+ana	Abdigör köftesi	
+ana	Harput köftesi	
+ana	Kiraz yaprağı sarması	
+ana	Büryan	
+ana	Kaburga dolması	
+ana	Haşıl (Erzurum)	
+tatli	Kayısı tatlısı (Malatya)	
+corba	Beyran	
+corba	Yuvalama	
+ana	Urfa kebabı (ev usulü)	
+ana	Simit kebabı	
+ana	Meftune	
+ana	Sembusek	
+ana	Ciğer kebabı (Diyarbakır)	
+ana	Şırdan dolması	
+tatli	Katmer	
+tatli	Şıllık	
+tatli	Burma kadayıf	
+corba	Minestrone	İtalyan
+corba	Kremalı mantar çorbası (İtalyan)	İtalyan
+corba	Domatesli fesleğen çorbası	İtalyan
+ana	Spagetti bolonez	İtalyan
+ana	Lazanya	İtalyan
+ana	Fettuccine Alfredo (tavuklu)	İtalyan
+ana	Penne arrabbiata	İtalyan
+ana	Mantarlı risotto	İtalyan
+ana	Ev usulü pizza (sucuksuz, karışık)	İtalyan
+ana	Tavuk parmigiana	İtalyan
+ana	Spagetti köfte (polpette)	İtalyan
+ana	Fırında makarna (pasta al forno)	İtalyan
+ana	Ispanaklı lorlu cannelloni	İtalyan
+ana	Tavuk piccata (limonlu)	İtalyan
+ana	Pesto soslu makarna	İtalyan
+yan	Sarımsaklı ekmek (bruschetta)	İtalyan
+yan	Fırında İtalyan patatesi (biberiyeli)	İtalyan
+salata	Caprese salatası	İtalyan
+salata	Roka parmesan salatası	İtalyan
+salata	Panzanella (ekmek salatası)	İtalyan
+tatli	Tiramisu (alkolsüz)	İtalyan
+tatli	Panna cotta	İtalyan
+tatli	Affogato	İtalyan
+corba	Avgolemono (limonlu tavuk çorbası)	Yunan / Balkan
+corba	Fasolada (Yunan fasulye çorbası)	Yunan / Balkan
+ana	Musakka (Yunan usulü, beşamelli)	Yunan / Balkan
+ana	Tavuk souvlaki	Yunan / Balkan
+ana	Pastitsio	Yunan / Balkan
+ana	Spanakopita (ıspanaklı peynirli börek)	Yunan / Balkan
+ana	Gemista (pirinçli sebze dolması)	Yunan / Balkan
+ana	Kleftiko (kuzu)	Yunan / Balkan
+ana	Ćevapi (Boşnak köftesi)	Yunan / Balkan
+ana	Pljeskavica (Sırp köftesi)	Yunan / Balkan
+ana	Burek (Boşnak böreği)	Yunan / Balkan
+ana	Stifado (dana, arpacık soğanlı)	Yunan / Balkan
+ana	Bamyalı tavuk (Yunan usulü)	Yunan / Balkan
+yan	Limonlu fırın patates (Yunan)	Yunan / Balkan
+yan	Pirinçli ıspanak (spanakorizo)	Yunan / Balkan
+salata	Yunan salatası (horiatiki)	Yunan / Balkan
+salata	Tzatziki	Yunan / Balkan
+salata	Ajvar (közlenmiş biber ezmesi)	Yunan / Balkan
+salata	Şopska salatası	Yunan / Balkan
+tatli	Galaktoboureko	Yunan / Balkan
+tatli	Loukoumades (ballı lokma)	Yunan / Balkan
+tatli	Tufahije (cevizli elma tatlısı)	Yunan / Balkan
+corba	Şehriyeli mercimek çorbası (Levant)	Arap / Levant
+corba	Freekeh çorbası (tavuklu)	Arap / Levant
+ana	Şiş tavuk (shish tawook)	Arap / Levant
+ana	Tavuk şavurma	Arap / Levant
+ana	Falafel	Arap / Levant
+ana	Kofta bi tahini	Arap / Levant
+ana	Mansaf (kuzu)	Arap / Levant
+ana	Musahhan (sumaklı tavuk)	Arap / Levant
+ana	Kibbeh bil sanieh (tepsi içli köfte)	Arap / Levant
+ana	Mücedere (mercimekli pilav)	Arap / Levant
+ana	Fattah (tavuklu)	Arap / Levant
+ana	Kabsa (tavuklu)	Arap / Levant
+ana	Sayadieh (balıklı pilav)	Arap / Levant
+ana	Manakiş (zahterli pide)	Arap / Levant
+yan	Şehriyeli pirinç (Arap usulü)	Arap / Levant
+salata	Tabule	Arap / Levant
+salata	Fattuş	Arap / Levant
+salata	Mutabbel	Arap / Levant
+salata	Labne (zahterli)	Arap / Levant
+tatli	Basbousa (Mısır revanisi)	Arap / Levant
+tatli	Muhallabia (Arap muhallebisi)	Arap / Levant
+tatli	Maamoul (hurmalı kurabiye)	Arap / Levant
+corba	Dal çorbası (Hint mercimeği)	Hint
+corba	Hint usulü domates çorbası (rasam)	Hint
+ana	Tavuk köri	Hint
+ana	Tereyağlı tavuk (butter chicken)	Hint
+ana	Tavuk tikka masala	Hint
+ana	Tavuklu biryani	Hint
+ana	Dana köri	Hint
+ana	Chana masala (nohut köri)	Hint
+ana	Palak paneer (ıspanaklı peynir)	Hint
+ana	Aloo gobi (patatesli karnabahar)	Hint
+ana	Keema (kıymalı bezelye köri)	Hint
+ana	Dal tadka	Hint
+ana	Kuzu rogan josh	Hint
+yan	Basmati pilavı (zerdeçallı)	Hint
+yan	Naan (tavada)	Hint
+yan	Jeera pilavı (kimyonlu)	Hint
+salata	Raita (salatalıklı yoğurt)	Hint
+salata	Kachumber salatası	Hint
+salata	Samosa (patatesli)	Hint
+tatli	Kheer (Hint sütlacı)	Hint
+tatli	Gulab jamun	Hint
+corba	Ekşi acı çorba (Çin)	Uzak Doğu
+corba	Miso çorbası	Uzak Doğu
+corba	Tavuklu noodle çorbası	Uzak Doğu
+ana	Tatlı ekşi tavuk	Uzak Doğu
+ana	Kung pao tavuk	Uzak Doğu
+ana	Sebzeli tavuklu noodle	Uzak Doğu
+ana	Biftekli brokoli (Çin usulü)	Uzak Doğu
+ana	Teriyaki tavuk	Uzak Doğu
+ana	Yumurtalı kızarmış pilav (tavuklu)	Uzak Doğu
+ana	Pad thai (tavuklu)	Uzak Doğu
+ana	Tavuk katsu	Uzak Doğu
+ana	Bulgogi (Kore usulü dana)	Uzak Doğu
+ana	Bibimbap	Uzak Doğu
+ana	Tay tavuk köri (yeşil köri)	Uzak Doğu
+ana	Mantı usulü gyoza (kıymalı)	Uzak Doğu
+yan	Sade yasemin pilavı	Uzak Doğu
+yan	Sebzeli soya soslu erişte	Uzak Doğu
+salata	Salatalık turşusu (Asya usulü)	Uzak Doğu
+salata	Sebzeli bahar rulosu	Uzak Doğu
+salata	Susamlı lahana salatası	Uzak Doğu
+tatli	Mango sticky rice (hindistan cevizli pirinç)	Uzak Doğu
+tatli	Matcha puding	Uzak Doğu
+tatli	Kızarmış muz (ballı susamlı)	Uzak Doğu
+corba	Tortilla çorbası	Meksika
+corba	Meksika fasulye çorbası	Meksika
+ana	Tavuk fajita	Meksika
+ana	Dana taco	Meksika
+ana	Chili con carne	Meksika
+ana	Tavuklu burrito	Meksika
+ana	Tavuklu quesadilla	Meksika
+ana	Tavuk enchilada	Meksika
+ana	Meksika usulü fasulyeli pilav (arroz con frijoles)	Meksika
+ana	Nachos (kıymalı, peynirli)	Meksika
+ana	Meksika usulü tavuk (pollo asado)	Meksika
+yan	Meksika pilavı (arroz rojo)	Meksika
+yan	Közlenmiş mısır (elote)	Meksika
+salata	Guacamole	Meksika
+salata	Pico de gallo	Meksika
+salata	Meksika fasulye salatası	Meksika
+tatli	Churros	Meksika
+tatli	Tres leches (üç sütlü kek)	Meksika
+tatli	Arroz con leche (tarçınlı sütlaç)	Meksika
+ana	Etsiz kuru fasulye	
+ana	Etsiz nohut yemeği	
+ana	Etsiz yeşil mercimek yemeği	
+ana	Kıymalı patates yemeği	
+ana	Kıymalı bezelye	
+ana	Tavuk şinitzel	
+ana	Nohutlu tavuklu pilav	
+ana	Kızartma tabağı (patlıcan, biber, patates)	
+ana	Fakir mantısı (yoğurtlu kıymalı makarna)	
+ana	Fırında uskumru	
+ana	Pazı kavurması	
+ana	Sebzeli tavuk haşlama	
+ana	Patatesli gözleme	
+yan	Patates köftesi	
+salata	İmam bayıldı (zeytinyağlı)	
+salata	Barbunya pilaki	
+salata	Kuru fasulye pilakisi	
+salata	Makarna salatası	
+salata	Zeytinyağlı karışık dolma (biber, domates, patlıcan)	
+tatli	Sütlü Nuriye	
+tatli	Sarığı burma	
