@@ -1041,11 +1041,15 @@ function gelenMenu() {
 }
 
 // ---------- tatlı menüsü ----------
-const TGRUPLAR = [['Sütlü', '🍮'], ['Şerbetli', '🍯'], ['Kek ve kurabiye', '🍪'], ['Pasta', '🎂'], ['Pratik (20 dk)', '⚡'], ['Meyveli', '🍓'], ['Soğuk / dondurmalı', '🍨'], ['Çay saati (tuzlu-tatlı)', '🥐'], ['Bayram ve özel gün', '🎉']];
-const T_IKON = [[/çilek/, '🍓'], [/muz/, '🍌'], [/elma/, '🍎'], [/armut/, '🍐'], [/portakal|mandalina/, '🍊'], [/limon/, '🍋'], [/kiraz|vişne/, '🍒'], [/şeftali|kayısı/, '🍑'], [/karpuz/, '🍉'], [/kavun/, '🍈'], [/üzüm|pekmez|pelte|paluze|pepeçura/, '🍇'], [/ananas/, '🍍'], [/mango/, '🥭'], [/hindistan/, '🥥'], [/incir|hurma/, '🫐'], [/kestane|fındık|ceviz|fıstık|badem/, '🌰'],
-  [/dondurma|affogato|haytalı|parfe|semifreddo/, '🍨'], [/çikolata|brownie|kakao|sufle|profiterol|supangle/, '🍫'], [/cheesecake|pasta|tiramisu|trileçe|magnolia/, '🍰'], [/doğum|yaş pasta/, '🎂'], [/muffin|cupcake|kek/, '🧁'], [/kurabiye|gurabiye|kete|bisküvi|cookie/, '🍪'],
-  [/tart|turta|crumble|pay\b/, '🥧'], [/pankek|krep/, '🥞'], [/waffle/, '🧇'], [/lokma|tulumba|halka|churros|donut|gulab/, '🍩'], [/baklava|kadayıf|künefe|sütlü nuriye|şöbiyet|burma|bülbül/, '🥮'], [/helva|helvası|cezerye/, '🥄'], [/lokum/, '🍬'], [/aşure|keşkül|muhallebi|sütlaç|puding|kazandibi|tavuk göğsü|krem|güllaç|panna|flan|kheer|zerde|ekmek kadayıfı/, '🍮'],
-  [/poğaça|açma|çörek|simit|börek|pişi|gözleme/, '🥐'], [/kahve/, '☕'], [/bal\b|şerbet/, '🍯']];
+const TGRUPLAR = [['Sütlü', '🍮'], ['Şerbetli', '🍯'], ['Kek ve kurabiye', '🍪'], ['Pasta', '🎂'], ['Pratik (20 dk)', '⚡'], ['Meyveli', '🍰'], ['Soğuk / dondurmalı', '🍨'], ['Çay saati (tuzlu-tatlı)', '🥐'], ['Bayram ve özel gün', '🎉']];
+const T_IKON = [
+  // önce tatlının türü (kurabiye, kek, baklava...), sonra meyvesi; böylece "cevizli kurabiye" kestane olmaz
+  [/dondurma|affogato|haytalı|parfe|semifreddo/, '🍨'], [/bici|kar helvası|granita|buzlu/, '🍧'], [/çikolata|brownie|kakao|sufle|profiterol|supangle/, '🍫'], [/doğum|yaş pasta/, '🎂'], [/cheesecake|pasta|tiramisu|trileçe|magnolia/, '🍰'],
+  [/muffin|cupcake|kek\b|keki/, '🧁'], [/kurabiye|gurabiye|kete|bisküvi|cookie|un kurabiyesi|acıbadem/, '🍪'], [/tart|turta|crumble|pay\b/, '🥧'], [/pankek|krep/, '🥞'], [/waffle/, '🧇'],
+  [/lokma|tulumba|halka|churros|donut|gulab|bamiye/, '🍩'], [/baklava|kadayıf|künefe|sütlü nuriye|şöbiyet|burma|bülbül|revani|basbousa|şekerpare/, '🥮'], [/helva|helvası|cezerye/, '🥄'], [/lokum|akide|şeker\b/, '🍬'],
+  [/poğaça|açma|çöre[kğ]|simi[td]|böre[kğ]|pişi|gözleme|sac arası/, '🥐'], [/kabak tatlı/, '🎃'], [/komposto|hoşaf/, '🥣'], [/katmer|kemalpaşa|şambali|kalburabastı/, '🥮'], [/kerebiç/, '🍪'], [/kahve/, '☕'],
+  [/çilek/, '🍓'], [/muz/, '🍌'], [/elma/, '🍎'], [/armut|ayva/, '🍐'], [/portakal|mandalina/, '🍊'], [/limon/, '🍋'], [/kiraz|vişne/, '🍒'], [/şeftali|kayısı/, '🍑'], [/karpuz/, '🍉'], [/kavun/, '🍈'], [/üzüm|pekmez|pelte|paluze|pepeçura/, '🍇'], [/ananas/, '🍍'], [/mango/, '🥭'], [/hindistan/, '🥥'], [/kestane/, '🌰'],
+  [/aşure|keşkül|muhallebi|sütlaç|puding|kazandibi|tavuk göğsü|krem|güllaç|panna|flan|kheer|zerde|ekmek kadayıfı|irmik/, '🍮'], [/bal\b|şerbet/, '🍯']];
 const tatliIkon = (y) => { const ad = y.ad.toLocaleLowerCase('tr'); for (const [r, i] of T_IKON) if (r.test(ad)) return i; return (TGRUPLAR.find((x) => x[0] === y.tg) || ['', '🍰'])[1]; };
 function tatliListe(g) { return YEMEKLER.filter((y) => y.tg && (!g || y.tg === g) && y.tarif && !D.yasakli.includes(y.id) && !yenmez(y)); }
 function gununTatlisi() {
