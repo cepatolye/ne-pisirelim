@@ -798,7 +798,7 @@ function toplamMiktar(ner) {
 }
 // ---------- alışveriş listesi: market dili ----------
 const M_ESLE = {
-  'soğan': 'kuru soğan', 'kırmızı soğan': 'mor soğan', 'taze soğan': 'yeşil soğan', 'arpacık': 'arpacık soğan',
+  'soğan': 'kuru soğan', 'taze bamya': 'bamya', 'dondurulmuş bamya': 'bamya', 'dondurulmuş bezelye': 'bezelye', 'kırmızı soğan': 'mor soğan', 'taze soğan': 'yeşil soğan', 'arpacık': 'arpacık soğan',
   'yarım yağlı süt': 'süt', 'sıvı krema': 'krema', 'süt kreması': 'krema', 'süzme az yağlı yoğurt': 'süzme yoğurt', 'sarımsaklı yoğurt': 'yoğurt',
   'kaşar': 'kaşar peyniri', 'az yağlı kaşar': 'kaşar peyniri', 'eski kaşar': 'kaşar peyniri', 'lor': 'lor peyniri', 'hellim peyniri': 'hellim', 'labne peyniri': 'labne',
   'kıyma': 'dana kıyma', 'yağsız dana kıyma': 'dana kıyma', 'yağlı dana kıyma': 'dana kıyma', 'az yağlı dana kıyma': 'dana kıyma',
@@ -820,7 +820,12 @@ const buyukHarf = (x) => x.charAt(0).toLocaleUpperCase('tr') + x.slice(1);
 function marketAd(ad) {
   let a = ad.replace(/^(\S+)(?:nın|nin|nun|nün|ın|in|un|ün)\s+(?:ince\s+)?(?:rendelenmiş\s+)?(?:kabuğu|kabuk|kabuk rendesi|suyu)(?:\s+ve\s+.*)?$/, '$1');
   if (/suyu$|(^|\s)su$|suyu (veya|ya da)/.test(a)) return null;
-  a = a.replace(/^(taze|kuru) (?:veya|ya da) (?:taze|kuru) /, '$1 ').split(/\s+(?:veya|ya da)\s+/)[0].split(/\s+ve\s+(?=\d)/)[0].trim();
+  // "taze ya da dondurulmuş bamya" → "taze bamya": ilk parça yalnız sıfatsa ismi ikinci parçadan al
+  const SIFAT = /^(taze|kuru|dondurulmuş|donuk|hazır|konserve|ev yapımı|haşlanmış|çiğ|pişmiş|közlenmiş|tuzlu|tuzsuz|sade|yağlı|yağsız|tam yağlı|az yağlı|ince|kalın|iri|küçük|büyük)$/;
+  const parca = a.split(/\s+(?:veya|ya da)\s+/);
+  if (parca.length > 1 && SIFAT.test(parca[0].trim())) { const ik = parca[1].trim().split(/\s+/); let i = 0; while (i < ik.length - 1 && SIFAT.test(ik[i])) i++; a = parca[0].trim() + ' ' + ik.slice(i).join(' '); }
+  else a = parca[0];
+  a = a.split(/\s+ve\s+(?=\d)/)[0].trim();
   if (/maydanoz/.test(ad) && /kişniş|fesleğen/.test(a)) a = 'maydanoz';
   a = a.replace(/^(\S+)(?:nın|nin|nun|nün|ın|in|un|ün)\s+(?:ince\s+)?(?:rendelenmiş\s+)?(?:kabuğu|kabuk|kabuk rendesi|suyu)(?:\s+ve\s+.*)?$/, '$1');
   let eski; do { eski = a; a = a.replace(M_ON, ''); } while (a !== eski);
