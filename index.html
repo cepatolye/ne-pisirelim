@@ -634,7 +634,7 @@ function satir(c, y, degis, menu) {
   const meta = y && !yok ? [besinGoster() && y.kc ? `≈${y.kc} kcal · ${y.pr} g protein` : '', y.sure ? `${y.sure} dk` : '', y.not && !bayrak(y, 'meyve') && !NOT_GIZLE.test(y.not) ? y.not : ''].filter(Boolean).join(' · ') : '';
   const tarifli = y && !yok && y.tarif;
   return `<div class="satir"${tarifli ? ` data-tarif="${y.id}"` : ''}>
-      <div class="ikon" aria-hidden="true">${c.ikon}</div>
+      <div class="ikon" aria-hidden="true">${(c.h === 'gun_tuzlu' && y && hamurIkon(y.ad)) || c.ikon}</div>
       <div class="govde"><div class="etiket">${c.ad}${c.saat ? ' · ' + c.saat : ''}</div>
         <div class="ad${yok ? ' yok' : ''}">${esc(yok ? (c.k === 'yan' ? 'Gerekmez' : 'Öneri yok') : y.ad)}</div>
         ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>
@@ -1238,15 +1238,20 @@ function gelenMenu() {
 
 // ---------- tatlı menüsü ----------
 const TGRUPLAR = [['Sütlü', '🍮'], ['Şerbetli', '🍯'], ['Kek ve kurabiye', '🍪'], ['Pasta', '🎂'], ['Pratik (20 dk)', '⚡'], ['Meyveli', '🍰'], ['Soğuk / dondurmalı', '🍨'], ['Çay saati (tuzlu-tatlı)', '🥐'], ['Bayram ve özel gün', '🎉']];
+// hamur işi / tuzlular: hepsi kruvasan olmasın
+const H_IKON = [[/pizza/, '🍕'], [/laz böre/, '🥧'], [/sac arası/, '🥮'], [/dürüm|sigara böre|rulo böre|gül böre/, '🌯'], [/muska|milföy|puf böre|bohça|mantı/, '🥟'], [/kol böre|su böre|tepsi böre|böre[kğ]/, '🥧'],
+  [/simit poğaça|poğaça/, '🥐'], [/simi[td]|açma/, '🥯'], [/pişi|bişi|gözleme|sac arası|bazlama|lavaş|pide|lahmacun/, '🫓'], [/kraker|çubuk|grissini|tuzlu kurabiye/, '🥨'],
+  [/tuzlu kek|zeytinli kek|ekmek/, '🍞'], [/kete|çöre[kğ]/, '🥮'], [/muffin/, '🧁'], [/sandviç|tost/, '🥪'], [/köfte|mücver|falafel/, '🧆'], [/yumurta|menemen|omlet/, '🍳'], [/sosis/, '🌭']];
+const hamurIkon = (ad) => { ad = ad.toLocaleLowerCase('tr'); for (const [r, i] of H_IKON) if (r.test(ad)) return i; return null; };
 const T_IKON = [
   // önce tatlının türü (kurabiye, kek, baklava...), sonra meyvesi; böylece "cevizli kurabiye" kestane olmaz
   [/dondurma|affogato|haytalı|parfe|semifreddo/, '🍨'], [/bici|kar helvası|granita|buzlu/, '🍧'], [/çikolata|brownie|kakao|sufle|profiterol|supangle/, '🍫'], [/doğum|yaş pasta/, '🎂'], [/cheesecake|pasta|tiramisu|trileçe|magnolia/, '🍰'],
   [/muffin|cupcake|kek\b|keki/, '🧁'], [/kurabiye|gurabiye|kete|bisküvi|cookie|un kurabiyesi|acıbadem/, '🍪'], [/tart|turta|crumble|pay\b/, '🥧'], [/pankek|krep/, '🥞'], [/waffle/, '🧇'],
   [/lokma|tulumba|halka|churros|donut|gulab|bamiye/, '🍩'], [/baklava|kadayıf|künefe|sütlü nuriye|şöbiyet|burma|bülbül|revani|basbousa|şekerpare/, '🥮'], [/helva|helvası|cezerye/, '🥄'], [/lokum|akide|şeker\b/, '🍬'],
-  [/poğaça|açma|çöre[kğ]|simi[td]|böre[kğ]|pişi|gözleme|sac arası/, '🥐'], [/kabak tatlı/, '🎃'], [/komposto|hoşaf/, '🥣'], [/katmer|kemalpaşa|şambali|kalburabastı/, '🥮'], [/kerebiç/, '🍪'], [/kahve/, '☕'],
+  [/kabak tatlı/, '🎃'], [/komposto|hoşaf/, '🥣'], [/katmer|kemalpaşa|şambali|kalburabastı/, '🥮'], [/kerebiç/, '🍪'], [/kahve/, '☕'],
   [/çilek/, '🍓'], [/muz/, '🍌'], [/elma/, '🍎'], [/armut|ayva/, '🍐'], [/portakal|mandalina/, '🍊'], [/limon/, '🍋'], [/kiraz|vişne/, '🍒'], [/şeftali|kayısı/, '🍑'], [/karpuz/, '🍉'], [/kavun/, '🍈'], [/üzüm|pekmez|pelte|paluze|pepeçura/, '🍇'], [/ananas/, '🍍'], [/mango/, '🥭'], [/hindistan/, '🥥'], [/kestane/, '🌰'],
   [/aşure|keşkül|muhallebi|sütlaç|puding|kazandibi|tavuk göğsü|krem|güllaç|panna|flan|kheer|zerde|ekmek kadayıfı|irmik/, '🍮'], [/bal\b|şerbet/, '🍯']];
-const tatliIkon = (y) => { const ad = y.ad.toLocaleLowerCase('tr'); for (const [r, i] of T_IKON) if (r.test(ad)) return i; return (TGRUPLAR.find((x) => x[0] === y.tg) || ['', '🍰'])[1]; };
+const tatliIkon = (y) => { const ad = y.ad.toLocaleLowerCase('tr'); if (/tuzlu/i.test(y.tg || '') || /poğaça|açma|simi[td]|böre[kğ]|pişi|gözleme|sac arası|milföy|kraker|pizza|tuzlu|ay çöreği|rulo çörek/.test(ad)) { const h = hamurIkon(ad); if (h) return h; } for (const [r, i] of T_IKON) if (r.test(ad)) return i; return (TGRUPLAR.find((x) => x[0] === y.tg) || ['', '🍰'])[1]; };
 function tatliListe(g) { return YEMEKLER.filter((y) => y.tg && (!g || y.tg === g) && y.tarif && !D.yasakli.includes(y.id) && !yenmez(y)); }
 function gununTatlisi() {
   const L = tatliListe().filter((y) => !y.tg.startsWith('Çay') && mevsimde(y, bugun())); if (!L.length) return null;
