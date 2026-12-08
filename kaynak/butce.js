@@ -144,12 +144,15 @@ const tlYaz = (n) => Math.round(n).toLocaleString('tr-TR') + ' TL';
 // Kahvaltı tabağı (1 kişi, gram): her sabah sıcak bir kahvaltılığın yanında
 const KAH_TABAK = [['beyaz peynir', 30], ['siyah zeytin', 20], ['domates', 70], ['salatalık', 50], ['tereyağı', 8], ['bal', 10]];
 const EKMEK_G = 150; // kişi başı günlük ekmek
-const BT_VARSAYILAN = { tl: 2000, k: 1, o: 1, a: 1, ogle: 'artan', tatli: 0, gl: 0, evde: [] };
+const BT_VARSAYILAN = { tl: 2000, k: 1, o: 1, a: 1, ogle: 'artan', tatli: 0, gl: 0, ty: 1, evde: [] };
+const TEREYAG = /^(tereyağı|margarin)$/;
+// tereyağı yerine ayçiçek yağı seçiliyse yemeğin kişi başı tutarından tereyağı düşer (sıvı yağ evde var sayılır)
+function btTl(y) { const b = besin(y); if (!b) return 0; if (!btAyar().ty) return b.tl; return b.tl - b.kalem.filter((k) => TEREYAG.test(k.a) && !k.evde).reduce((t, k) => t + k.tl, 0) / b.porsiyon; }
 function btAyar() { if (!D.bt) D.bt = {}; for (const [k, x] of Object.entries(BT_VARSAYILAN)) if (D.bt[k] == null) D.bt[k] = Array.isArray(x) ? [] : x; return D.bt; }
 const btKisi = () => D.kisi || 4;
 function btTabakTl() {
   const v = btAyar(); let tl = 0;
-  for (const [a, g] of KAH_TABAK) { if (v.evde.includes(a)) continue; const r = fbBul(a); if (r) tl += g * r[1] / 1000; }
+  for (const [a, g] of KAH_TABAK) { if (v.evde.includes(a) || (v.ty && TEREYAG.test(a))) continue; const r = fbBul(a); if (r) tl += g * r[1] / 1000; }
   return tl;
 }
 // bir günün yemekleri: [{y, kat, carpan}] carpan = kaç kişilik porsiyon (1 kişi için 1)
@@ -168,7 +171,7 @@ function btGunYemek(p, i) {
 function btHizliTl(p) {
   const v = btAyar(); let tl = 0;
   for (let i = 0; i < 7; i++) {
-    for (const { y } of btGunYemek(p, i)) tl += besin(y)?.tl || 0;
+    for (const { y } of btGunYemek(p, i)) tl += btTl(y);
     tl += EKMEK_G * 60 / 1000 + (v.k ? btTabakTl() : 0);
   }
   return tl * btKisi();
@@ -209,8 +212,9 @@ function btFiltre(v) {
     if (y.k === 'kahvalti' && bayrak(y, 'dunya')) return false;
     if (bayrak(y, 'yok') || bayrak(y, 'meyve')) return true;
     const b = besin(y); if (!b) return true;
+    const tl = btTl(y);
     const tavan = Math.max(BT_TABAN[y.k] || 10, gunluk * (BT_PAY[y.k] || 0.15));
-    if (b.tl > tavan) return false;
+    if (tl > tavan) return false;
     if (gunluk < 450 && b.kalem.some((k) => BT_LUKS.test(k.a))) return false;
     return true;
   };
@@ -223,7 +227,7 @@ function btPlanla() {
   let enUcuz = null, sec = null;
   try {
     for (const lam of sikisik ? [0.9, 1.6, 2.6, 4, 6, 9, 14] : [0, 0.4, 0.9, 1.6, 2.6, 4, 6, 9]) {
-      AGIRLIK_EK = lam ? (y) => { const b = besin(y); if (!b) return 1; const r = BT_REF[y.k] || 30; return Math.min(30, Math.max(0.01, Math.exp(-lam * (b.tl / r - 1)))); } : null;
+      AGIRLIK_EK = lam ? (y) => { if (!besin(y)) return 1; const r = BT_REF[y.k] || 30; return Math.min(30, Math.max(0.01, Math.exp(-lam * (btTl(y) / r - 1)))); } : null;
       const uygun = [];
       for (let n = 0; n < 14; n++) {
         const p = btHaftaKur(bas, haric); p.tahmin = btToplam(btListe(p));
@@ -246,9 +250,9 @@ function btListe(p) {
     for (const { y } of btGunYemek(p, i)) {
       const b = besin(y); if (!b) continue;
       const kat = n / b.porsiyon;
-      for (const k of b.kalem) if (!k.bilinmiyor) ekle(k.a, k.g * kat, y.ad);
+      for (const k of b.kalem) if (!k.bilinmiyor) ekle(v.ty && TEREYAG.test(k.a) ? 'sıvı yağ' : k.a, k.g * kat * (v.ty && TEREYAG.test(k.a) ? 0.8 : 1), y.ad);
     }
-    if (v.k) for (const [a, g] of KAH_TABAK) ekle(a, g * n, 'Kahvaltı');
+    if (v.k) for (const [a, g] of KAH_TABAK) if (!(v.ty && TEREYAG.test(a))) ekle(a, g * n, 'Kahvaltı');
     ekle('ekmek', EKMEK_G * n, 'Her gün');
   }
   const L = [];
@@ -285,7 +289,7 @@ function cizButce() {
     <label class="alan">Kaç kişisiniz?<select id="btKisi">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => `<option ${x === n ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
     <div class="alan">Hangi öğünler?</div><div class="cipler">${kutu('k', '🍳 Kahvaltı')}${kutu('o', '🥪 Öğle')}${kutu('a', '🌙 Akşam')}</div>
     ${v.o ? `<div class="alan">Öğle yemeği</div><div class="cipler"><button class="cip${v.ogle === 'artan' ? ' secili' : ''}" data-btogle="artan">Akşamdan artan</button><button class="cip${v.ogle === 'ayri' ? ' secili' : ''}" data-btogle="ayri">Ayrı pişsin</button></div>` : ''}
-    <div class="alan">Ekstra</div><div class="cipler">${kutu('tatli', '🍰 Haftada 2 tatlı')}${kutu('gl', '🌾 Glutensiz')}</div>
+    <div class="alan">Ekstra</div><div class="cipler">${kutu('ty', '🌻 Tereyağı yerine ayçiçek yağı')}${kutu('tatli', '🍰 Haftada 2 tatlı')}${kutu('gl', '🌾 Glutensiz')}</div>
     <div class="dugmeler"><button class="buyuk birincil" id="btYap">${v.plan ? 'Yeni plan oluştur' : 'Planı oluştur'}</button></div>
   </div>`;
   const p = v.plan;
@@ -299,7 +303,7 @@ function cizButce() {
     for (let i = 0; i < 7; i++) {
       const t = new Date(p.bas + 'T12:00:00'); t.setDate(t.getDate() + i);
       const Y = btGunYemek(p, i); let kc = 0, pr = 0, tl = 0;
-      for (const { y } of Y) { const x = kcalPr(y); if (x) { kc += x.kcal; pr += x.pr; } tl += (besin(y)?.tl || 0); }
+      for (const { y } of Y) { const x = kcalPr(y); if (x) { kc += x.kcal; pr += x.pr; } tl += btTl(y); }
       if (v.k) tl += btTabakTl(); tl = (tl + EKMEK_G * 60 / 1000) * n;
       const sat = (ogun, ikon, ad) => { const L2 = Y.filter((x) => x.ogun === ogun); if (!L2.length) return ''; return `<div style="margin:6px 0 0"><span class="soluk" style="font-size:13px">${ikon} ${ad}</span><div>${L2.map(({ y }, j) => `<span${y.tarif ? ` data-tarif="${y.id}" style="text-decoration:underline dotted;cursor:pointer"` : ''}${j === (ogun === 'a' && Y.some((x) => x.ogun === 'a' && x.y.k === 'corba') ? 1 : 0) && ogun !== 'k' ? ' data-k="1"' : ''}>${esc(y.ad)}</span>`).join(' · ')}${ogun === 'k' ? ' <span class="soluk">+ peynir, zeytin, domates, salatalık</span>' : ''}${ogun === 'o' && v.ogle === 'artan' && i > 0 ? ' <span class="soluk">(dünden)</span>' : ''}</div></div>`; };
       h += `<div class="kart" style="padding:12px 14px;margin-top:10px"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">${i === 0 ? 'Bugün' : GUNLER[t.getDay()]} · ${t.getDate()} ${AYLAR[t.getMonth()]}</b><span class="soluk" style="font-size:14px">≈ ${tlYaz(tl)}</span>${v.a ? `<button class="kucuk-btn" data-btdegis="${i}" aria-label="Akşam yemeğini değiştir">${ic('yenile')}</button>` : ''}</div>
@@ -308,7 +312,7 @@ function cizButce() {
     }
     h += `<div class="dugmeler"><button class="buyuk birincil" data-gun="btl">${ic('liste')}Market listesi · ${tlYaz(top)}</button><button class="buyuk wa" id="btWa">${ic('gonder')}Haftalık menüyü gönder</button></div>`;
   }
-  h += `<p class="soluk" style="font-size:12px;margin:12px 4px 0">Fiyatlar ${FB_TARIH} zincir market ortalamalarına göre yaklaşıktır; şehre, markete ve markaya göre değişir. Kalori ve protein 1 porsiyon için tahminidir. Yağ, tuz, salça, un, şeker ve baharatlar evde var sayılır.</p>`;
+  h += `<p class="soluk" style="font-size:12px;margin:12px 4px 0">Fiyatlar ${FB_TARIH} zincir market ortalamalarına göre yaklaşıktır; şehre, markete ve markaya göre değişir. Kalori ve protein 1 porsiyon için tahminidir. Yağ, tuz, salça, un, şeker ve baharatlar evde var sayılır.${v.ty ? ' Tariflerde tereyağı yazan yerde ayçiçek yağı kullan.' : ''}</p>`;
   $('#ana').innerHTML = h;
   const r = $('#btTl'); if (r) r.oninput = () => { $('#btTlYaz').textContent = tlYaz(+r.value); }; if (r) r.onchange = () => { v.tl = +r.value; kaydet(); };
   const ks = $('#btKisi'); if (ks) ks.onchange = () => { D.kisi = +ks.value; kaydet(); const y = window.scrollY; ciz(); window.scrollTo(0, y); };
@@ -336,7 +340,7 @@ function btTikla(b) {
   if (b.dataset.btdegis != null) {
     const i = +b.dataset.btdegis, p = v.plan; const t = new Date(p.bas + 'T12:00:00'); t.setDate(t.getDate() + i);
     const eskiGun = gun; gun = 'bt'; GECICI_DEPO = {}; EK_FILTRE = btFiltre(v);
-    AGIRLIK_EK = (y) => { const bb = besin(y); if (!bb) return 1; return Math.min(30, Math.max(0.01, Math.exp(-1.2 * (bb.tl / (BT_REF[y.k] || 30) - 1)))); };
+    AGIRLIK_EK = (y) => { if (!besin(y)) return 1; return Math.min(30, Math.max(0.01, Math.exp(-1.2 * (btTl(y) / (BT_REF[y.k] || 30) - 1)))); };
     try {
       p.gunler.forEach((g, j) => { if (j !== i && g.a?.ana) { const tj = new Date(p.bas + 'T12:00:00'); tj.setDate(tj.getDate() + j); GECICI_DEPO[gunAnahtari(tj)] = g.a; } });
       const ana = anaSec(t, p.gunler.map((g) => g.a?.ana).filter(Boolean)); const corba = corbaSec(t, ana); const yan = yanSec(t, ana, [], corba); const salata = salataSec(t, ana, corba);
