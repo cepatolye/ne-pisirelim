@@ -9,7 +9,7 @@ const FB = [
   [/soya kıyma/, 280, 330, 48], [/tofu/, 450, 80, 8],
   [/tavuk kıyma|hindi kıyma/, 420, 160, 19],
   [/kıyma/, 900, 250, 18],
-  [/bonfile|antrikot|biftek|pirzola/, 1600, 200, 23],
+  [/bonfile|lokum/, 2200, 200, 23], [/antrikot|biftek|pirzola/, 1500, 220, 22],
   [/tavuk göğs|hindi göğs|tavuk göğüs/, 300, 120, 23, 250],
   [/didiklenmiş tavuk|haşlanmış tavuk/, 320, 165, 30],
   [/tavuk kanat/, 230, 200, 18],
