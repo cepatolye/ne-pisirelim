@@ -306,7 +306,9 @@ function alim(ad, g) {
 }
 const gYaz = (g, ad) => alim(ad, g).metin;
 const BT_SURUM = 5; // hesap mantığı değişince eski planlar kendiliğinden yenilenir
+let BT_SAYILDI = 0;
 function cizButce() {
+  if (!BT_SAYILDI) { BT_SAYILDI = 1; sayac('butce-ac'); }
   const v = btAyar(), n = btKisi();
   if (v.plan && v.plan.surum !== BT_SURUM) btPlanla();
   const kutu = (k, ad) => `<button class="cip${v[k] ? ' secili' : ''}" data-btac="${k}">${ad}</button>`;
@@ -382,6 +384,7 @@ function btTikla(b) {
     kaydet(); const y = window.scrollY; ciz(); window.scrollTo(0, y); return true;
   }
   if (b.id === 'btWa' || b.id === 'btListeWa') {
+    sayac(b.id === 'btWa' ? 'butce-menu-wa' : 'butce-liste-wa');
     const p = v.plan; let metin;
     if (b.id === 'btWa') metin = `🗓️ Bu haftanın menüsü (${btKisi()} kişi, ≈ ${tlYaz(btToplam(btListe(p)))})\n\n` + p.gunler.map((g, i) => { const t = new Date(p.bas + 'T12:00:00'); t.setDate(t.getDate() + i); const Y = btGunYemek(p, i);
       return `*${GUNLER[t.getDay()]} ${t.getDate()} ${AYLAR[t.getMonth()]}*\n` + [['k', '🍳'], ['o', '🥪'], ['a', '🌙']].map(([o, ik]) => { const L2 = Y.filter((x) => x.ogun === o); return L2.length ? ik + ' ' + L2.map((x) => x.y.ad).join(' · ') : ''; }).filter(Boolean).join('\n'); }).join('\n\n');
