@@ -119,6 +119,7 @@ for L in (Y, S, R, G):
 fazla=set(T)-kullanilan
 assert not fazla, fazla
 s=open('sablon.html').read()
+s=s.replace('/*BUTCE*/',open('butce.js').read())
 s=s.replace('/*VERI*/[]',json.dumps(Y,ensure_ascii=False)).replace('/*SAGLIKLI*/[]',json.dumps(S,ensure_ascii=False)).replace('/*RAMAZAN*/[]',json.dumps(R,ensure_ascii=False)).replace('/*GUN*/[]',json.dumps(G,ensure_ascii=False))
 open('../index.html','w').write(s)
 import shutil; shutil.copy('yemekler.json','yemekler-eski-idler.json')
