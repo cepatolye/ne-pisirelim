@@ -198,13 +198,31 @@ function btHaftaKur(bas, haric) {
   } finally { gun = eskiGun; GECICI_DEPO = null; EK_FILTRE = ef; }
   return p;
 }
+// bütçeye göre tavan: kişi başı günlük paya göre pahalı yemekler hiç gelmez (az bütçeye bonfile yok)
+const BT_PAY = { ana: 0.42, corba: 0.13, yan: 0.13, salata: 0.13, tatli: 0.16, kahvalti: 0.22 };
+const BT_TABAN = { ana: 22, corba: 10, yan: 9, salata: 10, tatli: 10, kahvalti: 14 };
+const BT_LUKS = /bonfile|antrikot|biftek|pirzola|kuzu|somon|karides|kalamar|ahtapot|levrek|çipura|kaburga/;
+function btFiltre(v) {
+  const gunluk = v.tl / (btKisi() * 7);
+  return (y) => {
+    if (v.gl && !(bayrak(y, 'glutensiz') || bayrak(y, 'yok') || bayrak(y, 'meyve'))) return false;
+    if (y.k === 'kahvalti' && bayrak(y, 'dunya')) return false;
+    if (bayrak(y, 'yok') || bayrak(y, 'meyve')) return true;
+    const b = besin(y); if (!b) return true;
+    const tavan = Math.max(BT_TABAN[y.k] || 10, gunluk * (BT_PAY[y.k] || 0.15));
+    if (b.tl > tavan) return false;
+    if (gunluk < 450 && b.kalem.some((k) => BT_LUKS.test(k.a))) return false;
+    return true;
+  };
+}
 function btPlanla() {
   const v = btAyar(), butce = v.tl, bas = bugun();
   const haric = (v.onceki || []).slice(-30);
-  EK_FILTRE = (y) => (!v.gl || bayrak(y, 'glutensiz') || bayrak(y, 'yok') || bayrak(y, 'meyve')) && (y.k !== 'kahvalti' || !bayrak(y, 'dunya'));
+  EK_FILTRE = btFiltre(v);
+  const sikisik = v.tl / (btKisi() * 7) < 300;
   let enUcuz = null, sec = null;
   try {
-    for (const lam of [0, 0.4, 0.9, 1.6, 2.6, 4, 6, 9]) {
+    for (const lam of sikisik ? [0.9, 1.6, 2.6, 4, 6, 9, 14] : [0, 0.4, 0.9, 1.6, 2.6, 4, 6, 9]) {
       AGIRLIK_EK = lam ? (y) => { const b = besin(y); if (!b) return 1; const r = BT_REF[y.k] || 30; return Math.min(30, Math.max(0.01, Math.exp(-lam * (b.tl / r - 1)))); } : null;
       const uygun = [];
       for (let n = 0; n < 14; n++) {
@@ -317,7 +335,7 @@ function btTikla(b) {
   if (b.id === 'btYap') { b.disabled = true; b.textContent = 'Hesaplıyorum…'; setTimeout(() => { const p = btPlanla(); sayac('butce-plan'); ciz(); const k = document.querySelector('.pisti,.uyari'); if (k) k.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (p.yetmez) bildir('Bütçe bu öğünlere yetmiyor; en ucuz planı gösterdim.', null, 4000); }, 30); return true; }
   if (b.dataset.btdegis != null) {
     const i = +b.dataset.btdegis, p = v.plan; const t = new Date(p.bas + 'T12:00:00'); t.setDate(t.getDate() + i);
-    const eskiGun = gun; gun = 'bt'; GECICI_DEPO = {}; EK_FILTRE = (y) => !v.gl || bayrak(y, 'glutensiz') || bayrak(y, 'yok') || bayrak(y, 'meyve');
+    const eskiGun = gun; gun = 'bt'; GECICI_DEPO = {}; EK_FILTRE = btFiltre(v);
     AGIRLIK_EK = (y) => { const bb = besin(y); if (!bb) return 1; return Math.min(30, Math.max(0.01, Math.exp(-1.2 * (bb.tl / (BT_REF[y.k] || 30) - 1)))); };
     try {
       p.gunler.forEach((g, j) => { if (j !== i && g.a?.ana) { const tj = new Date(p.bas + 'T12:00:00'); tj.setDate(tj.getDate() + j); GECICI_DEPO[gunAnahtari(tj)] = g.a; } });
