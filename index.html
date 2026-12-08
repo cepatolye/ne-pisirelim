@@ -1125,24 +1125,41 @@ function btHizliTl(p) {
   return tl * btKisi();
 }
 const BT_REF = { ana: 80, corba: 24, yan: 22, salata: 28, tatli: 28, kahvalti: 30 };
+// haftalık et/tavuk/balık sınırı: dar bütçede haftada 1-2 et/balık, bütçe büyüdükçe serbest
+const ET_RX = /kıyma(?!sı)|dana|kuzu|koyun|kuşbaşı|bonfile|antrikot|biftek|sucuk|pastırma|kemikli|incik|kaburga|ciğer|^et$|eti$/;
+const BALIK_RX = /balık|hamsi|sardalya|istavrit|mezgit|levrek|çipura|alabalık|lüfer|palamut|uskumru|kefal|kalkan|barbun(?!ya)|somon|ton balığı|karides|kalamar|midye|ahtapot/;
+const TAVUK_RX = /tavuk|piliç|hindi(?!stan)/;
+function etTuru(y) { const b = besin(y); if (!b) return null; const a = b.kalem.map((k) => k.a).filter((x) => !/soya/.test(x)); if (a.some((x) => ET_RX.test(x)) || a.some((x) => BALIK_RX.test(x))) return 'et'; if (a.some((x) => TAVUK_RX.test(x))) return 'tavuk'; return null; }
+function btSinir() { const g = btAyar().tl / (btKisi() * 7); return g < 300 ? { et: 2, tavuk: 2, doyur: 1, gunEt: [2], gunTavuk: [5] } : g < 600 ? { et: 3, tavuk: 3, doyur: 0, gunEt: [1, 4], gunTavuk: [6] } : { et: 99, tavuk: 99, doyur: 0, gunEt: [], gunTavuk: [] }; }
 function btHaftaKur(bas, haric) {
   const v = btAyar(), p = { bas: gunAnahtari(bas), gunler: [] };
   const eskiGun = gun, ef = EK_FILTRE, ogleler = new Set(); gun = 'bt'; GECICI_DEPO = {};
-  EK_FILTRE = (y) => (!ef || ef(y)) && !(y.k === 'ana' && ogleler.has(y.id));
+  const sn = btSinir(), say = { et: 0, tavuk: 0 }; let zorla = null;
+  EK_FILTRE = (y) => {
+    if (ef && !ef(y)) return false;
+    if (y.k !== 'ana' || bayrak(y, 'yok')) return true;
+    if (ogleler.has(y.id)) return false;
+    const tur = etTuru(y); if (tur && say[tur] >= sn[tur]) return false;
+    if (zorla && tur !== zorla) return false;
+    if (sn.doyur) { const kp = kcalPr(y); if (kp && kp.kcal < 330) return false; }
+    return true;
+  };
+  const sayac2 = (id) => { const t = etTuru(yemek(id)); if (t) say[t]++; };
   try {
     const kullanilan = new Set();
     for (let i = 0; i < 7; i++) {
       const t = gunEkle(bas, i), g = {};
       if (v.a) {
-        const m = menuKur(t); GECICI_DEPO[gunAnahtari(t)] = m;
+        zorla = sn.gunEt.includes(i) ? 'et' : sn.gunTavuk.includes(i) ? 'tavuk' : null;
+        let m = menuKur(t); zorla = null; if (!m.ana) m = menuKur(t); GECICI_DEPO[gunAnahtari(t)] = m;
         g.a = { corba: m.corba, ana: m.ana, yan: m.yan, salata: m.salata, tatli: m.tatli };
-        kullanilan.add(m.ana);
+        kullanilan.add(m.ana); sayac2(m.ana);
       } else g.a = {};
       g.tatli = v.tatli && (i === 2 || i === 5) ? 1 : 0;
       if (v.k) { const hs = haftaSonu(t); const l = tumYemekler().filter((y) => y.k === 'kahvalti' && !SAGLIKLI.includes(y) && !bayrak(y, 'cocuk') && !bayrak(y, 'sporcu') && !bayrak(y, 'karadeniz') && !bayrak(y, 'dunya') && mevsimde(y, t) && !yenmez(y) && !D.yasakli.includes(y.id) && (!EK_FILTRE || EK_FILTRE(y)) && besin(y)); const lh = l.filter((y) => hs || (y.sure || 0) <= 25); if (lh.length) l.splice(0, l.length, ...lh); const once = p.gunler.slice(-3).map((x) => x.k); const l2 = l.filter((y) => !once.includes(y.id)); g.k = agirlikliSec(l2.length ? l2 : l, temelAgirlik)?.id; }
       if (v.o && (v.ogle !== 'artan' || i === 0 || !v.a)) {
         const l = aday('ana', t, [...haric, ...kullanilan]).filter((y) => !zahmetliMi(y) && (y.sure || 0) <= 40 && !bayrak(y, 'yok'));
-        g.o = agirlikliSec(l, temelAgirlik)?.id; if (g.o) { kullanilan.add(g.o); ogleler.add(g.o); }
+        g.o = agirlikliSec(l, temelAgirlik)?.id; if (g.o) { kullanilan.add(g.o); ogleler.add(g.o); sayac2(g.o); }
       }
       p.gunler.push(g);
     }
