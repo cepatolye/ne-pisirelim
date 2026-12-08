@@ -1206,7 +1206,7 @@ function btPlanla() {
       if (uygun.length) { sec = uygun.sort((a, b) => b.tahmin - a.tahmin)[0]; break; }
     }
   } finally { AGIRLIK_EK = null; EK_FILTRE = null; }
-  const p = sec || enUcuz; p.yetmez = !sec;
+  const p = sec || enUcuz; p.yetmez = !sec; p.surum = BT_SURUM;
   v.plan = p; v.onceki = [...new Set([...(v.onceki || []), ...p.gunler.map((g) => g.a?.ana).filter(Boolean)])].slice(-40);
   kaydet();
   return p;
@@ -1253,8 +1253,10 @@ function alim(ad, g) {
   return { metin: al >= 1000 ? (al / 1000).toLocaleString('tr-TR') + (sivi ? ' litre' : ' kg') : al + (sivi ? ' ml' : ' g'), tl: al * tlKg / 1000 };
 }
 const gYaz = (g, ad) => alim(ad, g).metin;
+const BT_SURUM = 5; // hesap mantığı değişince eski planlar kendiliğinden yenilenir
 function cizButce() {
   const v = btAyar(), n = btKisi();
+  if (v.plan && v.plan.surum !== BT_SURUM) btPlanla();
   const kutu = (k, ad) => `<button class="cip${v[k] ? ' secili' : ''}" data-btac="${k}">${ad}</button>`;
   let h = `<p class="soz">💰 Haftalık bütçeni ve öğünlerini seç; 7 günlük menüyü, market listesini ve tahmini tutarı çıkarayım. Yemediklerin ⚙️ Ayarlar'dan.</p>
   <div class="kart" style="padding:12px 14px">
