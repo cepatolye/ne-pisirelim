@@ -1016,13 +1016,13 @@ const FB = [
   [/patlıcan/, 90, 25, 1, 250], [/bal ?kabağı/, 40, 26, 1], [/kabak çiçeği/, 400, 15, 1, 5], [/kabak/, 70, 17, 1.2, 200],
   [/havuç/, 35, 41, 0.9, 90],
   [/ıspanak|pazı|madımak|radika|semizotu|karalahana|ebegümeci|ısırgan|karışık ot|şevketi|deniz börülcesi/, 70, 23, 2.9],
-  [/lahana/, 30, 25, 1.3, 1500], [/marul|roka|göbek|kıvırcık|tere\b/, 110, 15, 1.4, 400],
+  [/brüksel/, 250, 43, 3.4, 20], [/lahana/, 30, 25, 1.3, 1500], [/marul|roka|göbek|kıvırcık|tere\b/, 110, 15, 1.4, 400],
   [/maydanoz|dereotu|nane|kişniş|fesleğen|kekik|biberiye/, 220, 36, 3],
   [/salatalık/, 50, 15, 0.7, 150], [/mantar/, 160, 22, 3],
   [/bezelye/, 120, 81, 5.4], [/mısır/, 200, 86, 3.3, 250], [/bamya/, 250, 33, 2],
   [/pırasa/, 45, 61, 1.5, 250], [/karnabahar/, 50, 25, 2, 900], [/brokoli/, 100, 34, 2.8, 450], [/enginar/, 150, 47, 3.3, 200], [/kereviz/, 60, 42, 1.5, 400],
   [/pancar|turp/, 50, 43, 1.6, 200], [/kestane/, 300, 200, 2, 10], [/karışık sebze/, 110, 60, 3],
-  [/limon/, 60, 29, 1, 120], [/zencefil/, 300, 80, 2, 30], [/avokado/, 400, 160, 2, 200], [/mango/, 300, 60, 1, 300],
+  [/limon/, 45, 29, 1, 120], [/zencefil/, 300, 80, 2, 30], [/avokado/, 400, 160, 2, 200], [/mango/, 300, 60, 1, 300],
   [/elma|armut|ayva/, 45, 52, 0.3, 180], [/portakal|mandalina|greyfurt/, 40, 47, 0.9, 180], [/muz/, 90, 89, 1.1, 120],
   [/çilek|vişne|kiraz|üzüm|şeftali|kivi|nar$|nar taneleri|meyve|kavun|karpuz|incir|erik|kayısı/, 120, 50, 0.8, 150],
 ];
@@ -1156,7 +1156,7 @@ function btPlanla() {
       AGIRLIK_EK = lam ? (y) => { const b = besin(y); if (!b) return 1; const r = BT_REF[y.k] || 30; return Math.min(30, Math.max(0.01, Math.exp(-lam * (b.tl / r - 1)))); } : null;
       const uygun = [];
       for (let n = 0; n < 14; n++) {
-        const p = btHaftaKur(bas, haric); p.tahmin = btHizliTl(p);
+        const p = btHaftaKur(bas, haric); p.tahmin = btToplam(btListe(p));
         if (!enUcuz || p.tahmin < enUcuz.tahmin) enUcuz = p;
         if (p.tahmin <= butce) uygun.push(p);
       }
@@ -1185,12 +1185,27 @@ function btListe(p) {
   for (const x of top.values()) {
     const r = fbBul(x.a); const evdeOto = EVDE_VAR.test(x.a) || /^(sıvı yağ|tuz|şeker|toz şeker|un|salça|domates salçası|biber salçası|sirke|elma sirkesi|üzüm sirkesi|kabartma tozu|vanilya|vanilin|karbonat|nişasta)$/.test(x.a);
     const evde = v.evde.includes(x.a) || (evdeOto && !(v.evdeDegil || []).includes(x.a));
-    L.push({ ad: x.a, g: x.g, tl: r ? x.g * r[1] / 1000 : 0, evde, evdeOto, reyon: reyon(x.a), yemek: [...x.y] });
+    L.push({ ad: x.a, g: x.g, tl: r ? alim(x.a, x.g).tl : 0, evde, evdeOto, reyon: reyon(x.a), yemek: [...x.y] });
   }
   return L.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
 }
 const btToplam = (L) => L.filter((x) => !x.evde).reduce((s, x) => s + x.tl, 0);
-const gYaz = (g, ad) => { const r = fbBul(ad); if (r && r[4] && r[4] >= 50 && /yumurta|limon|marul|lahana|karnabahar|brokoli|avokado/.test(ad)) return Math.ceil(g / r[4]) + ' adet'; return g >= 1000 ? kgYaz(g) : paketYaz(g); };
+// markette ne alınır, kaç para ödenir: kullanılan miktar değil, alınan paket/demet/adet
+const DEMET_TL = 26, DEMET_G = 80;
+function alim(ad, g) {
+  const r = fbBul(ad), tlKg = r ? r[1] : 0;
+  if (/maydanoz|dereotu|nane|kişniş|fesleğen|roka|tere\b|yeşil soğan|semizotu|taze kekik/.test(ad) && !/kuru|tozu/.test(ad)) { const n = Math.max(1, Math.ceil(g / DEMET_G - 0.15)); return { metin: n + ' demet', tl: n * DEMET_TL }; }
+  if (r && r[4] && r[4] >= 50 && /yumurta|limon|marul|lahana|karnabahar|brokoli|avokado|ayva|kereviz|enginar/.test(ad) && !/brüksel|kırmızı lahana/.test(ad)) { const n = Math.max(1, Math.ceil(g / r[4] - 0.1)); return { metin: n + ' adet', tl: n * r[4] * tlKg / 1000 }; }
+  if (/sarımsak/.test(ad)) { const n = Math.max(1, Math.ceil(g / 50 - 0.1)); return { metin: n + ' baş', tl: n * 50 * tlKg / 1000 }; }
+  if (/ekmek/.test(ad)) { const n = Math.ceil(g / 250 - 0.1); return { metin: n + ' ekmek', tl: n * 250 * tlKg / 1000 }; }
+  let al;
+  if (/makarna|spagetti|penne|şehriye|erişte|kuskus|lazanya|noodle/.test(ad)) al = Math.ceil(g / 500 - 0.05) * 500;
+  else if (/pirinç|bulgur|mercimek|nohut|fasulye|barbunya|börülce|\bun$|irmik|şeker/.test(ad) && !/haşlanmış|taze/.test(ad)) al = Math.ceil(g / 1000 - 0.05) * 1000;
+  else if (g <= 100) al = 100; else if (g <= 250) al = 250; else if (g <= 500) al = 500; else if (g <= 750) al = 750; else al = Math.ceil(g / 500) * 500;
+  const sivi = M_SIVI.test(ad) && !/tereyağı|margarin/.test(ad);
+  return { metin: al >= 1000 ? (al / 1000).toLocaleString('tr-TR') + (sivi ? ' litre' : ' kg') : al + (sivi ? ' ml' : ' g'), tl: al * tlKg / 1000 };
+}
+const gYaz = (g, ad) => alim(ad, g).metin;
 function cizButce() {
   const v = btAyar(), n = btKisi();
   const kutu = (k, ad) => `<button class="cip${v[k] ? ' secili' : ''}" data-btac="${k}">${ad}</button>`;
@@ -1240,7 +1255,7 @@ function cizButceListe() {
       <span style="white-space:nowrap${x.evde ? ';text-decoration:line-through;opacity:.5' : ''}">${x.tl >= 1 ? tlYaz(x.tl) : ''}</span></button>`).join('')}</div>`;
   }
   h += `<div class="dugmeler"><button class="buyuk wa" id="btListeWa">${ic('gonder')}Listeyi gönder</button><button class="buyuk ikincil" data-gun="bt">‹ Menüye dön</button></div>
-  <p class="soluk" style="font-size:12px;margin:12px 4px 0">Fiyatlar ${FB_TARIH} market ortalamalarına göre yaklaşıktır. Miktarlar paket boyuna yuvarlanmadı; markette en yakın paketi al.</p>`;
+  <p class="soluk" style="font-size:12px;margin:12px 4px 0">Fiyatlar ${FB_TARIH} market ortalamalarına göre yaklaşıktır. Miktarlar markette alınacak pakete, demete ve adede yuvarlandı; tutar da bu miktara göre.</p>`;
   $('#ana').innerHTML = h;
 }
 function btTikla(b) {
