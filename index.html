@@ -1135,6 +1135,10 @@ function btHaftaKur(bas, haric) {
   const v = btAyar(), p = { bas: gunAnahtari(bas), gunler: [] };
   const eskiGun = gun, ef = EK_FILTRE, ogleler = new Set(); gun = 'bt'; GECICI_DEPO = {};
   const sn = btSinir(), say = { et: 0, tavuk: 0 }; let zorla = null;
+  // aynı malzemeyi hafta içinde tekrar kullanan yemekler öne çıksın (yarım paket çöpe gitmesin, bütçe tutsun)
+  const ae = AGIRLIK_EK, malz = new Set();
+  AGIRLIK_EK = (y) => { let w = ae ? ae(y) : 1; const b = besin(y); if (b && malz.size) { let o = 0; for (const k of b.kalem) if (malz.has(k.a) && !/tuz|soğan|sarımsak|^domates$|yağ|salça|limon|maydanoz/.test(k.a)) o++; w *= Math.min(4, 1 + 0.6 * o); } return w; };
+  const malzEkle = (id) => { const b = besin(yemek(id)); if (b) for (const k of b.kalem) malz.add(k.a); };
   EK_FILTRE = (y) => {
     if (ef && !ef(y)) return false;
     if (y.k !== 'ana' || bayrak(y, 'yok')) return true;
@@ -1144,7 +1148,7 @@ function btHaftaKur(bas, haric) {
     if (sn.doyur) { const kp = kcalPr(y); if (kp && kp.kcal < 330) return false; }
     return true;
   };
-  const sayac2 = (id) => { const t = etTuru(yemek(id)); if (t) say[t]++; };
+  const sayac2 = (id) => { const t = etTuru(yemek(id)); if (t) say[t]++; malzEkle(id); };
   try {
     const kullanilan = new Set();
     for (let i = 0; i < 7; i++) {
@@ -1163,7 +1167,7 @@ function btHaftaKur(bas, haric) {
       }
       p.gunler.push(g);
     }
-  } finally { gun = eskiGun; GECICI_DEPO = null; EK_FILTRE = ef; }
+  } finally { gun = eskiGun; GECICI_DEPO = null; EK_FILTRE = ef; AGIRLIK_EK = ae; }
   return p;
 }
 // bütçeye göre tavan: kişi başı günlük paya göre pahalı yemekler hiç gelmez (az bütçeye bonfile yok)
@@ -1224,11 +1228,15 @@ function btListe(p) {
   for (const x of top.values()) {
     const r = fbBul(x.a); const evdeOto = EVDE_VAR.test(x.a) || /^(sıvı yağ|tuz|şeker|toz şeker|un|salça|domates salçası|biber salçası|sirke|elma sirkesi|üzüm sirkesi|kabartma tozu|vanilya|vanilin|karbonat|nişasta)$/.test(x.a);
     const evde = v.evde.includes(x.a) || (evdeOto && !(v.evdeDegil || []).includes(x.a));
-    L.push({ ad: x.a, g: x.g, tl: r ? alim(x.a, x.g).tl : 0, evde, evdeOto, reyon: reyon(x.a), yemek: [...x.y] });
+    const odeme = r ? alim(x.a, x.g).tl : 0, kiler = KILER.test(x.a) && !/taze/.test(x.a);
+    // kuru gıdanın kalanı kilerde kalır: haftanın maliyetine kullanılan kısmı yazılır, markete ödenen ayrıca gösterilir
+    L.push({ ad: x.a, g: x.g, tl: kiler && r ? Math.min(odeme, x.g * r[1] / 1000) : odeme, odeme, kiler, evde, evdeOto, reyon: reyon(x.a), yemek: [...x.y] });
   }
   return L.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
 }
+const KILER = /pirinç|bulgur|firik|dövme|mercimek|nohut|fasulye|barbunya|börülce|bakla|makarna|spagetti|penne|şehriye|erişte|kuskus|irmik|\bun$|nişasta|şeker|^bal$|pekmez|tahin|ceviz|fındık|badem|fıstık|susam|üzüm|zeytinyağı|sıvı yağ|salça|sirke|ekşisi|tarhana|yulaf|kakao|sos|ketçap|mayonez|hardal|zeytin|turşu|galeta|maya|kabartma|vanilya|konserve|haşlanmış|reçel|arpa/;
 const btToplam = (L) => L.filter((x) => !x.evde).reduce((s, x) => s + x.tl, 0);
+const btOdeme = (L) => L.filter((x) => !x.evde).reduce((s, x) => s + x.odeme, 0);
 // markette ne alınır, kaç para ödenir: kullanılan miktar değil, alınan paket/demet/adet
 const DEMET_TL = 26, DEMET_G = 80;
 function alim(ad, g) {
@@ -1263,7 +1271,7 @@ function cizButce() {
     const eski = gunEkle(bugun(), -6) > new Date(p.bas + 'T12:00:00');
     if (eski) h += `<div class="uyari">Bu plan geçen haftadan kaldı. Yeni hafta için "Yeni plan oluştur"a dokun.</div>`;
     const ok = top <= v.tl;
-    h += `<div class="${ok ? 'pisti' : 'uyari'}" style="margin-top:12px;font-size:15px">${ok ? '✅' : '⚠️'} Bu hafta yaklaşık <b>${tlYaz(top)}</b> · bütçen ${tlYaz(v.tl)}<br><small>${n} kişi · kişi başı günlük ≈ ${tlYaz(top / n / 7)}</small>
+    h += `<div class="${ok ? 'pisti' : 'uyari'}" style="margin-top:12px;font-size:15px">${ok ? '✅' : '⚠️'} Bu hafta yaklaşık <b>${tlYaz(top)}</b> · bütçen ${tlYaz(v.tl)}<br><small>${n} kişi · kişi başı günlük ≈ ${tlYaz(top / n / 7)} · markete ödenecek ≈ ${tlYaz(btOdeme(L))} (kuru gıdanın kalanı kilerde)</small>
       ${!ok ? `<br><small>Bu bütçeyle ${n} kişiye ${[v.k && 'kahvaltı', v.o && 'öğle', v.a && 'akşam'].filter(Boolean).join(', ')} çıkmıyor. En ucuz plan bu. Bütçeyi artır ya da bir öğünü çıkar.</small>` : ''}</div>`;
     for (let i = 0; i < 7; i++) {
       const t = new Date(p.bas + 'T12:00:00'); t.setDate(t.getDate() + i);
@@ -1286,12 +1294,12 @@ function cizButceListe() {
   const v = btAyar(), p = v.plan;
   if (!p) { gun = 'bt'; ciz(); return; }
   const L = btListe(p), top = btToplam(L);
-  let h = `<p class="soz">🛒 ${btKisi()} kişilik haftalık liste. Evde olanlara dokun, tutardan düşsün.</p><div class="${top <= v.tl ? 'pisti' : 'uyari'}" style="font-size:15px">${top <= v.tl ? '✅' : '⚠️'} Toplam ≈ <b>${tlYaz(top)}</b> · bütçen ${tlYaz(v.tl)}</div>`;
+  let h = `<p class="soz">🛒 ${btKisi()} kişilik haftalık liste. Evde olanlara dokun, tutardan düşsün.</p><div class="${top <= v.tl ? 'pisti' : 'uyari'}" style="font-size:15px">${top <= v.tl ? '✅' : '⚠️'} Markete ödenecek ≈ <b>${tlYaz(btOdeme(L))}</b><br><small>Bu haftaya düşen ≈ ${tlYaz(top)} · bütçen ${tlYaz(v.tl)} · pirinç, bakliyat gibi kuru gıdanın kalanı kilerde kalır</small></div>`;
   for (const [rk, rad] of REYONLAR) {
     const L2 = L.filter((x) => x.reyon === rk && !M_BAHARAT.test(x.ad)); if (!L2.length) continue;
     h += `<div class="alt" style="margin:12px 4px 6px;font-weight:700">${rad}</div><div class="kart">${L2.sort((a, b) => a.evde - b.evde || b.tl - a.tl).map((x) => `<button class="alis${x.evde ? ' tamam' : ''}" data-btevde="${esc(x.ad)}" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:none;border:0;border-bottom:1px solid var(--cizgi);padding:10px 12px">
       <div style="flex:1"><span class="ad2">${esc(buyukHarf(x.ad))}</span> <b style="font-weight:600;color:var(--vurgu)">${esc(gYaz(x.g, x.ad))}</b><small style="display:block" class="soluk">${x.evde ? 'Evde var' : esc(x.yemek.slice(0, 3).join(' · ') + (x.yemek.length > 3 ? ' …' : ''))}</small></div>
-      <span style="white-space:nowrap${x.evde ? ';text-decoration:line-through;opacity:.5' : ''}">${x.tl >= 1 ? tlYaz(x.tl) : ''}</span></button>`).join('')}</div>`;
+      <span style="white-space:nowrap${x.evde ? ';text-decoration:line-through;opacity:.5' : ''}">${x.odeme >= 1 ? tlYaz(x.odeme) : ''}</span></button>`).join('')}</div>`;
   }
   h += `<div class="dugmeler"><button class="buyuk wa" id="btListeWa">${ic('gonder')}Listeyi gönder</button><button class="buyuk ikincil" data-gun="bt">‹ Menüye dön</button></div>
   <p class="soluk" style="font-size:12px;margin:12px 4px 0">Fiyatlar ${FB_TARIH} market ortalamalarına göre yaklaşıktır. Miktarlar markette alınacak pakete, demete ve adede yuvarlandı; tutar da bu miktara göre.</p>`;
