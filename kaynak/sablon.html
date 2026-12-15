@@ -67,6 +67,10 @@ main{padding:8px 14px calc(110px + env(safe-area-inset-bottom));max-width:560px;
 .satir{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;border-top:1px solid var(--cizgi)}
 .satir:first-child{border-top:0}
 .ikon{font-size:21px;width:40px;height:40px;border-radius:50%;background:#F5EADD;display:grid;place-items:center;flex:none}
+.ikon.resim{width:64px;height:64px;border-radius:14px;overflow:hidden;background:#FDF5EC}
+.ikon.resim img{width:100%;height:100%;object-fit:cover;display:block}
+.kart:has(.ikon.resim) .ikon:not(.resim){width:64px;height:64px;border-radius:14px;font-size:30px}
+.yemek-foto{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:16px;background:#FDF5EC;margin:0 0 12px}
 .govde{flex:1;min-width:0}
 .etiket{font-size:12.5px;color:var(--soluk);text-transform:uppercase;letter-spacing:.04em}
 .ad{font-size:17px;font-weight:600}
@@ -631,13 +635,27 @@ const R_IFTAR = [{ k: 'iftariye', ad: 'İftariyelik', ikon: '🫒' }, ...KATLAR]
 const R_SAHUR = [{ k: 'sahur', ad: 'Sahurluk', ikon: '🍳' }, { k: 'sahuryan', ad: 'Yanına', ikon: '🧀' }, { k: 'sahuricecek', ad: 'İçecek', ikon: '🥛' }];
 const NOT_GIZLE = /^(Marmara|Ege|Akdeniz|İç Anadolu|Doğu Anadolu|Güneydoğu|Karadeniz)$|^\S+(yle|yla|le|la)$|Anadolu|yasağı|yerine dana|girmez|konmaz|gelmez|Etsiz gün|iyi gider|Misafir|Zahmetli/;
 const ic = (ad, ek = '') => `<svg class="ic${ek ? ' ' + ek : ''}"><use href="#i-${ad}"/></svg>`;
+// ---- yemek resimleri: resim/<id>.webp (tarifte), resim/k/<id>.webp (listede). Resmi olmayan yemekte simge kalır.
+const RESIM = new Set('1-66,68,70-81,84-112,114-143,145-147,157-166,501-572,576-587,589-595,599-604,609-614,617-630,632-636,638-650,652-723,728-746,750-751,753-769,773-785,787-789,793-809,815-918,923-929,948-981,991-1025,1034-1068,1090-1158,1160-1165,1186-1211,1213-1220,1222-1229,1232-1240,1242-1250,1252-1259,1261-1271,1274-1285,1288-1299,1302-1313,1316-1327,1330-1341,1344-1355,1358-1369,1372-1402,1407-1417,1420-1424,1427-1436,1438-1443,1445-1446,1448-1528,1634-1638,1643-1648,1677-1705'.split(',').flatMap((x) => { const [a, b] = x.split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i); }));
+let RESIM_AD = null;
+function resimNo(y) {
+  if (!y || bayrak(y, 'yok')) return 0;
+  if (RESIM.has(y.id)) return y.id;
+  if (!RESIM_AD) RESIM_AD = new Map(YEMEKLER.filter((x) => RESIM.has(x.id)).map((x) => [x.ad, x.id]));
+  return RESIM_AD.get(y.ad) || 0;
+}
+function resimYok(img) { const k = img.parentNode; if (!k) return; k.classList.remove('resim'); k.textContent = img.dataset.e; }
+function ikonKutu(y, simge) {
+  const n = resimNo(y);
+  return n ? `<div class="ikon resim" aria-hidden="true"><img loading="lazy" decoding="async" width="64" height="64" alt="" data-e="${esc(simge)}" onerror="resimYok(this)" src="resim/k/${n}.webp"></div>` : `<div class="ikon" aria-hidden="true">${simge}</div>`;
+}
 function satir(c, y, degis, menu) {
   const yok = !y || bayrak(y, 'yok');
   const kp = y && !yok ? kcalPr(y) : null;
   const meta = y && !yok ? [kp ? `≈${kp.kcal} kcal · ${kp.pr} g protein` : '', y.sure ? `${y.sure} dk` : '', y.not && !bayrak(y, 'meyve') && !NOT_GIZLE.test(y.not) ? y.not : ''].filter(Boolean).join(' · ') : '';
   const tarifli = y && !yok && y.tarif;
   return `<div class="satir"${tarifli ? ` data-tarif="${y.id}"` : ''}>
-      <div class="ikon" aria-hidden="true">${(c.h === 'gun_tuzlu' && y && hamurIkon(y.ad)) || c.ikon}</div>
+      ${ikonKutu(y, (c.h === 'gun_tuzlu' && y && hamurIkon(y.ad)) || c.ikon)}
       <div class="govde"><div class="etiket">${c.ad}${c.saat ? ' · ' + c.saat : ''}</div>
         <div class="ad${yok ? ' yok' : ''}">${esc(yok ? (c.k === 'yan' ? 'Gerekmez' : 'Öneri yok') : y.ad)}</div>
         ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>
@@ -923,7 +941,7 @@ function cizHafta() {
   for (const { i, t, m } of L) {
     const y = (k) => { const x = yemek(m[k]); return x && !bayrak(x, 'yok') ? x.ad : ''; };
     const misafir = (D.misafirGunler || []).includes(gunAnahtari(t));
-    h += `<div class="gunk"><div class="govde"><div class="baslik">${i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : GUNLER[t.getDay()]} · ${t.getDate()} ${AYLAR[t.getMonth()]}${misafir ? ' · 🎉 misafir' : ''}</div>
+    h += `<div class="gunk">${resimNo(yemek(m.ana)) ? ikonKutu(yemek(m.ana), '🍲') : ''}<div class="govde"><div class="baslik">${i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : GUNLER[t.getDay()]} · ${t.getDate()} ${AYLAR[t.getMonth()]}${misafir ? ' · 🎉 misafir' : ''}</div>
       <div class="ana"${yemek(m.ana)?.tarif ? ` data-tarif="${m.ana}"` : ''}>${esc(y('ana') || '—')}</div>
       <div class="diger">${esc(['corba', 'yan', 'salata', 'tatli'].map(y).filter(Boolean).join(' · '))}</div></div>
       <button class="kucuk-btn" data-hdegis="${i}" aria-label="Ana yemeği değiştir">${ic('yenile')}</button></div>`;
@@ -1239,7 +1257,7 @@ function gelenMenu() {
   const sira = [...KATLAR, ARA, ...Object.values(MOD_EK).flat()];
   const L = sira.filter((c, i, A) => m[c.k] && A.findIndex((x) => x.k === c.k) === i).map((c) => [c, yemek(m[c.k])]).filter(([, y]) => !bayrak(y, 'yok'));
   window.__gelen = { mod, m };
-  pencere(`<div class="tarif"><h2>📩 Sana bir menü gönderildi</h2><p class="soluk">Yemeğe dokun, tarifi açılsın.</p><div class="kart">${L.map(([c, y]) => `<div class="satir"><div class="ikon">${c.ikon}</div><div class="govde"${y.tarif ? ` data-tarif="${y.id}"` : ''}><div class="etiket">${esc(c.ad)}</div><div class="ad">${esc(y.ad)}</div></div></div>`).join('')}</div>
+  pencere(`<div class="tarif"><h2>📩 Sana bir menü gönderildi</h2><p class="soluk">Yemeğe dokun, tarifi açılsın.</p><div class="kart">${L.map(([c, y]) => `<div class="satir">${ikonKutu(y, c.ikon)}<div class="govde"${y.tarif ? ` data-tarif="${y.id}"` : ''}><div class="etiket">${esc(c.ad)}</div><div class="ad">${esc(y.ad)}</div></div></div>`).join('')}</div>
     <div class="dugmeler"><button class="buyuk birincil" data-gelen="0">Bugünkü menüm olsun</button><button class="buyuk ikincil" data-gelen="1">Yarınki menüm olsun</button><button class="buyuk ikincil" data-kapat>Sadece baktım</button></div></div>`);
 }
 
@@ -1269,10 +1287,10 @@ function cizTatli() {
   const g = D.tGrup || '';
   const gt = gununTatlisi();
   let h = `<p class="soz">🍰 Bugün tatlı ne yapsak? Gruba dokun, listeden seç; 📖 tarif açılır.</p>`;
-  if (gt) h += `<div class="bolum-baslik">⭐ Günün tatlısı</div><div class="kart"><div class="satir"><div class="ikon">${tatliIkon(gt)}</div><div class="govde" data-tarif="${gt.id}"><div class="etiket">${esc(gt.tg)}</div><div class="ad">${esc(gt.ad)}</div><div class="meta">${gt.sure ? gt.sure + ' dk' : ''}</div></div></div></div>`;
+  if (gt) h += `<div class="bolum-baslik">⭐ Günün tatlısı</div><div class="kart"><div class="satir">${ikonKutu(gt, tatliIkon(gt))}<div class="govde" data-tarif="${gt.id}"><div class="etiket">${esc(gt.tg)}</div><div class="ad">${esc(gt.ad)}</div><div class="meta">${gt.sure ? gt.sure + ' dk' : ''}</div></div></div></div>`;
   h += `<div class="cipler" style="margin-top:12px"><button class="cip${!g ? ' secili' : ''}" data-tgrup="">Hepsi</button>${TGRUPLAR.map(([a, i]) => `<button class="cip${g === a ? ' secili' : ''}" data-tgrup="${a}">${i} ${a}</button>`).join('')}</div>`;
   const L = tatliListe(g).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-  h += `<div class="kart">${L.map((y) => `<div class="satir"><div class="ikon">${tatliIkon(y)}</div><div class="govde" data-tarif="${y.id}"><div class="ad">${esc(y.ad)}</div><div class="meta">${[y.sure ? y.sure + ' dk' : '', g ? '' : y.tg].filter(Boolean).join(' · ')}</div></div></div>`).join('')}</div>`;
+  h += `<div class="kart">${L.map((y) => `<div class="satir">${ikonKutu(y, tatliIkon(y))}<div class="govde" data-tarif="${y.id}"><div class="ad">${esc(y.ad)}</div><div class="meta">${[y.sure ? y.sure + ' dk' : '', g ? '' : y.tg].filter(Boolean).join(' · ')}</div></div></div>`).join('')}</div>`;
   $('#ana').innerHTML = h;
 }
 
@@ -1347,7 +1365,7 @@ function cizDolap() {
     for (const k of KAT_SIRA) {
       const L = liste.filter((x) => x.y.k === k).slice(0, sinir); if (!L.length) continue;
       const c = KATLAR.find((x) => x.k === k);
-      g += `<div class="kart" style="margin-bottom:10px">${L.map(({ y, eksik }) => `<div class="satir"><div class="ikon">${c.ikon}</div>
+      g += `<div class="kart" style="margin-bottom:10px">${L.map(({ y, eksik }) => `<div class="satir">${ikonKutu(y, c.ikon)}
         <div class="govde" data-tarif="${y.id}"><div class="etiket">${c.ad}</div><div class="ad">${esc(y.ad)}</div>
         ${eksik.length ? `<div class="eksik">Eksik: ${esc(MALZ_AD[eksik[0]].replace(/^[^\p{L}]+/u, ''))}</div>` : y.sure ? `<div class="meta">${y.sure} dk</div>` : ''}</div></div>`).join('')}</div>`;
     }
@@ -1379,7 +1397,8 @@ function tarifGoster(y) {
   }).join('');
   const kp = kcalPr(y);
   const ust = [y.sure ? `⏱ ${y.sure} dk` : '', kp ? `🔥 1 porsiyon ≈ ${kp.kcal} kcal · ${kp.pr} g protein` : '', carpanOver != null ? `🥣 yaklaşık ${Math.round(carpanOver * 20)} kase için` : OLCEKLI.includes(y.k) ? `👥 ${D.kisi || 4} kişilik` : ''].filter(Boolean).join(' · ');
-  pencere(`<div class="tarif"><h2>${esc(y.ad)}</h2>${ust ? `<div class="soluk" style="font-size:14px">${ust}${carpanOver == null && OLCEKLI.includes(y.k) && (D.kisi || 4) !== TEMEL_KISI ? ' (miktarlar kişi sayına göre ayarlandı)' : ''}</div>` : ''}
+  const rn = resimNo(y);
+  pencere(`<div class="tarif">${rn ? `<img class="yemek-foto" alt="" onerror="this.remove()" src="resim/${rn}.webp">` : ''}<h2>${esc(y.ad)}</h2>${ust ? `<div class="soluk" style="font-size:14px">${ust}${carpanOver == null && OLCEKLI.includes(y.k) && (D.kisi || 4) !== TEMEL_KISI ? ' (miktarlar kişi sayına göre ayarlandı)' : ''}</div>` : ''}
     ${y.tarif.m ? `<h3>Malzemeler</h3>${bolumler}` : ''}
     <h3>Yapılışı</h3><ol>${y.tarif.y.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>
     ${y.tarif.p ? `<div class="puf"><b>💡 Püf noktası</b><br>${esc(y.tarif.p)}</div>` : ''}
