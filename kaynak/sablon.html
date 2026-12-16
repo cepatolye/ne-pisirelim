@@ -1205,14 +1205,46 @@ function iosRehberOto() {
   // ilk açılışta bir kez; "Sonra" denirse 3 gün sonra bir kez daha; sonra susar (şerit ve Keşfet'teki satır durur)
   if (!r || (r.say < 2 && r.sonra && Date.now() - r.t > 3 * 864e5)) iosRehber(true);
 }
-let kurIstek = null;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurIstek = e; });
+let kurOlay = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurOlay = e; yukleHazir(); });
+window.addEventListener('appinstalled', () => { kurOlay = null; yukleKapat(); });
+// ---------- "Uygulamayı yükle" çubuğu ----------
+// Chrome kurulum penceresine ancak sayfaya bir kez dokunulup ~30 sn gezildikten sonra izin veriyor (beforeinstallprompt).
+// Çubuk alttan çıkar, kullanmayı engellemez; izin gelince düğme açılır.
+let yukleDurum = '', yukleSaat = null;
+const yukleBas = Date.now();
+function yukleKapat() { clearInterval(yukleSaat); yukleSaat = null; yukleDurum = ''; const c = document.getElementById('yukle'); if (c) c.remove(); }
+function yukleCiz(durum) {
+  yukleDurum = durum;
+  let c = document.getElementById('yukle');
+  if (!c) { c = document.createElement('div'); c.id = 'yukle'; c.setAttribute('role', 'status'); document.body.appendChild(c); }
+  const n = document.querySelector('.altnav');
+  c.style.cssText = 'position:fixed;left:10px;right:10px;max-width:500px;margin:0 auto;bottom:' + ((n ? n.offsetHeight : 0) + 10) + 'px;z-index:10;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:16px;background:#fff;color:#2B211B;border:1px solid #EADFD2;box-shadow:0 8px 28px rgba(0,0,0,.28)';
+  const kalan = Math.max(1, Math.ceil((32000 - (Date.now() - yukleBas)) / 1000));
+  const m = { teklif: ['Ne Pişirelim', 'Ana ekranında dursun, bir dokunuşla açılsın', 'Yükle'], bekle: ['Yükleme hazırlanıyor', 'Sen gezmeye devam et, ' + kalan + ' saniye kaldı', ''], hazir: ['Hazır! Şimdi yükleyebilirsin', 'Tek dokunuş yeter', 'Yükle'],
+    kurulu: ['Zaten telefonunda yüklü', 'Ana ekrandaki ya da uygulama listesindeki Ne Pişirelim simgesinden aç', ''], elle: ['Chrome izin vermedi', 'Sağ üstteki ⋮ menüsünden "Ana ekrana ekle"yi seç', ''] }[durum];
+  c.innerHTML = '<img src="ikon-192.png" alt="" style="width:42px;height:42px;border-radius:10px;flex:none"><div style="flex:1;min-width:0;line-height:1.3"><b style="font-size:15.5px">' + m[0] + '</b><div style="font-size:13.5px;opacity:.85">' + m[1] + '</div></div>'
+    + (m[2] ? '<button id="yukleBtn" style="width:auto;margin:0;flex:none;border:0;border-radius:12px;padding:12px 18px;background:#1F6A40;color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer">' + m[2] + '</button>' : '')
+    + '<button id="yukleX" aria-label="Kapat" style="width:auto;margin:0;flex:none;border:0;background:none;color:inherit;font-size:22px;padding:6px 4px;cursor:pointer">×</button>';
+  c.querySelector('#yukleX').onclick = yukleKapat;
+  const b = c.querySelector('#yukleBtn'); if (b) b.onclick = yukleBasildi;
+}
+async function yukleBasildi() {
+  if (kurOlay) { const o = kurOlay; kurOlay = null; try { o.prompt(); const s = await o.userChoice; yukleKapat(); if (s.outcome === 'accepted') yukleTamam(); } catch (e) { yukleCiz('elle'); } return; }
+  try { const l = navigator.getInstalledRelatedApps ? await navigator.getInstalledRelatedApps() : []; if (l.length) { yukleCiz('kurulu'); return; } } catch (e) {}
+  if (kurOlay) { yukleCiz('hazir'); return; }
+  yukleCiz('bekle'); const t0 = Date.now(); clearInterval(yukleSaat);
+  yukleSaat = setInterval(() => { if (yukleDurum !== 'bekle') { clearInterval(yukleSaat); return; } if (Date.now() - yukleBas > 48000 && Date.now() - t0 > 12000) { clearInterval(yukleSaat); yukleCiz('elle'); } else yukleCiz('bekle'); }, 1000);
+}
+function yukleHazir() { if (yukleDurum) { clearInterval(yukleSaat); yukleCiz('hazir'); } }   // beforeinstallprompt gelince
+function yukleTamam() { D.kurGizle = 1; kaydet(); sayac('ana-ekran'); ciz(); bildir('Yükleniyor, birazdan ana ekranında 🍲'); }
+
 const iosMu = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const yuklu = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 async function kurYonlendir() {
   if (yuklu()) { bildir('Uygulama zaten ana ekranında 👍'); return; }
-  if (kurIstek) { kurIstek.prompt(); const c = await kurIstek.userChoice; kurIstek = null; if (c.outcome === 'accepted') { D.kurGizle = 1; kaydet(); sayac('ana-ekran'); ciz(); } return; }
   const ios = iosMu(), uygulamaIci = uygulamaIciMi();
+  if (!ios && !uygulamaIci && (kurOlay || /Android/i.test(navigator.userAgent))) { yukleBasildi(); return; }
   if (ios && !uygulamaIci) { iosRehber(false); return; }
   const iosAdim = uygulamaIci
     ? `<p>Şu an başka bir uygulamanın içindeki tarayıcıdasın; buradan ana ekrana eklenemiyor.</p><ol><li>Aşağıdaki düğmeyle adresi kopyala.</li><li><b>Safari</b>'yi aç, adres çubuğuna yapıştır.</li><li>Sonra bu ekrana tekrar gel ve <b>Ana ekrana ekle</b>'ye dokun.</li></ol><div class="dugmeler"><button class="buyuk wa" id="adresKopya">Adresi kopyala</button></div>`
@@ -1220,7 +1252,7 @@ async function kurYonlendir() {
   if (!ios && uygulamaIci) { // Instagram/Facebook içindeki tarayıcıdan kurulamaz: Chrome'a geçir
     sayac('tarayicida-ac');
     pencere(`<h2>📲 Ana ekrana ekle</h2><p>Şu an Instagram ya da Facebook'un içindesin, buradan eklenemiyor. Önce Chrome'da açalım.</p>
-      <div class="dugmeler"><a class="buyuk birincil" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome'da aç</a></div>
+      <div class="dugmeler"><a class="buyuk birincil" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="intent://${location.host}${location.pathname}?yukle=1#Intent;scheme=https;package=com.android.chrome;end">Chrome'da aç</a></div>
       <p class="soluk" style="font-size:14px">Açılmazsa sağ üstteki <b>⋯</b> ya da <b>⋮</b> menüsünden <b>Tarayıcıda aç</b>'ı seç. Orada <b>Ana ekrana ekle</b>'ye dokun.</p>
       <div class="dugmeler"><button class="buyuk ikincil" data-kapat>Tamam</button></div>`);
     return;
@@ -1606,6 +1638,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) ciz(
 ciz();
 if (!D.kurulum && !D.kisitli && !window.__test) kurulum();
 gelenMenu();
+if (new URLSearchParams(location.search).get('yukle')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} if (!yuklu() && !iosMu() && !uygulamaIciMi()) yukleCiz('teklif'); }   // Instagram'dan Chrome'a geçti
 ilkAcilisSay(); kullanimGunu();
 D.acilis = (D.acilis || 0) + 1; kaydet();
 setTimeout(iosRehberOto, 1500);

@@ -19,5 +19,12 @@
    "type": "image/png",
    "purpose": "any maskable"
   }
- ]
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://cepatolye.github.io/ne-pisirelim/manifest.webmanifest"
+  }
+ ],
+ "prefer_related_applications": false
 }
