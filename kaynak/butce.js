@@ -372,7 +372,7 @@ function btTikla(b) {
     AGIRLIK_EK = (y) => { if (!besin(y)) return 1; return Math.min(30, Math.max(0.01, Math.exp(-1.2 * (btTl(y) / (BT_REF[y.k] || 30) - 1)))); };
     try {
       p.gunler.forEach((g, j) => { if (j !== i && g.a?.ana) { const tj = new Date(p.bas + 'T12:00:00'); tj.setDate(tj.getDate() + j); GECICI_DEPO[gunAnahtari(tj)] = g.a; } });
-      const ana = anaSec(t, p.gunler.map((g) => g.a?.ana).filter(Boolean)); const corba = corbaSec(t, ana); const yan = yanSec(t, ana, [], corba); const salata = salataSec(t, ana, corba);
+      const ana = anaSec(t, p.gunler.map((g) => g.a?.ana).filter(Boolean)); const corba = corbaSec(t, ana); const yan = yanSec(t, ana, [], corba); const salata = salataSec(t, ana, corba, [], yan);
       p.gunler[i].a = { ...p.gunler[i].a, ana: ana?.id, corba: corba?.id, yan: yan?.id, salata: salata?.id };
     } finally { gun = eskiGun; GECICI_DEPO = null; AGIRLIK_EK = null; EK_FILTRE = null; }
     kaydet(); const y = window.scrollY; ciz(); window.scrollTo(0, y); return true;

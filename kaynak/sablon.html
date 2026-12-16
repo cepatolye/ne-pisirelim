@@ -369,21 +369,77 @@ function basitSec(t, kat, haric) {
   return agirlikliSec(l, temelAgirlik);
 }
 
-function corbaSec(t, ana, haric = []) {
+// ---------- sofra uyumu: birbirinin üstüne binen yemekler aynı menüye gelmesin ----------
+const _oz = new Map();
+let UYUM_T = null;   // hangi günün sofrası kuruluyor
+function ozellik(y) {
+  if (_oz.has(y)) return _oz.get(y);
+  const ad = y.ad.toLocaleLowerCase('tr'), mz = y.mz || [], v = (r) => r.test(ad), etsiz = v(/etsiz|ciğersiz|vejetaryen/);
+  const o = { ad,
+    deniz: v(/balı[kğ]|hamsi|somon|levrek|çupra|alabalık|kefal|palamut|lüfer|uskumru|istavrit|mezgit|karides|kalamar|midye|ahtapot/) || y.tur === 'Balık',
+    tavuk: !etsiz && (mz.includes('tavuk') || y.tur === 'Tavuk' || v(/tavu[kğ]|hindi|piliç/)),
+    et: !etsiz && (['Et', 'Kıyma', 'Köfte', 'Sakatat'].includes(y.tur) || mz.some((m) => ['dana', 'kiyma', 'sakatat'].includes(m)) || v(/\betli|dana|kıyma|kuşbaşı|kuzu (?!kula)|ciğer|kaburga|pastırma|sucuk|kavurmalı/)),
+    bak: !v(/taze (fasulye|bakla|börülce|bezelye)|fasulye turşusu/) && (y.tur === 'Bakliyat' || v(/nohut|mercime|fasulye|barbunya|börülce|fava|humus|topik|leblebi|piyaz|bakla\b|pilaki|lobio|balila|\bdal /) || (y.k === 'corba' && mz.some((m) => ['mercimek', 'nohut', 'kurufasulye'].includes(m)))),
+    yogurt: y.tur === 'Yoğurtlu' || v(/yoğurt|cacık|haydari|tzatziki|raita|borani|ayran|iskender|beyti|mantı|ali nazik|çılbır|labne|atom|yayla|lebeniye|toyga|tarator \(/),
+    hamur: y.tur === 'Hamur' || v(/mantı|erişte|makarna|spagetti|penne|lazanya|börek|böreğ|pide|lahmacun|gözleme|noodle|ramen|şehriye|tutmaç|kesme aşı|düşbere|yüksük|kumpir/),
+    tahil: v(/pilav|sarma|dolma|bulgur|kısır|çiğ köfte|batırık|\bbat\b|tabule|firik|buğday|karabuğday|fellah|fette|kuskus|perde|rus salatası|keşkek|risotto|paella|içli köfte|mercimek köftesi/) || (y.k === 'yan' && y.tur === 'Patates'),
+    agir: y.ag === 'Ağır', sebze: y.tur === 'Sebze' || y.tur === 'Zeytinyağlı' || v(/zeytinyağlı/) };
+  o.ana = ['patates', 'patlıcan', 'lahana', 'ıspanak', 'mantar', 'karnabahar', 'brokoli', 'kereviz', 'pırasa', 'enginar', 'kabak', 'havuç', 'bezelye', 'pancar', 'domates', 'semizotu', 'pazı', 'bamya', 'mısır', 'taze fasulye'].filter((m) => ad.includes(m));
+  if (v(/imam bayıldı|babagannuş|mutabbel|beğendi|musakka|karnıyarık|hünkar/)) o.ana.push('patlıcan');
+  if (v(/kumpir|püre|rus salatası/)) o.ana.push('patates');
+  if (v(/kapuska/)) o.ana.push('lahana');
+  _oz.set(y, o); return o;
+}
+// y, sofradaki diğer yemeklerle (aynı gün) bir arada olur mu?
+function uyumluMu(y, sofra) {
+  if (!y || bayrak(y, 'yok')) return true;
+  const a = ozellik(y), ozel = (UYUM_T && misafirMi(UYUM_T)) || gun === 'r';
+  for (const x of sofra) {
+    if (!x || x === y || bayrak(x, 'yok')) continue;
+    const b = ozellik(x);
+    if (a.ana.some((m) => b.ana.includes(m))) return false;           // iki patlıcanlı, iki patatesli...
+    if (a.bak && b.bak) return false;                                 // iki bakliyat
+    if (a.yogurt && b.yogurt) return false;                           // iki yoğurtlu
+    if (a.hamur && b.hamur) return false;                             // erişteli çorba + makarna, mantı + börek
+    if (a.agir && b.agir && y.k !== 'yan' && x.k !== 'yan') return false;
+    if (!ozel && a.tahil && b.tahil) return false;                    // pilav + kısır, sarma + bulgur
+    if (!ozel && ((a.tahil && b.hamur) || (a.hamur && b.tahil)) && (y.k !== 'corba' && x.k !== 'corba')) return false;
+    if (a.deniz !== b.deniz && (a.deniz ? b.et || b.tavuk || x.k === 'ana' : a.et || a.tavuk || y.k === 'ana')) return false;   // deniz ürünü mezesi ancak balık sofrasında
+    if (a.tavuk && b.tavuk) return false;
+    if (a.et && b.et && !(ozel && (/düğün/.test(a.ad) || /düğün/.test(b.ad)))) return false;   // etli çorba + etli yemek
+    if ((y.k === 'corba' && a.et && b.tavuk) || (x.k === 'corba' && b.et && a.tavuk)) return false;   // beyran + tavuk
+    if (a.sebze && b.sebze && y.k !== 'corba' && x.k !== 'corba') return false;   // sebze yemeği yanına zeytinyağlı
+  }
+  return true;
+}
+// uymayanları eler; mutfak sekmesinde elde hiç yemek kalmazsa listeyi olduğu gibi bırakır
+function uyumSuz(liste, ...sofra) { const l = liste.filter((y) => uyumluMu(y, sofra)); return l.length ? l : liste; }
+
+function corbaSec(t, ana, haric = [], digerleri = []) {
+  UYUM_T = t;
   const son4 = sonGunlerde(t, 4, 'corba');
   let liste = aday('corba', t, haric).filter((y) => !son4.has(y.id) && (haftaSonu(t) || misafirMi(t) || !zahmetliMi(y)));
   if (ana && (ana.tur === 'Bakliyat')) liste = liste.filter((y) => y.tur !== 'Bakliyat' && !bayrak(y, 'nohut'));
   if (!liste.length) liste = aday('corba', t, haric);
+  liste = uyumSuz(liste, ana, ...digerleri);
+  if (ana && ozellik(ana).bak) { const l = liste.filter((y) => !ozellik(y).tahil); if (l.length) liste = l; }   // fasulye/nohut yanına pilav gelecek, çorba bulgurlu olmasın
   // yazın sıcak günlerde cacık öne çıksın
   return agirlikliSec(liste, (y) => temelAgirlik(y) * (bayrak(y, 'cacik') ? (gun === 'r' ? 0.2 : 1.5) : 1) * (gun === 'r' && /mercimek|ezogelin|yayla|tarhana/i.test(y.ad) ? 2.5 : 1));
 }
 
-function yanSec(t, ana, haric = [], corba = null) {
+function yanSec(t, ana, haric = [], corba = null, salata = null) {
+  UYUM_T = t;
   const hepsi = aday('yan', t, haric);
   const yok = hepsi.find((y) => bayrak(y, 'yok')) || tumYemekler().find((y) => bayrak(y, 'yok'));
   if (!ana) return null;
   if (bayrak(ana, 'pilavyok') || ana.tur === 'Hamur' || ana.tur === 'Balık') return haric.includes(yok?.id) ? agirlikliSec(hepsi.filter((y) => !bayrak(y, 'yok')), temelAgirlik) : yok;
+  // içinde pilavı, bulguru ya da hamuru olan yemeğin yanına ayrıca pilav istemez
+  if (yok && !haric.includes(yok.id) && !misafirMi(t) && (ozellik(ana).tahil || ozellik(ana).hamur)) return yok;
   let liste = hepsi.filter((y) => !bayrak(y, 'yok'));
+  // börek, pide, mantı, perde pilavı tek başına yemektir; kuru fasulye/nohut yanına pilav yakışır
+  const sade = liste.filter((y) => !(y.tur === 'Hamur' && /böre|pide|mantı|siron|mataz|haçapuri|haluj|kelane|kutab/i.test(y.ad)) && (misafirMi(t) || !/perde/i.test(y.ad)) && (!ozellik(ana).bak || y.tur === 'Pilav' || y.tur === 'Tahıl'));
+  if (sade.length) liste = sade;
+  liste = uyumSuz(liste, ana, corba, salata);
   if (bayrak(ana, 'patates')) liste = liste.filter((y) => y.tur !== 'Patates');
   // ana malzemesi aynı olan yan yemek gelmesin (etli nohut + nohutlu pilav gibi)
   for (const m of ['nohut', 'mercimek', 'şehriye']) if (ana.ad.toLocaleLowerCase('tr').includes(m)) liste = liste.filter((y) => !y.ad.toLocaleLowerCase('tr').includes(m));
@@ -394,6 +450,7 @@ function yanSec(t, ana, haric = [], corba = null) {
   return agirlikliSec(liste, (y) => {
     let w = temelAgirlik(y);
     if (y.tur === 'Pilav') w *= 3;
+    if (!modMu() && y.tur === 'Makarna' && !/erişte|salçalı|kuskus|arpa/i.test(y.ad) && (ozellik(ana).et || ozellik(ana).sebze)) w *= 0.15;   // kebabın yanına soslu spagetti nadiren
     if (ana.tur === 'Bakliyat' && /pirinç/i.test(y.ad)) w *= 3;
     if (/mercimek|ıspanak/i.test(ana.ad) && /bulgur/i.test(y.ad)) w *= 3;
     if (misafirMi(t) && y.ad.toLocaleLowerCase('tr').includes('iç pilav')) w *= 8;
@@ -401,8 +458,12 @@ function yanSec(t, ana, haric = [], corba = null) {
   });
 }
 
-function salataSec(t, ana, corba, haric = []) {
-  let liste = aday('salata', t, haric);
+function salataSec(t, ana, corba, haric = [], yan = null) {
+  UYUM_T = t;
+  let liste = uyumSuz(aday('salata', t, haric), ana, corba, yan);
+  const oa = ana ? ozellik(ana) : null;
+  // tavuklu, balıklı, ciğerli salata/meze etli yemeğin yanına gelmez (balık sofrası hariç)
+  { const l = liste.filter((y) => { const o = ozellik(y); return !((o.tavuk || o.et || o.deniz) && !(oa && oa.deniz && o.deniz)); }); if (l.length) liste = l; }
   if (ana && bayrak(ana, 'patates')) liste = liste.filter((y) => !/patates/i.test(y.ad));
   if (ana && bayrak(ana, 'patlican')) liste = liste.filter((y) => !/patlıcan/i.test(y.ad));
   if (corba && bayrak(corba, 'cacik')) liste = liste.filter((y) => !/cacık/i.test(y.ad));
@@ -413,6 +474,8 @@ function salataSec(t, ana, corba, haric = []) {
     let w = temelAgirlik(y);
     if (misafirMi(t) && /çoban|gavurdağı|ezme|cacık|haydari/i.test(y.ad)) w *= 2.5;
     if (ana && ana.tur === 'Balık' && /roka|soğan|mevsim/i.test(y.ad)) w *= 4;
+    if (/piyaz/i.test(y.ad) && ana && /köfte|ızgara|şiş/i.test(ana.ad)) w *= 4;
+    if (y.tur === 'Salata' && oa && (oa.et || oa.tavuk || oa.hamur || oa.agir)) w *= 2.5;   // etin, hamur işinin yanına taze salata
     if (ana && ana.tur === 'Bakliyat' && bayrak(y, 'tursu')) w *= 4;
     if (ana && bayrak(ana, 'yogurtister') && /cacık|haydari|yoğurt/i.test(y.ad)) w *= 3;
     if (bayrak(y, 'tursu') && !(ana && ana.tur === 'Bakliyat')) w *= 0.3;
@@ -447,7 +510,7 @@ function menuKur(t) {
   const ana = anaSec(t);
   const corba = corbaSec(t, ana);
   const yan = yanSec(t, ana, [], corba);
-  const salata = salataSec(t, ana, corba);
+  const salata = salataSec(t, ana, corba, [], yan);
   const tatli = tatliSec(t, ana);
   const m = { ana: ana?.id, corba: corba?.id, yan: yan?.id, salata: salata?.id, tatli: tatli?.id, pisti: false };
   if (misafirMi(t)) m.ara = araSec(t, ana)?.id;
@@ -472,6 +535,7 @@ function menuAl(t) {
   return d[a];
 }
 function degistir(t, kat) {
+  UYUM_T = t;
   const a = gunAnahtari(t); const m = depo()[a];
   const ana = yemek(m.ana); const corba = yemek(m.corba);
   const haric = [m[kat]];
@@ -486,11 +550,14 @@ function degistir(t, kat) {
     if (yeni?.tur === 'Bakliyat' && c && (c.tur === 'Bakliyat' || bayrak(c, 'nohut'))) m.corba = corbaSec(t, yeni)?.id;
     if (!misafirMi(t) && yeni?.ag === 'Ağır' && yemek(m.tatli)?.tur === 'Şerbetli') m.tatli = tatliSec(t, yeni)?.id;
     if (m.ara === yeni?.id) m.ara = araSec(t, yeni)?.id;
+    if (!uyumluMu(yemek(m.corba), [yeni])) m.corba = corbaSec(t, yeni)?.id;
+    { const ny = yemek(m.yan); if (ny && !bayrak(ny, 'yok') && (!uyumluMu(ny, [yeni, yemek(m.corba)]) || (!misafirMi(t) && (ozellik(yeni).tahil || ozellik(yeni).hamur)))) m.yan = yanSec(t, yeni, [], yemek(m.corba))?.id; }
+    if (!uyumluMu(yemek(m.salata), [yeni, yemek(m.corba), yemek(m.yan)])) m.salata = salataSec(t, yeni, yemek(m.corba), [], yemek(m.yan))?.id;
   } else if (kat === 'ara') m.ara = araSec(t, ana, haric)?.id;
   else if (R_EK.includes(kat) || (MOD_EK[gun] || []).some((c) => c.k === kat)) m[kat] = basitSec(t, kat, haric)?.id;
-  else if (kat === 'corba') { m.corba = corbaSec(t, ana, haric)?.id; const c = yemek(m.corba), y = yemek(m.yan); if (c && y && !bayrak(y, 'yok') && /pirinç|yayla|düğün|lapa/i.test(c.ad) && /pirinç|pilav/i.test(y.ad) && !/bulgur|firik|kinoa|karabuğday/i.test(y.ad)) m.yan = yanSec(t, ana, [], c)?.id; }
-  else if (kat === 'yan') m.yan = yanSec(t, ana, haric, corba)?.id;
-  else if (kat === 'salata') m.salata = salataSec(t, ana, corba, haric)?.id;
+  else if (kat === 'corba') { m.corba = corbaSec(t, ana, haric, [yemek(m.yan), yemek(m.salata)])?.id; const c = yemek(m.corba), y = yemek(m.yan); if (c && y && !bayrak(y, 'yok') && /pirinç|yayla|düğün|lapa/i.test(c.ad) && /pirinç|pilav/i.test(y.ad) && !/bulgur|firik|kinoa|karabuğday/i.test(y.ad)) m.yan = yanSec(t, ana, [], c)?.id; }
+  else if (kat === 'yan') m.yan = yanSec(t, ana, haric, corba, yemek(m.salata))?.id;
+  else if (kat === 'salata') m.salata = salataSec(t, ana, corba, haric, yemek(m.yan))?.id;
   else if (kat === 'tatli') m.tatli = tatliSec(t, ana, haric)?.id;
   kaydet(); ciz();
 }
