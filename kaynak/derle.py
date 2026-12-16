@@ -37,6 +37,18 @@ Y=ekle('yemekler.json', lambda y: True)
 S=ekle('saglikli.json', lambda y: y['k']!='ara')
 R=ekle('ramazan.json', lambda y: y['k']=='sahur')
 G=ekle('gun.json', lambda y: y['k']!='sahuryan')
+DN={}; exec(open('ek/denetim.py').read(), DN)
+_hepsi={y['id']:y for L in (Y,S,R,G) for y in L}
+for i,L in DN['DUZELT'].items():
+    t=_hepsi[i]['tarif']
+    for eski,yeni in L:
+        yer=[('y',n) for n,a in enumerate(t['y']) if eski in a]+[('p',None)]*(eski in (t.get('p') or ''))+[('m',None)]*(eski in t['m'])
+        assert len(yer)==1, (i, _hepsi[i]['ad'], eski, yer)
+        k,n=yer[0]
+        if k=='y': t['y'][n]=t['y'][n].replace(eski,yeni)
+        else: t[k]=t[k].replace(eski,yeni)
+for i,v in DN['SURE'].items(): _hepsi[i]['sure']=v
+for i,v in DN['BEK'].items(): _hepsi[i]['bek']=v
 GUNSALATA = set("Kısır|Patates salatası|Rus salatası|Mercimek köftesi|Çerkez tavuğu|Humus|Haydari|Zeytinyağlı yaprak sarma|Babagannuş|Piyaz|Fava|Muhammara|Sigara böreği|Atom (yoğurtlu acı biber)|Girit ezmesi|Tabule|Yoğurtlu havuç|Gavurdağı salatası|Şakşuka (kabaksız)|Zeytinyağlı biber dolması|Tarator (cevizli)".split("|"))
 for y in Y:
     if y['ad'] in GUNSALATA: y['f'] = y['f'] + ['gunsalata']
@@ -74,6 +86,15 @@ def malzemeler(t):
     return [k for k, rx in MALZ if re.search(rx, m)]
 for y in Y:
     y["mz"] = malzemeler(y.get("tarif"))
+    # dolap listesinde düğmesi olmayan malzemeler ("Hepsi var" yanlış çıkmasın); evde var sayılanları uygulama ayıklar
+    dg = []
+    for p in re.split(r",\s+|\.\s+(?=[A-ZÇĞİÖŞÜ])", re.sub(r"\([^)]*\)", lambda m: " (isteğe bağlı)" if "isteğe" in m[0] else "", (y.get("tarif") or {}).get("m", ""))):
+        p = re.sub(r"^[^:,]{2,25}:\s*", "", p).strip().rstrip(".")
+        l = p.replace("İ", "i").replace("I", "ı").lower()
+        if not l or "isteğe" in l or any(re.search(rx, l) for _, rx in MALZ): continue
+        if re.search(r"\b(tuz|karabiber|pul biber|su|salça\w*|salçası|sıvı yağ|soğan\w*|sarımsak|un|şeker|kimyon|kekik|kuru nane|sirke)$", l): continue
+        dg.append(p)
+    if dg: y["dg"] = dg
 
 # ---- yemediklerimiz etiketleri (ilk açılış kurulumu) ----
 YEMEZ = [
