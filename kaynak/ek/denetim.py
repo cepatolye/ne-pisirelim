@@ -374,3 +374,19 @@ BEK = {4: 'Dövme akşamdan ıslatılır',
  4019: 'Buzdolabında 3 saat dinlenir',
  4020: 'Buzdolabında 2 saat bekler',
  4021: 'Bir gece buzdolabında dinlenir; bir gün önceden yapın'}
+
+# 19 Aralık 2026 (Kemal'in onayıyla): aynı yemeğin iki farklı adla yazıldığı köfteler ayrıştırıldı (Kültür Portalı tarifi esas)
+DUZELT[578]=[("2 diş sarımsak, 1 çay kaşığı kimyon, 1 çay kaşığı tuz, karabiber","1 diş sarımsak, 1 çay kaşığı kimyon, 1 çay kaşığı tuz, yarım çay kaşığı karbonat, yarım çay kaşığı pul biber, karabiber"),
+ ("sarımsakları ezin","sarımsağı ezin"),
+ ("kıyma, ekmek, soğan, sarımsak, kimyon, tuz ve karabiberi","kıyma, ekmek, soğan, sarımsak, kimyon, karbonat, pul biber, tuz ve karabiberi"),
+ ("Üstünü kapatıp buzdolabında 1 saat dinlendirin","Üstünü kapatıp buzdolabında en az 1 saat, mümkünse bir gece dinlendirin")]
+DUZELT[634]=[("600 gr dana kıyma, 1 adet soğan, 3 diş sarımsak, 1 dilim bayat ekmek, 1 çay kaşığı kimyon, 1 çay kaşığı tuz, karabiber","600 gr dana kıyma (mümkünse 100 gr'ı yağlı kuzu), 4 diş sarımsak, 1 dilim bayat ekmek, 1 çay kaşığı tuz, karabiber"),
+ ("ufalayın, soğanı rendeleyip suyunu süzün, sarımsağı ezin","ufalayın, sarımsağı ezin"),
+ ("Kıymayı ekmek, soğan, sarımsak, kimyon, tuz ve karabiberle","Kıymayı ekmek, sarımsak, tuz ve karabiberle"),
+ ("sarımsak bol konur;","sarımsak bol konur, soğan ve kimyon girmez;")]
+BEK[578]='Harç tercihen bir gece buzdolabında dinlenir'
+
+# TEKRAR: {kaldırılan no: kalan no}. Aynı yemek iki kez yazılmıştı; kaldırılanın ayları, etiketleri ve yöresi kalana eklenir,
+# eski kayıtlarda (menü geçmişi, paylaşılan menü) kaldırılan no kalan yemeğe yönlenir.
+TEKRAR = {1196: 1038, 843: 1198, 1197: 818, 1201: 1040, 1103: 1332, 1174: 1340, 1361: 1101,
+          1156: 1338, 982: 1179, 613: 659, 896: 1098, 983: 1182, 1191: 1034}

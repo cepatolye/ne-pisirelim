@@ -49,6 +49,12 @@ for i,L in DN['DUZELT'].items():
         else: t[k]=t[k].replace(eski,yeni)
 for i,v in DN['SURE'].items(): _hepsi[i]['sure']=v
 for i,v in DN['BEK'].items(): _hepsi[i]['bek']=v
+for i,j in DN['TEKRAR'].items():
+    a=_hepsi[i]; b=_hepsi[j]; assert a in Y and b in Y, (i,j)
+    b['ay']=sorted(set(b['ay'])|set(a['ay']))
+    b['f']=sorted(set(b.get('f',[]))|set(a.get('f',[])))
+    if a.get('b'): b['b']=list(dict.fromkeys((b.get('b') or [])+a['b']))
+    Y.remove(a)
 GUNSALATA = set("Kısır|Patates salatası|Rus salatası|Mercimek köftesi|Çerkez tavuğu|Humus|Haydari|Zeytinyağlı yaprak sarma|Babagannuş|Piyaz|Fava|Muhammara|Sigara böreği|Atom (yoğurtlu acı biber)|Girit ezmesi|Tabule|Yoğurtlu havuç|Gavurdağı salatası|Şakşuka (kabaksız)|Zeytinyağlı biber dolması|Tarator (cevizli)".split("|"))
 for y in Y:
     if y['ad'] in GUNSALATA: y['f'] = y['f'] + ['gunsalata']
@@ -141,7 +147,7 @@ fazla=set(T)-kullanilan
 assert not fazla, fazla
 s=open('sablon.html').read()
 s=s.replace('/*BUTCE*/',open('butce.js').read())
-s=s.replace('/*VERI*/[]',json.dumps(Y,ensure_ascii=False)).replace('/*SAGLIKLI*/[]',json.dumps(S,ensure_ascii=False)).replace('/*RAMAZAN*/[]',json.dumps(R,ensure_ascii=False)).replace('/*GUN*/[]',json.dumps(G,ensure_ascii=False))
+s=s.replace('/*VERI*/[]',json.dumps(Y,ensure_ascii=False)).replace('/*SAGLIKLI*/[]',json.dumps(S,ensure_ascii=False)).replace('/*RAMAZAN*/[]',json.dumps(R,ensure_ascii=False)).replace('/*TASINAN*/{}',json.dumps({str(k):v for k,v in DN['TEKRAR'].items()})).replace('/*GUN*/[]',json.dumps(G,ensure_ascii=False))
 open('../index.html','w').write(s)
 import shutil; shutil.copy('yemekler.json','yemekler-eski-idler.json')
 print('yemek',len(Y),'sağlıklı',len(S),'ramazan',len(R),'gün',len(G),'tarif',sum('tarif' in x for x in Y+S+R),'boyut',len(s.encode())//1024,'KB')

@@ -296,7 +296,8 @@ const katlar = (t) => gun === 'r' ? [...R_IFTAR, ...R_SAHUR] : MOD_EK[gun] ? [..
 
 // ---------- yemek havuzu ----------
 const tumYemekler = () => YEMEKLER.concat(D.ekli || [], SAGLIKLI, RAMAZAN, GUN);
-const yemek = (id) => tumYemekler().find((y) => y.id === id);
+const TASINAN = /*TASINAN*/{};
+const yemek = (id) => { id = TASINAN[id] || id; return tumYemekler().find((y) => y.id === id); };
 function mevsimde(y, t) {
   if (!y.ay.includes(t.getMonth() + 1)) return false;
   if (y.yasak) { // [[ay,gün],[ay,gün]] arası gelmez
