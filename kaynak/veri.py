@@ -373,7 +373,7 @@ OZEL_REF = {}  # mevcut ya da yeni ad -> ek bayraklar
 BESIN = {}     # ad -> (kcal, protein)
 TGRUP = {}     # tatlı adı -> tatlı grubu
 MUTFAK_YENI = []
-EK_ARALIK = ['vej_ev.py', 'vej_ozel.py', 'beslenme_kahvalti.py', 'makarna_zy_ara.py', 'vej_ikame.py']
+EK_ARALIK = ['vej_ev.py', 'vej_ozel.py', 'beslenme_kahvalti.py', 'makarna_zy_ara.py', 'vej_ikame.py', 'kis_hasta.py']
 def _ek(f):
     p = '/home/claude/np-repo/kaynak/ek/' + f
     if not os.path.exists(p) or f in os.environ.get('EKSKIP', ''): return None

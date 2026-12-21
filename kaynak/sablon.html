@@ -156,6 +156,7 @@ label.alan{display:block;margin-top:10px;font-size:14px;color:var(--soluk)}
 <symbol id="i-fincan" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
 <symbol id="i-izgara" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
 <symbol id="i-tamam" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-hasta" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
 <symbol id="i-misafir" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="i-saat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="i-mesaj" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
@@ -273,6 +274,14 @@ const depoAd = () => gun === 'b' ? 'b:' + (D.bolge || '') : gun === 'w' ? 'w:' +
 let GECICI_DEPO = null, AGIRLIK_EK = null, EK_FILTRE = null; // bütçeli hafta planlayıcısı için kancalar
 const depo = () => GECICI_DEPO ? GECICI_DEPO : modMu() ? ((D.modlar = D.modlar || {})[depoAd()] = D.modlar[depoAd()] || {}) : D.menuler;
 const misafirMi = (t) => typeof gun === 'number' && (D.misafirGunler || []).includes(gunAnahtari(t));
+// evde hasta var: o günün menüsü hafifler (sıcak çorba, haşlama, sade pilav; kızartma ve acı yok)
+const hastaMi = (t) => typeof gun === 'number' && (D.hastaGunler || []).includes(gunAnahtari(t));
+const HASTA_CORBA = /hasta çorbası|tavuk suyu|terbiyeli tavuk|hafif tavuk|tavuklu pirinç|tavuklu şehriye|^şehriye çorbası|^yayla çorbası|^mercimek çorbası|kırmızı mercimekli havuç|^sebze çorbası|^domates çorbası|^tarhana çorbası|avgolemono/i;
+const HASTA_AGIR = /kızartma|tava\b|acılı|acı biber|kavurma|kebab|kebap|ızgara|cızbız|kokoreç|kelle|paça|işkembe|ciğer|lahmacun|pide|börek|burger|döner|dürüm|pizza|kumpir|mantı|lazanya|beşamel|kremalı|kızarmış|çıtır|nugget|şinitzel|schnitzel|kadınbudu|içli köfte|karnıyarık|musakka|hünkar|imam bayıldı|patlıcan kebab|ali nazik|tantuni|köri|curry|chili|sivas köfte|abdigör|harput köfte|çöp şiş|pırasa köftesi|patlıcan sarması|mücver/i;
+const hastaAna = (y) => y.ag !== 'Ağır' && !['Hamur', 'Bakliyat', 'Burger', 'Döner/Dürüm', 'Makarna'].includes(y.tur) && !HASTA_AGIR.test(y.ad);
+// kışın sıcak, içi ısıtan çorbalar öne çıksın; yazın ağır çorbalar geri çekilsin
+const KIS_CORBA = /kış çorbası|hasta çorbası|tavuk suyu|terbiyeli tavuk|tarhana|şehriye çorbası|sebze çorbası|yayla|ezogelin|mercimek çorbası|paça|dövme|un çorbası|tutmaç|lebeniye|ayran aşı|kesme aşı|toyga|düğün çorbası|arabaşı/i;
+const mevsimCorba = (y, t) => { const a = t.getMonth() + 1; if ([10, 11, 12, 1, 2, 3].includes(a)) return KIS_CORBA.test(y.ad) ? 2.5 / Math.min(1, y.w ?? 1) : 1; if ([6, 7, 8].includes(a)) return y.ag === 'Ağır' || /paça|tarhana|un çorbası|kış çorbası/i.test(y.ad) ? 0.5 : 1; return 1; };
 function havuzda(y) {
   const f = (x) => bayrak(y, x);
   // etin yerini tutan vejetaryen yemekler (soya köfte, burger, döner) sadece vejetaryenlere ve 🌱 sekmesine
@@ -351,12 +360,14 @@ function anaSec(t, haric = []) {
   let liste = aday('ana', t, haric);
   // misafir günü: ana yemek et yemeği (güveç, sote, kebap, kavurma...); sarma/dolma/börek ara sıcağa gider
   if (misafir) { const m = liste.filter((y) => bayrak(y, 'misafirana')); if (m.length) liste = m; }
+  const hasta = hastaMi(t);
+  if (hasta) { const m = liste.filter(hastaAna); if (m.length) liste = m; }
   // kurallar sırayla gevşetilir: hiçbir aday kalmazsa en son kural düşer
   for (let n = kurallar.length; n >= 0; n--) {
     const l = liste.filter((y) => kurallar.slice(0, n).every((f) => f(y)));
     if (l.length) { liste = l; break; }
   }
-  return agirlikliSec(liste, (y) => temelAgirlik(y) * (misafir && y.ag === 'Ağır' ? 1.5 : 1));
+  return agirlikliSec(liste, (y) => temelAgirlik(y) * (misafir && y.ag === 'Ağır' ? 1.5 : 1) * (hasta ? (y.ag === 'Hafif' ? 2 : 1) * (/haşlama|buğulama|sulu köfte|terbiyeli|yahni|türlü/i.test(y.ad) ? 3 : /tavuk|fırın|güveç/i.test(y.ad) ? 1.5 : 1) * (/pirzola|sultanahmet|izmir köfte|şiş/i.test(y.ad) ? 0.3 : 1) : 1));
 }
 
 function araSec(t, ana, haric = []) {
@@ -424,12 +435,13 @@ function corbaSec(t, ana, haric = [], digerleri = []) {
   UYUM_T = t;
   const son4 = sonGunlerde(t, 4, 'corba');
   let liste = aday('corba', t, haric).filter((y) => !son4.has(y.id) && (haftaSonu(t) || misafirMi(t) || !zahmetliMi(y)));
+  if (hastaMi(t)) { const l = aday('corba', t, haric).filter((y) => HASTA_CORBA.test(y.ad)); if (l.length) return agirlikliSec(l, (y) => (/hasta çorbası|tavuk suyu|terbiyeli tavuk|hafif tavuk/i.test(y.ad) ? 3 : 1) * (son4.has(y.id) ? 0.3 : 1)); }
   if (ana && (ana.tur === 'Bakliyat')) liste = liste.filter((y) => y.tur !== 'Bakliyat' && !bayrak(y, 'nohut'));
   if (!liste.length) liste = aday('corba', t, haric);
   liste = uyumSuz(liste, ana, ...digerleri);
   if (ana && ozellik(ana).bak) { const l = liste.filter((y) => !ozellik(y).tahil); if (l.length) liste = l; }   // fasulye/nohut yanına pilav gelecek, çorba bulgurlu olmasın
   // yazın sıcak günlerde cacık öne çıksın
-  return agirlikliSec(liste, (y) => temelAgirlik(y) * (bayrak(y, 'cacik') ? (gun === 'r' ? 0.2 : 1.5) : 1) * (gun === 'r' && /mercimek|ezogelin|yayla|tarhana/i.test(y.ad) ? 2.5 : 1));
+  return agirlikliSec(liste, (y) => temelAgirlik(y) * (typeof gun === 'number' ? mevsimCorba(y, t) : 1) * (bayrak(y, 'cacik') ? (gun === 'r' ? 0.2 : 1.5) : 1) * (gun === 'r' && /mercimek|ezogelin|yayla|tarhana/i.test(y.ad) ? 2.5 : 1));
 }
 
 function yanSec(t, ana, haric = [], corba = null, salata = null) {
@@ -444,6 +456,7 @@ function yanSec(t, ana, haric = [], corba = null, salata = null) {
   // börek, pide, mantı, perde pilavı tek başına yemektir; kuru fasulye/nohut yanına pilav yakışır
   const sade = liste.filter((y) => !(y.tur === 'Hamur' && /böre|pide|mantı|siron|mataz|haçapuri|haluj|kelane|kutab/i.test(y.ad)) && (misafirMi(t) || !/perde/i.test(y.ad)) && (!ozellik(ana).bak || y.tur === 'Pilav' || y.tur === 'Tahıl'));
   if (sade.length) liste = sade;
+  if (hastaMi(t)) { const l = liste.filter((y) => /sade|şehriyeli pirinç|pirinç pilavı|haşlanmış|püre|yoğurt/i.test(y.ad) && !/kızar|acı/i.test(y.ad)); if (l.length) liste = l; }
   liste = uyumSuz(liste, ana, corba, salata);
   if (bayrak(ana, 'patates')) liste = liste.filter((y) => y.tur !== 'Patates');
   // ana malzemesi aynı olan yan yemek gelmesin (etli nohut + nohutlu pilav gibi)
@@ -473,6 +486,7 @@ function salataSec(t, ana, corba, haric = [], yan = null) {
   if (ana && bayrak(ana, 'patlican')) liste = liste.filter((y) => !/patlıcan/i.test(y.ad));
   if (corba && bayrak(corba, 'cacik')) liste = liste.filter((y) => !/cacık/i.test(y.ad));
   if (misafirMi(t)) { const l = liste.filter((y) => !bayrak(y, 'tursu') && !bayrak(y, 'gunluk')); if (l.length) liste = l; }
+  if (hastaMi(t)) { const l = liste.filter((y) => !bayrak(y, 'tursu') && !/acı|ezme|közlenmiş biber|muhammara|atom|turşu|kızart/i.test(y.ad) && /cacık|yoğurt|mevsim|çoban|havuç|haşlama|söğüş|roka|marul|semizotu/i.test(y.ad)); if (l.length) liste = l; }
   const son2 = sonGunlerde(t, 2, 'salata');
   const l2 = liste.filter((y) => !son2.has(y.id)); if (l2.length) liste = l2;
   return agirlikliSec(liste, (y) => {
@@ -501,6 +515,7 @@ function tatliSec(t, ana, haric = []) {
   let meyveOlasilik = haftaSonu ? (agir ? 0.45 : 0.3) : (agir ? 0.9 : 0.82);
   if (yapilan >= 2) meyveOlasilik = Math.max(meyveOlasilik, haftaSonu ? 0.6 : 0.95);
   if (ozelGun) meyveOlasilik = 0;
+  if (hastaMi(t)) { const l = hepsi.filter((y) => /komposto|hoşaf|^sütlaç|^muhallebi|^ayva tatlısı|^fırında tarçınlı elma|^keşkül|mevsim meyvesi/i.test(y.ad)); if (l.length) return agirlikliSec(l, (y) => (/komposto|hoşaf|mevsim meyvesi/i.test(y.ad) ? 2 : 1)); }
   if (meyve && Math.random() < meyveOlasilik) return meyve;
   let liste = hepsi.filter((y) => !bayrak(y, 'meyve'));
   if (!ozelGun && (agir || serbetli >= 1)) liste = liste.filter((y) => y.tur !== 'Şerbetli');
@@ -696,7 +711,7 @@ function disaridaGunu(t) {
   const L = hs.length ? hs : gunler;
   return L[x % L.length];
 }
-const disaridaMi = (t) => typeof gun === 'number' && t.getDate() === disaridaGunu(t) && !(D.disariGec || []).includes(gunAnahtari(t)) && !misafirMi(t);
+const disaridaMi = (t) => typeof gun === 'number' && t.getDate() === disaridaGunu(t) && !(D.disariGec || []).includes(gunAnahtari(t)) && !misafirMi(t) && !hastaMi(t);
 function soz(t) {
   const ay = t.getMonth() + 1;
   const s = [12, 1, 2].includes(ay) ? SOZLER.kis : ay <= 5 ? SOZLER.ilk : ay <= 8 ? SOZLER.yaz : SOZLER.son;
@@ -760,7 +775,7 @@ function ciz() {
   tarihYaz(t, gun === 'b' ? D.bolge + ' mutfağı' : gun === 'w' ? D.mutfak + ' mutfağı' : modMu() ? MODLAR[gun].ad : `${D.kisi || 4} kişilik`);
   const m = menuAl(t);
   const hazirlik = katlar(t).map((c) => yemek(m[c.k])).filter((y) => y && (bayrak(y, 'islat') || bayrak(y, 'marine')));
-  let h = gun === 'r' ? '' : gun === 'b' ? bolgeSec : gun === 'w' ? mutfakSec : `<p class="soz">${esc(modMu() ? MODLAR[gun].soz : misafirMi(t) ? '🎉 Misafir menüsü: et yemeği, ara sıcak ve gerçek tatlı.' : soz(t))}</p>`;
+  let h = gun === 'r' ? '' : gun === 'b' ? bolgeSec : gun === 'w' ? mutfakSec : `<p class="soz">${esc(modMu() ? MODLAR[gun].soz : misafirMi(t) ? '🎉 Misafir menüsü: et yemeği, ara sıcak ve gerçek tatlı.' : hastaMi(t) ? '🤒 Geçmiş olsun! Bugün hafif menü: sıcak çorba, haşlama ya da sulu yemek, sade pilav. Kızartma ve acı yok.' : soz(t))}</p>`;
   if (typeof gun === 'number' && !disaridaMi(t)) h = ozelGunKart(t) + h + oylamaKart(t);
   if (disaridaMi(t)) h = `<div class="disari"><div style="font-size:34px">🍕🥙🍔</div><b>${gun === 1 ? 'Yarın' : 'Bugün'} dışarıdan yiyelim!</b><p>Ay ortası geldi, mutfağa bir gün izin. Pide, lahmacun, döner… ya da bir lokantaya gidin. Bulaşık da yok 😊</p><button class="buyuk ikincil" data-disari-gec="${gunAnahtari(t)}">Yine de pişireceğim, menüyü göster</button></div>`;
   else if (hazirlik.length) {
@@ -793,8 +808,11 @@ function ciz() {
   h += `<button class="buyuk wa" id="aileBtn">${ic('gonder')}Aileye gönder</button>`;
   const ikinci = [];
   if (gunNo === 0 && !m.pisti) ikinci.push(`<button class="buyuk ikincil" id="pistiBtn">${ic('tamam')}Pişirdim</button>`);
-  if (!modMu()) ikinci.push(`<button class="buyuk ikincil" id="misafirBtn">${misafirMi(t) ? ic('geri') + 'Normal menü' : ic('misafir') + 'Misafir var'}</button>`);
-  if (ikinci.length) h += `<div class="ikili2">${ikinci.join('')}</div>`;
+  const ozelDug = [];
+  if (!modMu() && !hastaMi(t)) ozelDug.push(`<button class="buyuk ikincil" id="misafirBtn">${misafirMi(t) ? ic('geri') + 'Normal menü' : ic('misafir') + 'Misafir var'}</button>`);
+  if (!modMu() && !misafirMi(t)) ozelDug.push(`<button class="buyuk ikincil" id="hastaBtn">${hastaMi(t) ? ic('geri') + 'Normal menü' : ic('hasta') + 'Hasta var'}</button>`);
+  if (ikinci.length + ozelDug.length > 2) { h += `<div class="ikili2">${ikinci.join('')}</div>`; h += `<div class="ikili2" style="margin-top:10px">${ozelDug.join('')}</div>`; }
+  else if (ikinci.length + ozelDug.length) h += `<div class="ikili2">${ikinci.concat(ozelDug).join('')}</div>`;
   h += '</div>';
   if (gunNo === 0 && !modMu() && !yuklu() && !D.kurGizle && (D.acilis || 0) >= (iosMu() || uygulamaIciMi() ? 0 : 2)) h += `<div class="uyari" style="margin:16px 0 0;display:flex;gap:8px;align-items:center">📲 <span style="flex:1">${uygulamaIciMi() ? 'Beğendiysen kaybetme, ana ekranına ekle.' : 'Ana ekrana ekle, uygulama gibi açılsın.'}</span><button class="kucuk-btn" style="width:auto;padding:0 12px;font-weight:600" id="kurBtn">Ekle</button><button class="kucuk-btn" id="kurKapat" aria-label="Kapat">✕</button></div>`;
   $('#ana').innerHTML = h;
@@ -1018,7 +1036,7 @@ function cizHafta() {
   for (const { i, t, m } of L) {
     const y = (k) => { const x = yemek(m[k]); return x && !bayrak(x, 'yok') ? x.ad : ''; };
     const misafir = (D.misafirGunler || []).includes(gunAnahtari(t));
-    h += `<div class="gunk">${resimNo(yemek(m.ana)) ? ikonKutu(yemek(m.ana), '🍲') : ''}<div class="govde"><div class="baslik">${i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : GUNLER[t.getDay()]} · ${t.getDate()} ${AYLAR[t.getMonth()]}${misafir ? ' · 🎉 misafir' : ''}</div>
+    h += `<div class="gunk">${resimNo(yemek(m.ana)) ? ikonKutu(yemek(m.ana), '🍲') : ''}<div class="govde"><div class="baslik">${i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : GUNLER[t.getDay()]} · ${t.getDate()} ${AYLAR[t.getMonth()]}${misafir ? ' · 🎉 misafir' : ''}${(D.hastaGunler || []).includes(gunAnahtari(t)) ? ' · 🤒 hafif' : ''}</div>
       <div class="ana"${yemek(m.ana)?.tarif ? ` data-tarif="${m.ana}"` : ''}>${esc(y('ana') || '—')}</div>
       <div class="diger">${esc(['corba', 'yan', 'salata', 'tatli'].map(y).filter(Boolean).join(' · '))}</div></div>
       <button class="kucuk-btn" data-hdegis="${i}" aria-label="Ana yemeği değiştir">${ic('yenile')}</button></div>`;
@@ -1597,6 +1615,15 @@ document.addEventListener('click', (e) => {
     if (!acik) { D.menuYedek[a] = D.menuler[a]; delete D.menuler[a]; menuAl(t); }
     else { delete D.menuler[a]; if (D.menuYedek[a]) { D.menuler[a] = D.menuYedek[a]; delete D.menuYedek[a]; } else menuAl(t); }
     kaydet(); ciz(); bildir(acik ? 'Normal menüye dönüldü.' : 'Misafir menüsü hazır.');
+  }
+  else if (b.id === 'hastaBtn') {
+    const a = gunAnahtari(t); const acik = hastaMi(t);
+    D.hastaGunler = (D.hastaGunler || []).filter((x) => x !== a && x >= gunAnahtari(gunEkle(bugun(), -60)));
+    if (!acik) D.hastaGunler.push(a);
+    D.menuYedek = D.menuYedek || {};
+    if (!acik) { D.menuYedek[a] = D.menuler[a]; delete D.menuler[a]; menuAl(t); }
+    else { delete D.menuler[a]; if (D.menuYedek[a]) { D.menuler[a] = D.menuYedek[a]; delete D.menuYedek[a]; } else menuAl(t); }
+    kaydet(); ciz(); bildir(acik ? 'Normal menüye dönüldü.' : 'Geçmiş olsun! Hafif menü hazır.');
   }
 });
 

@@ -9,7 +9,7 @@ for f in ['corba','ana1','ana2','yan_salata','tatli','saglikli','bolge','bolge2'
     T.update(d['T'])
 # Ek menü dosyalarının tarifleri (ek/*.py); aynı ad zaten varsa mevcut tarif kalır
 import os
-for f in ['turk_ek','dunya_ek2','tatli_ek','cocuk','sporcu','diyet','sef','sebze_ek','vej_ev','vej_ozel','beslenme_kahvalti','makarna_zy_ara','vej_ikame']:
+for f in ['turk_ek','dunya_ek2','tatli_ek','cocuk','sporcu','diyet','sef','sebze_ek','vej_ev','vej_ozel','beslenme_kahvalti','makarna_zy_ara','vej_ikame','kis_hasta']:
     if not os.path.exists(f'ek/{f}.py') or f+'.py' in os.environ.get('EKSKIP',''): continue
     d={}; exec(open(f'ek/{f}.py').read(), d)
     for k,v in d['T'].items():
