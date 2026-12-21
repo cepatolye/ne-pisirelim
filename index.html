@@ -723,7 +723,7 @@ const R_SAHUR = [{ k: 'sahur', ad: 'Sahurluk', ikon: '🍳' }, { k: 'sahuryan', 
 const NOT_GIZLE = /^(Marmara|Ege|Akdeniz|İç Anadolu|Doğu Anadolu|Güneydoğu|Karadeniz)$|^\S+(yle|yla|le|la)$|Anadolu|yasağı|yerine dana|girmez|konmaz|gelmez|Etsiz gün|iyi gider|Misafir|Zahmetli/;
 const ic = (ad, ek = '') => `<svg class="ic${ek ? ' ' + ek : ''}"><use href="#i-${ad}"/></svg>`;
 // ---- yemek resimleri: resim/<id>.webp (tarifte), resim/k/<id>.webp (listede). Resmi olmayan yemekte simge kalır.
-const RESIM = new Set('1-68,70-112,114-143,145-166,501-630,632-636,638-650,652-751,753-785,787-981,984-1173,1175-1705,2000-2079,3000-3030,4000-4005,4007-4010,4012-4021,4026-4030,4032-4045'.split(',').flatMap((x) => { const [a, b] = x.split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i); }));
+const RESIM = new Set('1-68,70-112,114-143,145-166,501-630,632-636,638-650,652-751,753-785,787-981,984-1173,1175-1707,2000-2079,3000-3030,4000-4005,4007-4010,4012-4021,4026-4030,4032-4045'.split(',').flatMap((x) => { const [a, b] = x.split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i); }));
 let RESIM_AD = null;
 function resimNo(y) {
   if (!y || bayrak(y, 'yok')) return 0;
