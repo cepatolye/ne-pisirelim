@@ -1,4 +1,4 @@
-const ONBELLEK='ne-pisirelim-v57';
+const ONBELLEK='ne-pisirelim-v58';
 const RESIMLER='ne-pisirelim-resim-v3'; // yemek resimleri: bir kez iner, sürüm değişince silinmez
 const DOSYALAR=['./','./index.html','./kart.png','./manifest.webmanifest','./ikon-192.png','./ikon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(ONBELLEK).then(c=>c.addAll(DOSYALAR)).then(()=>self.skipWaiting())));
