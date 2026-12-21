@@ -336,7 +336,10 @@ function agirlikliSec(liste, agirlik) {
   for (let i = 0; i < liste.length; i++) { r -= w[i]; if (r <= 0) return liste[i]; }
   return liste[liste.length - 1];
 }
-const temelAgirlik = (y) => (typeof gun === 'number' && D.yore && (y.b || []).includes(D.yore) ? 2 : 1) * (bayrak(y, 'genel') ? (gun === 'g' ? 2.5 : 1) : modMu() && !(y.w < 1) ? 1 : (y.w ?? 1)) * (D.oy[y.id] === 1 ? 1.6 : D.oy[y.id] === -1 ? 0.3 : 1) * (AGIRLIK_EK ? AGIRLIK_EK(y) : 1);
+// yöre seçiliyse: o yörenin yemeği öne çıkar, komşu yöreninki biraz geri, uzak yöreninki çok geri; yöresiz (her evde pişen) yemek nötr
+const KOMSU = { 'Marmara': ['Ege', 'İç Anadolu', 'Karadeniz'], 'Ege': ['Marmara', 'Akdeniz', 'İç Anadolu'], 'Akdeniz': ['Ege', 'İç Anadolu', 'Güneydoğu'], 'İç Anadolu': ['Marmara', 'Ege', 'Akdeniz', 'Karadeniz', 'Doğu Anadolu'], 'Karadeniz': ['Marmara', 'İç Anadolu', 'Doğu Anadolu'], 'Doğu Anadolu': ['Güneydoğu', 'İç Anadolu', 'Karadeniz'], 'Güneydoğu': ['Doğu Anadolu', 'Akdeniz'] };
+const yoreKat = (y) => { if (typeof gun !== 'number' || !D.yore) return 1; const b = y.b || []; if (!b.length) return 1; if (b.includes(D.yore)) return 8; return b.some((x) => (KOMSU[D.yore] || []).includes(x)) ? 0.5 : 0.2; };
+const temelAgirlik = (y) => yoreKat(y) * (bayrak(y, 'genel') ? (gun === 'g' ? 2.5 : 1) : modMu() && !(y.w < 1) ? 1 : (y.w ?? 1)) * (D.oy[y.id] === 1 ? 1.6 : D.oy[y.id] === -1 ? 0.3 : 1) * (AGIRLIK_EK ? AGIRLIK_EK(y) : 1);
 function aday(kat, t, haric = []) {
   const temel = tumYemekler().filter((y) => y.k === kat && mevsimde(y, t) && !D.yasakli.includes(y.id) && !haric.includes(y.id) && !yenmez(y) && (!EK_FILTRE || EK_FILTRE(y)));
   const l = temel.filter(havuzda);
@@ -1495,7 +1498,7 @@ function cizK() {
 function kurulumHtml() {
   const yz = new Set(D.yemez || []);
   return `<label class="alan">Kaç kişisiniz?<select id="kKisi">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<option ${n === (D.kisi || 4) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-    <label class="alan">Hangi bölgedesiniz? (o yörenin yemekleri biraz daha sık gelir)<select id="kYore"><option value="">Fark etmez</option>${BOLGELER.map((b) => `<option ${D.yore === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
+    <label class="alan">Hangi bölgedesiniz? (o yörenin yemekleri öne çıkar)<select id="kYore"><option value="">Fark etmez</option>${BOLGELER.map((b) => `<option ${D.yore === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
     <label class="alan">Evde neleri yemezsiniz? (dokunarak seçin)</label>
     <div class="cipler">${Object.entries(YEMEZ_AD).map(([k, a]) => `<button class="cip${yz.has(k) ? ' secili' : ''}" data-yemez="${k}">${a}</button>`).join('')}</div>`;
 }
